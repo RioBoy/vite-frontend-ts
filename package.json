@@ -3,6 +3,9 @@
     "private": true,
     "version": "2.0.0",
     "type": "module",
+    "engines": {
+        "node": ">=22.12.0"
+    },
     "scripts": {
         "format": "prettier --write .",
         "dev": "vite --port 7000",
@@ -58,18 +61,18 @@
         "@types/google.maps": "^3.65.2",
         "@types/leaflet": "^1.9.22",
         "@types/lodash": "^4.17.6",
-        "@types/node": "^20.14.10",
+        "@types/node": "^22.20.7",
         "@types/react": "^18.3.3",
         "@types/react-dom": "^18.3.0",
         "@typescript-eslint/eslint-plugin": "^7.13.1",
         "@typescript-eslint/parser": "^7.13.1",
-        "@vitejs/plugin-react": "^4.3.1",
+        "@vitejs/plugin-react": "^6.3.1",
         "eslint": "^8.57.0",
         "eslint-plugin-react-hooks": "^4.6.2",
         "eslint-plugin-react-refresh": "^0.4.7",
         "prettier": "3.0.3",
         "sass": "^1.80.6",
         "typescript": "^5.2.2",
-        "vite": "^5.4.10"
+        "vite": "^8.4.1"
     }
 }

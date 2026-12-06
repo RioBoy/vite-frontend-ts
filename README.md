@@ -13,14 +13,14 @@ Repository URL and branches are recorded in [`docs/ai-assisted.md`](docs/ai-assi
 
 ## Node Version
 
-```bash
-  node v20.5.1
-```
+Node **22.12 or newer** (required by Vite 8; see `engines` in `package.json`).
 
 ## Use NVM - Change Node Version
 
+The version is pinned in `.nvmrc`:
+
 ```bash
-  nvm use v20.5.1
+  nvm use
 ```
 
 ## Installation
