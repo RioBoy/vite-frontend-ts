@@ -1,5 +1,5 @@
 import { FC } from 'react'
-import { Outlet } from 'react-router-dom'
+import { Outlet } from 'react-router'
 import PrivatePageWrap from '@/component/wrapping/PrivatePage.wrap'
 import SidebarLayout from '@/component/layout/Sidebar.layout'
 import NavbarLayout from '@/component/layout/Navbar.layout'

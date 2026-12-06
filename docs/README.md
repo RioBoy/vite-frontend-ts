@@ -53,7 +53,7 @@ Boilerplate untuk membuat aplikasi baru di platform GX ONE. Branch ini (`master`
 
 -   React 19 + TypeScript (`strict: false`)
 -   Vite 8 (Rolldown, minify CSS lightningcss), Node ≥22.12. Standalone; Module Federation hanya di branch `mfe`
--   React Router v6
+-   React Router v7 (paket `react-router`; `RouterProvider` dari `react-router/dom`). Jangan impor dari `react-router-dom`
 -   Zustand 5 (store data referensi)
 -   Bootstrap 5 (modal, off-canvas, tooltip, dropdown lewat JS Bootstrap), `gx-core-theme`, SCSS
 -   Ant Design 5 + `@ant-design/v5-patch-for-react-19` (diimpor di `main.tsx`; terbatas, mis. `SelectTreeOption`), `rc-image` (preview gambar), `react-select`

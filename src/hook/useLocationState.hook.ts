@@ -1,4 +1,4 @@
-import { useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router'
 import { isArray, isEmpty } from 'lodash'
 import { objDataSearchOther } from '@/config/objectPassState.config'
 import { RESTORE_COUNT, RESTORE_STATE } from '@/config/advanceSearch.config'

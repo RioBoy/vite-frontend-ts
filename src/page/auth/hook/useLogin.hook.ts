@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 import { LS_TOKEN, LS_WELCOME } from '@/config/localStorage.config'
 import { isSuccess } from '@/helper/base/condition.helper'
 import {

@@ -1,5 +1,5 @@
 import { FC, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 import { getLocalStorage } from '@/helper/base/localStorage.helper'
 import { LS_TOKEN } from '@/config/localStorage.config'
 import authPath from '@/path/auth.path'

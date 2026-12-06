@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route } from 'react-router'
 import ErrorBoundary from './ErrorBoundary'
 import { AppRouteProps } from './type/wrapping.type'
 
