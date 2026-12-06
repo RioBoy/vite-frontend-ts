@@ -314,6 +314,64 @@
         overflow: auto;
     }
 
+    // Tab dasar (dipakai CardNavTab). Link tab harus `position: relative` agar
+    // garis aktif (`a::after`, absolute) hanya selebar tab.
+    .nav-tabs {
+        position: relative;
+
+        .nav-link {
+            font-size: 0.875rem;
+            font-weight: 400;
+            color: var(--gx-neutral-200);
+            border-color: transparent !important;
+            border-width: 0;
+
+            &:hover {
+                color: unset;
+                border-color: unset !important;
+            }
+        }
+
+        > li > a {
+            display: block;
+            border-radius: 0;
+            padding: 13px 20px;
+            margin-right: 0;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            color: rgba(122, 137, 148, 0.7);
+            font-size: 10.5px;
+            min-width: 70px;
+            text-transform: uppercase;
+            border-color: transparent;
+            position: relative;
+            line-height: 1.7em;
+        }
+    }
+
+    .tab-content {
+        > .tab-pane {
+            display: none;
+        }
+
+        > .active {
+            display: block;
+        }
+    }
+
+    .tab-pane {
+        padding: 1.5rem 1.25rem 1.25rem;
+
+        .row > * {
+            padding-left: 12.5px;
+            padding-right: 12.5px;
+        }
+
+        .card {
+            margin-bottom: 1.563rem;
+        }
+    }
+
     .nav-tabs-simple {
         border-bottom: 0;
     }

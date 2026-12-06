@@ -1,5 +1,6 @@
 import { InfoCircle, SearchNormal1, TickCircle } from 'iconsax-react'
 import Card from '@/component/card/Card'
+import { BtnBase } from '@/component/general/Button'
 import IconBase from '@/component/general/IconBase'
 import joinClassNameHelper from '@/helper/base/joinClassName.helper'
 import {
@@ -25,7 +26,7 @@ const ComponentSampleThemePreview = () => (
             {buttonVariantParam.map((variant) => (
                 <div key={variant} className="d-flex flex-wrap gap-2 mb-3">
                     {themeColorParam.map((color) => (
-                        <button
+                        <BtnBase
                             key={`${variant}-${color}`}
                             type="button"
                             className={joinClassNameHelper(
@@ -33,35 +34,35 @@ const ComponentSampleThemePreview = () => (
                                 `theme-${color}`,
                             )}>
                             {variant} {color}
-                        </button>
+                        </BtnBase>
                     ))}
                 </div>
             ))}
             <div className="d-flex flex-wrap align-items-center gap-2">
-                <button
+                <BtnBase
                     type="button"
                     className="btn-solid theme-primary btn-xs">
                     xs
-                </button>
-                <button
+                </BtnBase>
+                <BtnBase
                     type="button"
                     className="btn-solid theme-primary btn-sm">
                     sm
-                </button>
-                <button type="button" className="btn-solid theme-primary">
+                </BtnBase>
+                <BtnBase type="button" className="btn-solid theme-primary">
                     md
-                </button>
-                <button
+                </BtnBase>
+                <BtnBase
                     type="button"
                     className="btn-solid theme-primary btn-lg">
                     lg
-                </button>
-                <button
+                </BtnBase>
+                <BtnBase
                     type="button"
                     className="btn-solid theme-primary"
-                    disabled>
+                    isDisabled>
                     disabled
-                </button>
+                </BtnBase>
             </div>
         </Card>
 
@@ -217,13 +218,12 @@ const ComponentSampleThemePreview = () => (
             <ul className="pagination mb-0">
                 {[1, 2, 3].map((page) => (
                     <li key={page} className="page-item">
-                        <button
-                            type="button"
+                        <span
                             className={joinClassNameHelper('page-link', {
                                 active: page === 1,
                             })}>
                             {page}
-                        </button>
+                        </span>
                     </li>
                 ))}
             </ul>

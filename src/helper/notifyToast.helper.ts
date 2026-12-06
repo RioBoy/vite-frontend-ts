@@ -66,8 +66,10 @@ const notifyToastHelper = async (
 
     // Create toast element
     const toast = document.createElement('div')
+    // Bootstrap 6: .toast berupa flex kolom; jangan pakai align-items-center
+    // (header akan menyusut ke tengah).
     toast.className = joinClassNameHelper(
-        'toast align-items-center border-gray-100',
+        'toast border-gray-100',
         config.className,
     )
     toast.role = 'alert'

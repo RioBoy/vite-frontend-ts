@@ -1,26 +1,16 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import Card from '@/component/card/Card'
-import { MDExampleThemePreview } from '@/config/modal.config'
-import { OCExampleThemePreview } from '@/config/offCanvas.config'
+import { BtnBase } from '@/component/general/Button'
 import { TooltipExampleThemePreview } from '@/config/tooltip.config'
-import actionModal from '@/helper/base/actionModal.helper'
 import { notifyError, notifySuccess } from '@/helper/base/notifyGeneral.helper'
-import actionOffCanvas from '@/helper/actionOffCanvas.helper'
 import actionTooltip from '@/helper/actionTooltip.helper'
 import notifyToastHelper from '@/helper/notifyToast.helper'
-import DialogDrawerThemePreview from './DialogDrawer.themePreview'
 
-// Uji helper JS Bootstrap 6 (Dialog, Drawer, Menu, Tooltip, Toast) dan notifikasi GX.
+// Uji helper JS Bootstrap 6 (Menu, Tooltip, Toast) dan notifikasi GX.
+// Dialog dan drawer (actionModal, actionOffCanvas) ada di kartu Komponen GX.
 const HelperSampleThemePreview = () => {
     const [isTooltipShown, setIsTooltipShown] = useState(false)
-
-    const _handleOpenDialog = () => {
-        actionModal(MDExampleThemePreview)
-    }
-
-    const _handleOpenDrawer = () => {
-        actionOffCanvas(OCExampleThemePreview)
-    }
 
     const _handleToggleTooltip = () => {
         actionTooltip(TooltipExampleThemePreview, isTooltipShown)
@@ -45,64 +35,51 @@ const HelperSampleThemePreview = () => {
     return (
         <Card title="Helper JS Bootstrap 6" className="mb-4">
             <div className="d-flex flex-wrap gap-2">
-                <button
-                    type="button"
-                    className="btn-solid theme-primary"
-                    onClick={_handleOpenDialog}>
-                    actionModal
-                </button>
-                <button
-                    type="button"
-                    className="btn-solid theme-primary"
-                    onClick={_handleOpenDrawer}>
-                    actionOffCanvas
-                </button>
                 <div>
-                    <button
+                    <BtnBase
                         type="button"
                         className="btn-outline theme-secondary"
                         data-bs-toggle="menu"
                         aria-expanded="false">
                         Menu
-                    </button>
+                    </BtnBase>
                     <div className="menu">
-                        <button type="button" className="menu-item">
+                        <div className="menu-header">Menu header</div>
+                        <Link className="menu-item" to="#" role="button">
                             Ubah
-                        </button>
-                        <button type="button" className="menu-item">
+                        </Link>
+                        <Link className="menu-item" to="#" role="button">
                             Hapus
-                        </button>
+                        </Link>
                     </div>
                 </div>
-                <button
+                <BtnBase
                     id={TooltipExampleThemePreview}
                     type="button"
                     className="btn-outline theme-secondary"
                     data-bs-title="Tooltip Bootstrap 6"
-                    onClick={_handleToggleTooltip}>
+                    handle={_handleToggleTooltip}>
                     actionTooltip
-                </button>
-                <button
+                </BtnBase>
+                <BtnBase
                     type="button"
                     className="btn-outline theme-secondary"
-                    onClick={_handleShowToast}>
+                    handle={_handleShowToast}>
                     notifyToastHelper
-                </button>
-                <button
+                </BtnBase>
+                <BtnBase
                     type="button"
                     className="btn-subtle theme-success"
-                    onClick={_handleNotifySuccess}>
+                    handle={_handleNotifySuccess}>
                     notifySuccess
-                </button>
-                <button
+                </BtnBase>
+                <BtnBase
                     type="button"
                     className="btn-subtle theme-danger"
-                    onClick={_handleNotifyError}>
+                    handle={_handleNotifyError}>
                     notifyError
-                </button>
+                </BtnBase>
             </div>
-
-            <DialogDrawerThemePreview />
         </Card>
     )
 }

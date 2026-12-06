@@ -1,5 +1,6 @@
 import {
     ButtonVariantType,
+    GxFormThemePreviewType,
     OptionThemePreviewType,
     PaletteGroupType,
     TableRowThemePreviewType,
@@ -127,4 +128,10 @@ export const vendorFormParam: VendorFormThemePreviewType = {
     phone: '',
     time: '',
     editor: '',
+}
+
+export const gxFormParam: GxFormThemePreviewType = {
+    isChecked: true,
+    isCheckedCircle: false,
+    radio: 'standalone',
 }

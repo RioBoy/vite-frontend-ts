@@ -94,6 +94,9 @@ const FormInputTimePicker: FC<FormInputTimePickerProps> = (props) => {
         }
     }
 
+    // Input asli ditulis `type="hidden"`: flatpickr (altInput) menampilkan input
+    // sendiri, dan React 19 menulis ulang `type` setiap render, sehingga input
+    // `type="text"` akan muncul lagi sebagai input kedua.
     useEffect(() => {
         const modals = document.querySelectorAll('dialog.dialog')
         const elem = document.getElementById(idInput)
@@ -140,7 +143,7 @@ const FormInputTimePicker: FC<FormInputTimePickerProps> = (props) => {
 
                         <input
                             id={idInput}
-                            type="text"
+                            type="hidden"
                             value={dataValue}
                             name={props.name}
                             onChange={(e) => _handleChange(e)}
@@ -160,7 +163,7 @@ const FormInputTimePicker: FC<FormInputTimePickerProps> = (props) => {
             ) : (
                 <input
                     id={idInput}
-                    type="text"
+                    type="hidden"
                     value={dataValue}
                     name={props.name}
                     onChange={(e) => _handleChange(e)}

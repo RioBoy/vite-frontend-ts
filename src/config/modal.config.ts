@@ -16,4 +16,7 @@ export const MDGeneralFormCRUD: string = 'modalGeneralFormCRUD'
 export const MDGeneralPreviewFile: string = 'modalGeneralPreviewFile'
 
 // Example
-export const MDExampleThemePreview: string = 'modalExampleThemePreview'
+export const MDExampleThemePreviewMiddle: string =
+    'modalExampleThemePreviewMiddle'
+export const MDExampleThemePreviewConfirm: string =
+    'modalExampleThemePreviewConfirm'

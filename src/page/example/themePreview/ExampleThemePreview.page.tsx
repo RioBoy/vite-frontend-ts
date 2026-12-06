@@ -1,6 +1,7 @@
 import PageTitle from '@/component/general/PageTitle'
 import ColorPaletteThemePreview from './component/ColorPalette.themePreview'
 import ComponentSampleThemePreview from './component/ComponentSample.themePreview'
+import GxComponentThemePreview from './component/GxComponent.themePreview'
 import HelperSampleThemePreview from './component/HelperSample.themePreview'
 import VendorSampleThemePreview from './component/VendorSample.themePreview'
 
@@ -14,6 +15,7 @@ const ExampleThemePreviewPage = () => (
         <HelperSampleThemePreview />
         <ColorPaletteThemePreview />
         <ComponentSampleThemePreview />
+        <GxComponentThemePreview />
         <VendorSampleThemePreview />
     </>
 )

@@ -38,3 +38,9 @@ export interface VendorFormThemePreviewType {
     time: string
     editor: string
 }
+
+export interface GxFormThemePreviewType {
+    isChecked: boolean
+    isCheckedCircle: boolean
+    radio: string
+}
