@@ -14,6 +14,26 @@ Peta semua perkakas Claude Code di project ini (aturan, skill, hook, dan checker
 
 Dengan pembagian ini, context sesi hanya berisi aturan yang relevan dengan tugasnya.
 
+## Sumber Boilerplate
+
+Satu-satunya tempat URL dan branch boilerplate dicatat. Skill dan dokumen lain menulis `boilerplate/<branch>` dan merujuk ke sini.
+
+| Hal                   | Nilai                                                                                                      |
+| --------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Repo                  | `https://github.com/RioBoy/vite-frontend-ts.git` (sementara, sampai repo di organisasi `globalxtreme` ada) |
+| `<branch>` standalone | `master`: aplikasi React standalone (login sendiri, route di root `/`)                                     |
+| `<branch>` mfe        | `mfe`: micro-frontend (Module Federation, dimuat oleh base app GX ONE, route dengan prefix service)        |
+| Repo lama (arsip)     | `https://github.com/arbimauday/boilerplate-vite-ts.git`, branch `feature/ai-assisted`. Tidak diperbarui    |
+
+**Menentukan varian project**: ada `src/ShareApp.tsx` atau plugin federation di `vite.config.ts` → `mfe`; selain itu → `master`.
+
+```bash
+git remote add boilerplate https://github.com/RioBoy/vite-frontend-ts.git   # sekali saja
+git fetch boilerplate <branch>
+```
+
+Project yang remote `boilerplate`-nya masih ke repo lama: `git remote set-url boilerplate <repo di atas>`. History kedua repo tidak tersambung, jadi **Versi boilerplate** lama tidak valid di repo baru; sinkron pertama dibandingkan per file (skill `sync-boilerplate`, langkah 1).
+
 ## Hubungan dengan Repo Boilerplate
 
 Project hanya mengambil **isi file** dari boilerplate, bukan history git-nya:
@@ -21,8 +41,8 @@ Project hanya mengambil **isi file** dari boilerplate, bukan history git-nya:
 | Jalur                        | Cara                                                                                                                               | History project                               |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
 | Project baru                 | Clone `--depth 1`, catat `.boilerplate-version`, hapus `.git`, `git init` (README root _Installation_ Step 0), lalu `init-service` | Mulai dari commit inisialisasi sendiri        |
-| Project lama                 | Remote `boilerplate` + `git checkout boilerplate/feature/ai-assisted -- <path>` lewat `adopt-existing`                             | Tetap; perubahan masuk sebagai commit project |
-| Update berikutnya (keduanya) | `/sync-boilerplate`: `git diff <Versi boilerplate> boilerplate/feature/ai-assisted` dan checkout per path                          | Tetap; tidak ada merge                        |
+| Project lama                 | Remote `boilerplate` + `git checkout boilerplate/<branch> -- <path>` lewat `adopt-existing`                                        | Tetap; perubahan masuk sebagai commit project |
+| Update berikutnya (keduanya) | `/sync-boilerplate`: `git diff <Versi boilerplate> boilerplate/<branch>` dan checkout per path                                     | Tetap; tidak ada merge                        |
 
 -   **Versi boilerplate** di `docs/specs/000-project/bootstrap.md` adalah titik awal sinkron. Jangan dikosongkan.
 -   `git fetch boilerplate` hanya menyimpan commit boilerplate di `.git` lokal; commit itu tidak masuk ke branch project dan tidak ikut ter-push.
@@ -91,13 +111,13 @@ Kategori sinkron dijelaskan di skill `sync-boilerplate` (A = ambil dari boilerpl
 
 Satu panggilan = satu step (Step 4: satu fitur). Status disimpan di `docs/specs/000-project/adoption.md`, sehingga bisa dilanjutkan di sesi baru. Dikerjakan di branch `task/rewrite-standard-code`. Skill ini memakai ulang kategori file `sync-boilerplate`, tahap `sdd`, dan checker standar.
 
-Langkah manual di project lama sebelum mengetik `/adopt-existing`:
+Langkah manual di project lama sebelum mengetik `/adopt-existing` (`<branch>` dan URL repo: bagian [Sumber Boilerplate](#sumber-boilerplate); project lama GX ONE umumnya `mfe`):
 
 ```bash
 git checkout -b task/rewrite-standard-code
-git remote add boilerplate https://github.com/arbimauday/boilerplate-vite-ts.git
-git fetch boilerplate feature/ai-assisted
-git checkout boilerplate/feature/ai-assisted -- .claude/skills/adopt-existing
+git remote add boilerplate https://github.com/RioBoy/vite-frontend-ts.git
+git fetch boilerplate <branch>
+git checkout boilerplate/<branch> -- .claude/skills/adopt-existing
 ```
 
 ## Hook

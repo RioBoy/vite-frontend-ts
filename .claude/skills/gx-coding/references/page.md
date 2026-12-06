@@ -18,7 +18,7 @@ const exampleFeaturePath = objectPathMenu('example-feature')
 export default exampleFeaturePath
 ```
 
--   `objectPathMenu(name)` menghasilkan `main`, `add`, `detail(id)` (`<main>/<id>/detail`), dan `edit(id)` (`<main>/<id>/edit`), semuanya dengan prefix `ROUTE_APP`.
+-   `objectPathMenu(name)` menghasilkan `main`, `add`, `detail(id)` (`<main>/<id>/detail`), dan `edit(id)` (`<main>/<id>/edit`), semuanya dengan prefix `ROUTE_APP` (kosong di varian standalone, `/<service>` di varian `mfe`).
 -   Untuk satu path saja: `pathBasenameRoute('dashboard')` (lihat `path/dashboard.path.ts`).
 -   Beberapa sub-menu dalam satu fitur: kumpulkan dalam satu objek (lihat `path/example.path.ts`).
 
@@ -53,7 +53,7 @@ const ExampleFeaturePage = lazy(
 />
 ```
 
-`actionRemoveBaseURLHelper` membuang prefix `ROUTE_APP` karena `App` sudah dirender di bawah `ROUTE_APP/*`.
+`actionRemoveBaseURLHelper` membuang prefix `ROUTE_APP` karena `App` sudah dirender di bawah `ROUTE_APP/*`. Di varian standalone `ROUTE_APP` kosong sehingga path tidak berubah; helper tetap dipakai supaya kode sama di kedua varian.
 
 Opsi akses di `SuspenseLayout` (diteruskan ke `WrapPermissionLayout`):
 

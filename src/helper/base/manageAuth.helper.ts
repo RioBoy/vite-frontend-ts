@@ -7,9 +7,8 @@ import {
 } from '@/config/localStorage.config'
 import loadBootstrapHelper from '@/helper/base/loadBootstrap.helper'
 import authPath from '@/path/auth.path'
-import { LOCAL_DEV_MODE } from '@/config/env.config'
 
-export const manageLoginPath = LOCAL_DEV_MODE ? authPath.login : '/login'
+export const manageLoginPath = authPath.login
 
 export const manageHandleTokenExpired = async () => {
     const dataModal: HTMLElement | null =

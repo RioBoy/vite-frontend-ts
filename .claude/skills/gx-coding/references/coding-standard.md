@@ -2,7 +2,7 @@
 
 Path file di aturan ini (`.claude/rules/core.md` dan reference skill `gx-coding`) relatif terhadap `src/` (mis. `page/example/...` berarti `src/page/example/...`), kecuali yang jelas berada di root project seperti `vite.config.ts`, `.env*`, atau `README.md`.
 
-Jika `page/example/` sudah dihapus saat inisialisasi, file acuan contoh (mis. `page/example/test/ExampleTest.page.tsx`) dibaca dari remote boilerplate: `git show boilerplate/feature/ai-assisted:src/page/example/test/ExampleTest.page.tsx`. Remote `boilerplate` ditambahkan lewat langkah 1 skill `sync-boilerplate`.
+Jika `page/example/` sudah dihapus saat inisialisasi, file acuan contoh (mis. `page/example/test/ExampleTest.page.tsx`) dibaca dari remote boilerplate: `git show boilerplate/<branch>:src/page/example/test/ExampleTest.page.tsx`. Remote `boilerplate` ditambahkan lewat langkah 1 skill `sync-boilerplate`.
 
 ## Format (Prettier)
 
@@ -351,7 +351,7 @@ Pakai `iconsax-react` dengan `variant="Outline"` dan `size="16"` untuk tombol ak
 ### Komentar
 
 -   Komentar penanda section: `// Lead Start` / `// Lead End`, `{/* Preview Full Screen */}`.
--   Kode yang dinonaktifkan sementara dikomentari, bukan dihapus (mis. federation di `vite.config.ts`).
+-   Kode yang dinonaktifkan sementara dikomentari, bukan dihapus (mis. route yang belum dipakai).
 -   Komentar boleh berbahasa Indonesia atau Inggris.
 
 ## Catatan Penamaan

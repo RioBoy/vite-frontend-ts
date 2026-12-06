@@ -3,7 +3,7 @@
 ## Root Project
 
 ```
-boilerplate-vite-ts/
+vite-frontend-ts/
 ├── .claude/
 │   ├── rules/core.md      # Aturan inti, selalu dimuat Claude Code
 │   ├── settings.json      # Registrasi hook
@@ -24,7 +24,7 @@ boilerplate-vite-ts/
 ├── src/        # Kode aplikasi
 ├── check-standard.mjs  # Checker standar (npm run check:standard)
 ├── CLAUDE.md   # Instruksi untuk AI assistant
-└── README.md   # Instalasi, Module Federation, konvensi nama service
+└── README.md   # Instalasi, varian (master/mfe), konvensi nama service
 ```
 
 ## Root `src/`
@@ -48,8 +48,7 @@ src/
 ├── store/       # Zustand store data referensi
 ├── type/        # Tipe TypeScript global per domain
 ├── App.tsx      # Daftar route
-├── ShareApp.tsx # Entry Module Federation
-├── main.tsx     # Entry standalone
+├── main.tsx     # Entry aplikasi (createBrowserRouter → App)
 └── vite-env.d.ts
 ```
 

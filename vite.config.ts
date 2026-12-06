@@ -1,35 +1,14 @@
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import * as path from 'path'
-/* uncomment this */
-// import federation from '@originjs/vite-plugin-federation'
 
 const hash: number = Math.floor(Math.random() * 90000) + 10000
 const port: number = 7000
 
-export default defineConfig(({ command, mode, isSsrBuild }) => {
-    const env = loadEnv(mode, process.cwd())
-
+export default defineConfig(() => {
     return {
-        base: env.VITE_DOMAIN_URL || './',
-        plugins: [
-            react(),
-            /* uncomment this */
-            // federation({
-            //     name: 'gxone-fe-customer',
-            //     filename: 'remoteEntry.js',
-            //     exposes: {
-            //         './App': './src/ShareApp.tsx',
-            //     },
-            //     shared: [
-            //         'react',
-            //         'react-dom',
-            //         'react-router-dom',
-            //         'zustand',
-            //         'zustand/vanilla',
-            //     ],
-            // }),
-        ],
+        base: '/',
+        plugins: [react()],
         resolve: {
             alias: {
                 '~bootstrap': path.resolve(__dirname, 'node_modules/bootstrap'),

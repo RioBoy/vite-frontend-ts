@@ -10,17 +10,17 @@ Detail struktur kode ada di `docs/`. Dokumen ini hanya mencatat nilai yang **khu
 
 ## 1. Identitas Service
 
-| Item                        | Nilai                                                  | Lokasi                           |
-| --------------------------- | ------------------------------------------------------ | -------------------------------- |
-| Nama service                | `<service>`                                            | -                                |
-| Nama federation             | `gxone-fe-<service>`                                   | `vite.config.ts`, `package.json` |
-| `VITE_ROUTE_APP`            | `/<service>`                                           | `.env*`                          |
-| `VITE_STYLE_THEME_MODE`     | `<service>`                                            | `.env*`                          |
-| Wrapper tema SCSS           | `.<service>`                                           | `asset/theme/theme-config.scss`  |
-| Domain development          | `https://<service>.gxone.globalxtreme-dev.net`         | `.env.development`               |
-| Domain staging              | `https://<service>.staging.gxone.globalxtreme-dev.net` | `.env.staging`                   |
-| Port dev                    | `7000`                                                 | `package.json` script `dev`      |
-| Judul halaman (`titlePage`) | `<Nama Tampilan>`                                      | `App.tsx`                        |
+| Item                        | Nilai                                                  | Lokasi                                                                  |
+| --------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------- |
+| Nama service                | `<service>`                                            | -                                                                       |
+| Nama package                | `gxone-fe-<service>`                                   | `package.json` (varian `mfe`: juga nama federation di `vite.config.ts`) |
+| `VITE_ROUTE_APP`            | kosong (standalone) / `/<service>` (`mfe`)             | `.env*`                                                                 |
+| `VITE_STYLE_THEME_MODE`     | `<service>`                                            | `.env*`                                                                 |
+| Wrapper tema SCSS           | `.<service>`                                           | `asset/theme/theme-config.scss`                                         |
+| Domain development          | `https://<service>.gxone.globalxtreme-dev.net`         | `.env.development`                                                      |
+| Domain staging              | `https://<service>.staging.gxone.globalxtreme-dev.net` | `.env.staging`                                                          |
+| Port dev                    | `7000`                                                 | `package.json` script `dev`                                             |
+| Judul halaman (`titlePage`) | `<Nama Tampilan>`                                      | `App.tsx`                                                               |
 
 ## 2. Backend yang Dipakai
 

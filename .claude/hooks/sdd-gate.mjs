@@ -37,9 +37,8 @@ const _currentBranch = (cwd) => {
 
 const _isInitialized = (root) => {
     try {
-        return (
-            JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
-                .name !== 'boilerplate-vite-ts'
+        return !['vite-frontend-ts', 'boilerplate-vite-ts'].includes(
+            JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).name,
         )
     } catch {
         return true

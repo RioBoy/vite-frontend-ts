@@ -28,8 +28,8 @@ Istilah yang ditandai _(perkiraan)_ disimpulkan dari pemakaian di kode, tidak te
 
 ## Istilah Teknis Project
 
-| Istilah        | Arti                                                                |
-| -------------- | ------------------------------------------------------------------- |
-| Service        | Satu micro-frontend GX ONE (`gxone-fe-<service>`)                   |
-| Base app       | Aplikasi induk GX ONE yang memuat service lewat Module Federation   |
-| Data referensi | Data dropdown (status, tipe, cabang) yang disimpan di store Zustand |
+| Istilah        | Arti                                                                           |
+| -------------- | ------------------------------------------------------------------------------ |
+| Service        | Satu aplikasi GX ONE (`gxone-fe-<service>`), standalone atau micro-frontend    |
+| Base app       | Aplikasi induk GX ONE yang memuat service varian `mfe` lewat Module Federation |
+| Data referensi | Data dropdown (status, tipe, cabang) yang disimpan di store Zustand            |

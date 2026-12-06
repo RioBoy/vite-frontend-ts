@@ -1,7 +1,10 @@
-import { objectPathMenu } from '@/config/base/objectPath.config'
+import {
+    objectPathMenu,
+    pathBasenameRoute,
+} from '@/config/base/objectPath.config'
 
 const examplePath = {
-    main: '/customer/example',
+    main: pathBasenameRoute('example'),
     test: { ...objectPathMenu('example/test') },
     nestable: { ...objectPathMenu('example/nestable') },
     googleMaps: { ...objectPathMenu('example/google-maps') },

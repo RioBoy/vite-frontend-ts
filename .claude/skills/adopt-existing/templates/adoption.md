@@ -1,14 +1,14 @@
 # Adopsi: Project Existing ke Boilerplate
 
-| Meta              |                                   |
-| ----------------- | --------------------------------- |
-| Status            | Berjalan                          |
-| Service           | `<service>`                       |
-| Branch            | `task/rewrite-standard-code`      |
-| Boilerplate       | `boilerplate/feature/ai-assisted` |
-| Versi boilerplate | `<hash>`                          |
-| History git sama  | Ya / Tidak                        |
-| Dimulai           | YYYY-MM-DD                        |
+| Meta              |                              |
+| ----------------- | ---------------------------- |
+| Status            | Berjalan                     |
+| Service           | `<service>`                  |
+| Branch            | `task/rewrite-standard-code` |
+| Boilerplate       | `boilerplate/<branch>`       |
+| Versi boilerplate | `<hash>`                     |
+| History git sama  | Ya / Tidak                   |
+| Dimulai           | YYYY-MM-DD                   |
 
 > Dikelola skill `adopt-existing`. Satu panggilan `/adopt-existing` = satu step (Step 4: satu fitur). Commit setelah setiap step di-review.
 

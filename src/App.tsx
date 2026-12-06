@@ -33,7 +33,7 @@ const ExampleCoverageAreaOsmPage = lazy(
     () => import('@/page/example/coverageAreaOsm/ExampleCoverageAreaOsm.page'),
 )
 
-const App = ({ isDevelopment = false }: { isDevelopment: boolean }) => {
+const App = () => {
     return (
         <>
             <Routes>
@@ -124,14 +124,14 @@ const App = ({ isDevelopment = false }: { isDevelopment: boolean }) => {
                             <SuspenseLayout
                                 titlePage="Page Not Found - 404"
                                 isCheckPermission={false}>
-                                <Page404Layout to="/customer" />
+                                <Page404Layout to={dashboardPath.main} />
                             </SuspenseLayout>
                         }
                     />
                 </Route>
 
                 {/*Public Page's*/}
-                {isDevelopment ? AuthRoute() : null}
+                {AuthRoute()}
 
                 <Route path="/*" element={<Page404Layout />} />
             </Routes>
