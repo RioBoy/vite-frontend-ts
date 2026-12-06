@@ -513,6 +513,7 @@ Selalu `cloneDeep` saat dipakai sebagai initial state atau saat reset.
 | `helper/actionTooltip.helper`                                           | `actionTooltip(id, hidden)`                                                                        |
 | `helper/actionDropdown.helper`                                          | `actionDropdown(id, hidden)`                                                                       |
 | `helper/base/joinClassName.helper`                                      | gabung className                                                                                   |
+| `helper/base/cjsDefault.helper`                                         | ambil default export paket CommonJS (komponen dari `react-phone-input-2`, `react-nestable`)        |
 | `helper/base/notifyGeneral.helper`                                      | `notifySuccess`, `notifyError`, `notifyAPIError`                                                   |
 | `helper/notifyToast.helper`                                             | toast Bootstrap (posisi, stack, `classNameHeader`)                                                 |
 | `helper/base/localStorage.helper`                                       | `getLocalStorage`, `setLocalStorage`, `clearLocalStorage`                                          |

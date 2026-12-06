@@ -25,9 +25,14 @@ const SelectOption: FC<SelectOptionProps> = (props) => {
 
     const myId = id || 'select-option-search-' + name
     const colourStyles = {
-        control: (styles, { isFocused }) => {
+        // Warna lewat token --gx-* agar ikut dark mode: style react-select
+        // (emotion) berada di luar cascade layer, jadi tidak bisa ditimpa SCSS.
+        control: (styles, { isFocused, isDisabled }) => {
             return {
                 ...styles,
+                backgroundColor: isDisabled
+                    ? 'var(--gx-gray-100)'
+                    : 'var(--gx-white-mood-theme)',
                 borderColor: !isFocused
                     ? 'var(--gx-input-border-color)'
                     : 'var(--gx-input-border-color)',
@@ -70,6 +75,22 @@ const SelectOption: FC<SelectOptionProps> = (props) => {
                 color: 'var(--gx-neutral-200)',
             }
         },
+        placeholder: (styles) => ({
+            ...styles,
+            color: 'var(--gx-neutral-400)',
+        }),
+        multiValue: (styles) => ({
+            ...styles,
+            backgroundColor: 'var(--gx-base-border-mood-theme)',
+        }),
+        multiValueLabel: (styles) => ({
+            ...styles,
+            color: 'var(--gx-neutral-200)',
+        }),
+        indicatorSeparator: (styles) => ({
+            ...styles,
+            backgroundColor: 'var(--gx-input-border-color)',
+        }),
         menu: (baseStyles, state) => ({
             ...baseStyles,
             backgroundColor: 'var(--gx-white-mood-theme)',

@@ -1,0 +1,12 @@
+// =============================================================================
+// Urutan cascade layer
+// -----------------------------------------------------------------------------
+// Dimuat paling awal (sebelum Bootstrap) supaya urutan ini yang berlaku.
+// Sama dengan urutan Bootstrap 6, ditambah layer `antd` (style antd lewat
+// `StyleProvider layer` di SelectTreeOption) di bawah `custom`, sehingga
+// override GX untuk antd menang. Layer yang tidak disebut di sini akan
+// menjadi layer tertinggi saat pertama muncul.
+// =============================================================================
+
+@layer colors, config, root, reboot, layout, content, forms, components, antd,
+    custom, helpers, utilities;

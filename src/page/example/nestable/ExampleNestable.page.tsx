@@ -1,12 +1,15 @@
 import { useState } from 'react'
 import { isEmpty } from 'lodash'
-import Nestable from 'react-nestable'
+import NestableModule from 'react-nestable'
+import cjsDefaultHelper from '@/helper/base/cjsDefault.helper'
 import { Loading, NotAvailable } from '@/component/general/TextDefault'
 import { categoriesWO } from '@/config/dummy.config'
 import PageTitle from '@/component/general/PageTitle'
 import CardNavTab from '@/component/card/CardNavTab'
 import { objectTab, objectTabContent } from '@/config/objectNavTab.config'
 import { CategoryItemProps, CategoryProps } from './type/nestable.type'
+
+const Nestable = cjsDefaultHelper(NestableModule)
 
 const ExampleNestablePage = () => {
     const [isEdit, setIsEdit] = useState(false)

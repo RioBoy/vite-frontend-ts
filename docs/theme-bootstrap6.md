@@ -15,10 +15,12 @@ src/asset/theme/
 ├── theme.scss             # GX Core Theme: Bootstrap 6 + token + base
 ├── config.support.scss    # Style pendukung (thumbnail-wrapper, google maps, tree select, ...)
 ├── base/                  # Port gx-core-theme (generik, dipakai semua service)
+│   ├── _layer.scss            # Urutan cascade layer (dimuat sebelum Bootstrap)
 │   ├── _variable.scss         # Token & konfigurasi (tanpa output CSS)
 │   ├── _root.scss             # Render token menjadi CSS variable --gx-*
 │   ├── _utilities-custom.scss # Utility GX (warna, fs-*, fw-*, b-rad-*, ...)
 │   ├── _index.base.scss       # Daftar style dasar
+│   ├── _vendor.scss           # Override GX untuk library pihak ketiga
 │   └── _<komponen>.scss       # typography, form, sidebar, dialog, drawer, partial, auth, ...
 ├── plugin/
 │   └── _vendor.plugin.scss    # CSS library pihak ketiga, di layer `components`
@@ -41,20 +43,26 @@ Aturan penempatan:
 
 ### 2.1 Cascade layer
 
-Bootstrap 6 mendeklarasikan urutan layer:
+Urutan layer dideklarasikan di `base/_layer.scss`, dimuat sebelum Bootstrap: urutan Bootstrap 6 ditambah layer `antd`.
 
 ```
-colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities
+colors, config, root, reboot, layout, content, forms, components, antd, custom, helpers, utilities
 ```
 
 | Isi                                 | Layer        | Alasan                                               |
 | ----------------------------------- | ------------ | ---------------------------------------------------- |
 | Token `--gx-*` (`_root.scss`)       | `root`       | Sejajar dengan token Bootstrap                       |
 | CSS library (`_vendor.plugin.scss`) | `components` | Bisa ditimpa style GX dan utility                    |
+| Style antd (CSS-in-JS)              | `antd`       | `<StyleProvider layer>` di `main.tsx`                |
 | Style GX (`base/*`, `custom/*`)     | `custom`     | Menimpa komponen Bootstrap, tetap kalah dari utility |
 | Utility GX (`_utilities-custom`)    | `utilities`  | Sejajar dengan utility Bootstrap                     |
 
 CSS tanpa layer selalu menang atas semua layer. Karena itu **jangan menulis style tanpa layer**, dan jangan meng-import CSS library dari file TS (CSS-nya akan berada di luar layer dan menimpa style GX).
+
+Library CSS-in-JS menyuntikkan style saat runtime:
+
+-   antd: dimasukkan ke layer `antd` lewat `StyleProvider layer` (`@ant-design/cssinjs`) di `main.tsx`, jadi override di `base/_vendor.scss` menang.
+-   react-select (emotion): style-nya di luar layer dan tidak bisa ditimpa SCSS. Warna diatur lewat prop `styles` di `component/form/SelectOption.tsx` dengan token `--gx-*`, sehingga ikut dark mode.
 
 ### 2.2 Konfigurasi Bootstrap
 
@@ -177,7 +185,23 @@ Dimuat di `plugin/_vendor.plugin.scss` dalam `@layer components`:
 | react-nestable            | `react-nestable/dist/styles/index`                                                     |
 | vanillajs-datepicker      | `vanillajs-datepicker/css/datepicker` (sampai tahap Datepicker)                        |
 
-Library baru yang membawa CSS ditambahkan ke daftar ini, lalu dicatat di tabel.
+Library baru yang membawa CSS ditambahkan ke daftar ini, lalu dicatat di tabel. Override GX untuk library (warna, dark mode, markup Bootstrap 5 yang dirender library) ditulis di `base/_vendor.scss`:
+
+| Library                   | Override                                                                                                      |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| react-bootstrap-typeahead | Menu `.rbt-menu.dropdown-menu` (di `_partial.scss`), header/divider, tombol hapus, loader `spinner-border-sm` |
+| antd TreeSelect           | Dropdown, selector, dark mode. Variabel CSS antd di `custom/_tree-select.custom.scss`                         |
+| react-phone-input-2       | Input dan daftar negara                                                                                       |
+| flatpickr                 | `flatpickr-wrapper`, garis waktu, dark mode kalender                                                          |
+| quill                     | Ikon toolbar, picker, tooltip di dark mode (bingkai editor di `custom/_app.custom.scss`)                      |
+| react-select              | Tidak di SCSS: prop `styles` di `SelectOption.tsx`                                                            |
+
+Contoh semua library ini ada di theme preview (`/example/theme-preview`, kartu "Library pihak ketiga"), kecuali typeahead yang butuh API (contohnya pencarian di navbar).
+
+### 5.1 Paket CommonJS dan React 19
+
+-   Vite 8 memakai interop CommonJS yang sama dengan Node. `import X from 'paket'` pada paket CJS hasil kompilasi ESM (`__esModule` + `exports.default`) menghasilkan `{ default: X }`, sehingga render gagal (React #130). Ambil komponennya dengan `cjsDefaultHelper` (`helper/base/cjsDefault.helper.ts`); saat ini dipakai untuk `react-phone-input-2` dan `react-nestable`.
+-   `react-nestable` mendaftarkan React 18 sebagai `dependencies`, sehingga terpasang salinan React kedua (React #525). `overrides` di `package.json` memaksanya memakai React project. Library lain dengan masalah sama ditambahkan ke `overrides`.
 
 ## 6. Status Port
 
@@ -192,7 +216,7 @@ Dari gx-core-theme **1.2.8**. Kolom "Sumber" menunjukkan asal port: contoh (`gxm
 | `base/_utilities-custom.scss`, `_flex-custom.scss`                        | Sudah             | contoh       | Digabung                                                                                                                                                                                           |
 | `base/_typography.scss`                                                   | Sudah             | contoh + 6.3 | 6.3: `btn-small`, `normal`                                                                                                                                                                         |
 | `base/_button.scss`                                                       | Sudah             | contoh + 6.3 | 6.3: `wp-btn-filter`                                                                                                                                                                               |
-| `base/_form.scss`                                                         | Sebagian          | contoh + 6.3 | 6.3: `input-datepicker-ref`, `focus-required`. Belum: radio GX, `react-tel-input`, avatar input                                                                                                    |
+| `base/_form.scss`                                                         | Sebagian          | contoh + 6.3 | 6.3: `input-datepicker-ref`, `focus-required`. 6.6: `react-tel-input` (di `_vendor.scss`). Belum: radio GX, avatar input                                                                           |
 | `base/_container.scss`, `_navbar.scss`, `_table.scss`, `_pagination.scss` | Sudah             | contoh + 6.3 | 6.3: `tbl-spinner-load`                                                                                                                                                                            |
 | `base/_sidebar.scss`                                                      | Sudah             | contoh + 6.5 | 6.5: sub-menu collapse (`.sub-menu`, `.menu-arrow`, `.menu-bullet`), disembunyikan saat sidebar kecil                                                                                              |
 | `base/_modal.scss`                                                        | Sudah → `_dialog` | contoh       | `.modal.slide-up` tidak dibawa                                                                                                                                                                     |

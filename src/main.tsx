@@ -2,6 +2,7 @@ import { useLayoutEffect } from 'react'
 import ReactDOM from 'react-dom/client'
 import { createBrowserRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
+import { StyleProvider } from '@ant-design/cssinjs'
 // antd v5 di React 19 (render popup/notification). Hapus setelah naik ke antd 6.
 import '@ant-design/v5-patch-for-react-19'
 import '@/asset/theme/theme-config.scss'
@@ -21,10 +22,12 @@ const RenderApp = () => {
     }, [])
 
     return (
-        <>
+        // Style antd masuk `@layer antd` (di bawah `custom`), lihat
+        // asset/theme/base/_layer.scss.
+        <StyleProvider layer>
             <RouterProvider router={dataRoutes} />
             <ConfirmAuthExpired />
-        </>
+        </StyleProvider>
     )
 }
 

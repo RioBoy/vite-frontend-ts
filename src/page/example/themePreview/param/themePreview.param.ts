@@ -1,8 +1,11 @@
 import {
     ButtonVariantType,
+    OptionThemePreviewType,
     PaletteGroupType,
     TableRowThemePreviewType,
     ThemeColorType,
+    TreeOptionThemePreviewType,
+    VendorFormThemePreviewType,
 } from '../type/themePreview.type'
 
 // Harus sama dengan key $gx-palette di asset/theme/base/_variable.scss
@@ -90,3 +93,38 @@ export const tableRowParam: TableRowThemePreviewType[] = [
         status: 'Gagal',
     },
 ]
+
+export const selectOptionParam: OptionThemePreviewType[] = [
+    { value: 'denpasar', label: 'Denpasar' },
+    { value: 'badung', label: 'Badung' },
+    { value: 'gianyar', label: 'Gianyar' },
+    { value: 'tabanan', label: 'Tabanan' },
+]
+
+export const treeOptionParam: TreeOptionThemePreviewType[] = [
+    {
+        value: 'bali',
+        label: 'Bali',
+        subs: [
+            { id: 'denpasar', name: 'Denpasar' },
+            { id: 'badung', name: 'Badung' },
+        ],
+    },
+    {
+        value: 'jawa-timur',
+        label: 'Jawa Timur',
+        subs: [
+            { id: 'surabaya', name: 'Surabaya' },
+            { id: 'malang', name: 'Malang' },
+        ],
+    },
+]
+
+export const vendorFormParam: VendorFormThemePreviewType = {
+    single: null,
+    multi: [selectOptionParam[0], selectOptionParam[1]],
+    tree: ['denpasar'],
+    phone: '',
+    time: '',
+    editor: '',
+}

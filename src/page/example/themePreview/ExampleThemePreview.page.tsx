@@ -2,6 +2,7 @@ import PageTitle from '@/component/general/PageTitle'
 import ColorPaletteThemePreview from './component/ColorPalette.themePreview'
 import ComponentSampleThemePreview from './component/ComponentSample.themePreview'
 import HelperSampleThemePreview from './component/HelperSample.themePreview'
+import VendorSampleThemePreview from './component/VendorSample.themePreview'
 
 // Pengecekan visual GX Core Theme di Bootstrap 6. Lihat docs/theme-bootstrap6.md.
 const ExampleThemePreviewPage = () => (
@@ -13,6 +14,7 @@ const ExampleThemePreviewPage = () => (
         <HelperSampleThemePreview />
         <ColorPaletteThemePreview />
         <ComponentSampleThemePreview />
+        <VendorSampleThemePreview />
     </>
 )
 

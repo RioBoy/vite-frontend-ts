@@ -20,3 +20,21 @@ export interface TableRowThemePreviewType {
     color: ThemeColorType
     status: string
 }
+
+export interface OptionThemePreviewType {
+    value: string
+    label: string
+}
+
+export interface TreeOptionThemePreviewType extends OptionThemePreviewType {
+    subs: { id: string; name: string }[]
+}
+
+export interface VendorFormThemePreviewType {
+    single: OptionThemePreviewType | null
+    multi: OptionThemePreviewType[]
+    tree: string[]
+    phone: string
+    time: string
+    editor: string
+}
