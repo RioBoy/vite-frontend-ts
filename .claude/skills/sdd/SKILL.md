@@ -103,4 +103,4 @@ Template disalin dulu, **jangan** diisi di tempat.
 
 ## Contoh
 
-`docs/specs/001-example-test/` adalah contoh lengkap (spec, plan, tasks) yang ditulis mundur dari `src/page/example/test/`. Jika folder itu sudah dihapus saat inisialisasi, baca dari remote boilerplate: `git show boilerplate/feature/ai-assisted:docs/specs/001-example-test/spec.md`.
+`docs/specs/001-example-test/` adalah contoh lengkap (spec, plan, tasks) yang ditulis mundur dari `src/page/example/test/`. Jika folder itu sudah dihapus saat inisialisasi, baca dari remote boilerplate: `git show boilerplate/<branch>:docs/specs/001-example-test/spec.md`.

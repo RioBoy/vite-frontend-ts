@@ -1,10 +1,10 @@
 # CLAUDE.md
 
-Boilerplate micro-frontend **GX ONE** (React 18 + TypeScript + Vite, siap Module Federation). Dipakai sebagai titik awal service baru. Kata `customer` di beberapa file adalah contoh nama service yang harus diganti (lihat `README.md` root, bagian _Service Naming Convention_).
+Boilerplate **GX ONE** (React 18 + TypeScript + Vite), varian **standalone** (branch `master`): aplikasi React dengan login dan route sendiri. Varian micro-frontend ada di branch `mfe` (lihat `docs/ai-assisted.md` bagian _Sumber Boilerplate_). Dipakai sebagai titik awal service baru. Kata `customer` di beberapa file adalah contoh nama service yang harus diganti (lihat `README.md` root, bagian _Service Naming Convention_).
 
 ## Langkah 0: Inisialisasi Service
 
-Project **belum diinisialisasi** jika `package.json` → `name` masih `boilerplate-vite-ts`, `VITE_STYLE_THEME_MODE` di `.env` masih `customer`, atau `docs/specs/000-project/bootstrap.md` berstatus `Belum diinisialisasi`.
+Project **belum diinisialisasi** jika `package.json` → `name` masih `vite-frontend-ts`, `VITE_STYLE_THEME_MODE` di `.env` masih `customer`, atau `docs/specs/000-project/bootstrap.md` berstatus `Belum diinisialisasi`.
 
 Jika belum, atau status bootstrap `Menunggu instalasi`, **jalankan skill `init-service` sebelum mengerjakan apa pun** (pertanyaan, checklist, instalasi, build, dan link preview ada di sana).
 

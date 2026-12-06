@@ -2,6 +2,15 @@
 
 > 📚 Documentation index is in [`docs/`](docs/README.md). Coding rules, Claude Code skills, and hooks are listed in [`docs/ai-assisted.md`](docs/ai-assisted.md). Feature specs (Spec-Driven Development) are in [`docs/specs/`](docs/specs/README.md), and the shared general spec (BE, FE, mobile) is in [`docs/general-specs/`](docs/general-specs/README.md).
 
+## Variants
+
+| Branch   | Variant                                                                                     |
+| -------- | ------------------------------------------------------------------------------------------- |
+| `master` | **Standalone** React app: own login page, routes at `/`, no Module Federation (this branch) |
+| `mfe`    | **Micro-frontend**: exposed through Module Federation and loaded by the GX ONE base app     |
+
+Repository URL and branches are recorded in [`docs/ai-assisted.md`](docs/ai-assisted.md#sumber-boilerplate) (_Sumber Boilerplate_).
+
 ## Node Version
 
 ```bash
@@ -21,58 +30,26 @@
 The new service repo starts with **one** commit instead of the boilerplate history. Only file contents are taken from the boilerplate; updates later come through `/sync-boilerplate` using the recorded boilerplate version.
 
 ```bash
-git clone --depth 1 -b feature/ai-assisted https://github.com/arbimauday/boilerplate-vite-ts.git gxone-fe-<service>-management
+git clone --depth 1 -b master https://github.com/RioBoy/vite-frontend-ts.git gxone-fe-<service>-management
 cd gxone-fe-<service>-management
 git rev-parse --short HEAD > .boilerplate-version   # record the boilerplate version BEFORE removing .git
 rm -rf .git
 git init -b master
 git remote add origin <service-repo-url>
-git remote add boilerplate https://github.com/arbimauday/boilerplate-vite-ts.git
+git remote add boilerplate https://github.com/RioBoy/vite-frontend-ts.git
 ```
 
 Then ask the AI assistant to _"initialize this project"_ (see the 🤖 note below). It reads `.boilerplate-version`, records it in `docs/specs/000-project/bootstrap.md`, and removes the file. Make the first commit after initialization: `chore: initialize <service> from boilerplate <hash>`.
 
-**Step 1** — Install federation plugin
+**Step 1** — Set environment values that are not committed
 
-```bash
-  npm install @originjs/vite-plugin-federation@1.3.6
+Secrets are not stored in `.env*`. Put them in `.env.local` (all modes) or `.env.<mode>.local`, which are ignored by git:
+
+```dotenv
+VITE_GOOGLE_API_KEY=<your-key>
 ```
 
-**Step 2** — Uncomment federation plugin config in `vite.config.ts`
-
-Uncomment import:
-
-```typescript
-/* uncomment this */
-// import federation from '@originjs/vite-plugin-federation'
-```
-
-Uncomment plugin configuration:
-
-```typescript
- plugins: [
-            react(),
-            /* uncomment this */
-            // federation({
-            //     name: 'gxone-fe-customer',
-            //     filename: 'remoteEntry.js',
-            //     exposes: {
-            //         './App': './src/ShareApp.tsx',
-            //     },
-            //     shared: [
-            //         'react',
-            //         'react-dom',
-            //         'react-router-dom',
-            //         'zustand',
-            //         'zustand/vanilla',
-            //     ],
-            // }),
-        ],
-```
-
-> ⚠️ **Important**: The value `name: 'gxone-fe-customer'` above is just an example for the **customer** service. This is not the only place that needs to be adjusted — see the [Service Naming Convention](#service-naming-convention) section for the full list of locations to update.
-
-**Step 3** — Install all dependencies
+**Step 2** — Install all dependencies
 
 ```bash
   npm install
@@ -104,50 +81,23 @@ Building Development
 
 ## Service Naming Convention
 
-This boilerplate uses **customer** as an example service name. Since this project is a micro frontend, the word `customer` in the following files **must be replaced** with the name of the service you're currently working on (e.g. `sales`, `customer-support`, `business` etc).
+This boilerplate uses **customer** as an example service name. The service name is used as the namespace for the theme and `localStorage` keys, so the word `customer` in the following files **must be replaced** with the name of the service you're currently working on (e.g. `sales`, `customer-support`, `business` etc).
 
-**1. `vite.config.ts`** — federation remote name
-
-```typescript
-// federation({
-//     name: 'gxone-fe-customer', // replace "customer" with your service name
-//     ...
-// }),
-```
-
-**2. `.env`** — theme mode & route app
+**1. `.env`** — theme mode (`VITE_ROUTE_APP` stays empty in the standalone variant)
 
 ```dotenv
 VITE_STYLE_THEME_MODE=customer
+VITE_ROUTE_APP=
 ```
 
-```dotenv
-VITE_ROUTE_APP=/customer
-```
-
-**3. Route Not Found (404)** — redirect path
-
-```typescriptreact
-<Route
-    path="*"
-    element={
-        <SuspenseLayout
-            titlePage="Page Not Found - 404"
-            isCheckPermission={false}>
-            <Page404Layout to="/customer" />
-        </SuspenseLayout>
-    }
-/>
-```
-
-**4. SCSS file — theme attribute & wrapper name**
+**2. SCSS file — theme attribute & wrapper name** (`src/asset/theme/theme-config.scss`)
 
 ```scss
 $theme-attribute-name: 'data-bs-theme-customer';
 $theme-main-wrapper: 'customer';
 ```
 
-**5. SCSS file — class wrapper style**
+**3. SCSS file — class wrapper style** (`src/asset/theme/theme-config.scss`)
 
 ```scss
 .customer {
@@ -171,7 +121,7 @@ $theme-main-wrapper: 'customer';
 }
 ```
 
-**6. SCSS file — Ant Design CSS variable override**
+**4. SCSS file — Ant Design CSS variable override** (`src/asset/theme/custom/_tree-select.custom.scss`)
 
 ```scss
 // customer is the name of the service
@@ -192,44 +142,30 @@ $theme-main-wrapper: 'customer';
 }
 ```
 
-**7. `objectPath.config.js`** — base menu/routing path
-
-```typescript
-import { objectPathMenu } from '@/config/base/objectPath.config.js'
-
-const examplePath = {
-    main: '/customer/example',
-    test: { ...objectPathMenu('example/test') },
-    nestable: { ...objectPathMenu('example/nestable') },
-}
-
-export default examplePath
-```
-
-**8. `.env.development` & `.env.staging`** — service domain
+**5. `.env.development` & `.env.staging`** — service domain
 
 ```dotenv
 DOMAIN=https://customer.gxone.globalxtreme-dev.net
 ```
 
-**9. `package.json`** — package name (and dev port if your service uses a different one)
+**6. `package.json`** — package name (and dev port if your service uses a different one)
 
 ```json
 "name": "gxone-fe-customer",
 "dev": "vite --port 7000",
 ```
 
-**10. `index.html`** — page title
+**7. `index.html`** — page title
 
 ```html
 <title>GX ONE - Customer Management</title>
 ```
 
-**11. `README.md`** — replace the title `# BOILERPLATE VITE + TYPESCRIPT` with the service name
+**8. `README.md`** — replace the title `# BOILERPLATE VITE + TYPESCRIPT` with the service name
 
-**12. `CLAUDE.md`** — opening description and dev port in _Commands_
+**9. `CLAUDE.md`** — opening description and dev port in _Commands_
 
-**13. `docs/general-specs/customer-general-spec.md`** — rename the file to `<service>-general-spec.md` and fill the title with the display name
+**10. `docs/general-specs/customer-general-spec.md`** — rename the file to `<service>-general-spec.md` and fill the title with the display name
 
 > 💡 **Tip**: Use your editor's _Find & Replace_ feature (e.g. `Ctrl/Cmd + Shift + F` in VS Code) to search for every occurrence of the word `customer`, but **replace it per location listed above**, not all at once. Some occurrences are domain data, not the service name (e.g. `customerUUID` and `VITE_LINK_REDIRECT_CUSTOMER` in `src/page/example/`), and the docs in `.claude/` and `docs/` mention `customer` as the example name.
 
@@ -243,8 +179,7 @@ DOMAIN=https://customer.gxone.globalxtreme-dev.net
   npm run dev
 ```
 
-2. Setting `localStorage` with name `ls_token`
-3. Copy Paste Token Auth in `localStorage`
+2. Open `http://localhost:7000/login` and sign in, or set `localStorage` key `ls_token` with an auth token
 
 ## Domain + Path URL
 

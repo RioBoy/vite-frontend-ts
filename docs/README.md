@@ -1,6 +1,6 @@
 # Boilerplate GX ONE: Dokumentasi Developer
 
-Index dokumentasi project. Instalasi, aktivasi Module Federation, dan konvensi nama service ada di `README.md` root project.
+Index dokumentasi project. Instalasi, varian boilerplate, dan konvensi nama service ada di `README.md` root project.
 
 Path file di dokumentasi ini relatif terhadap `src/` (mis. `page/example/...` berarti `src/page/example/...`), kecuali yang jelas berada di root project seperti `vite.config.ts`, `.env*`, atau `README.md`.
 
@@ -19,44 +19,40 @@ Aturan menulis kode, skill Claude Code (`gx-coding`, `design-system`, `sdd`, `in
 
 ## Spec dan Dokumen Lain
 
-| File                                                                           | Isi                                                                                          |
-| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| [specs/README.md](specs/README.md)                                             | Ringkasan Spec-Driven Development: struktur folder, status, dan perintah skill               |
-| [ai-assisted.md](ai-assisted.md)                                               | Katalog aturan, skill, dan hook Claude Code                                                  |
-| [general-specs/README.md](general-specs/README.md)                             | Aturan memakai general spec                                                                  |
-| [open-street-map.md](open-street-map.md)                                       | Status OpenStreetMap dan panduan pemakaian komersial                                         |
-| [legacy-names.md](legacy-names.md)                                             | Nama lama (typo) yang sudah diperbaiki di boilerplate, untuk menyalin kode dari project lama |
-| [coverage-area-osm.md](coverage-area-osm.md)                                   | Migrasi Coverage Area dari Google Maps ke OpenStreetMap                                      |
-| [federation-use-sync-external-store.md](federation-use-sync-external-store.md) | Resep: library CommonJS (BlockNote, Tiptap) memakai React milik shell saat federation        |
+| File                                               | Isi                                                                                          |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| [specs/README.md](specs/README.md)                 | Ringkasan Spec-Driven Development: struktur folder, status, dan perintah skill               |
+| [ai-assisted.md](ai-assisted.md)                   | Katalog aturan, skill, dan hook Claude Code                                                  |
+| [general-specs/README.md](general-specs/README.md) | Aturan memakai general spec                                                                  |
+| [open-street-map.md](open-street-map.md)           | Status OpenStreetMap dan panduan pemakaian komersial                                         |
+| [legacy-names.md](legacy-names.md)                 | Nama lama (typo) yang sudah diperbaiki di boilerplate, untuk menyalin kode dari project lama |
+| [coverage-area-osm.md](coverage-area-osm.md)       | Migrasi Coverage Area dari Google Maps ke OpenStreetMap                                      |
 
 ## Gambaran Umum
 
-Boilerplate untuk membuat micro-frontend baru di platform GX ONE. Setiap service di-expose sebagai remote lewat Module Federation dan dipanggil oleh base app GX ONE. Saat dikembangkan lokal, aplikasi berjalan standalone dengan halaman login sendiri.
+Boilerplate untuk membuat aplikasi baru di platform GX ONE. Branch ini (`master`) adalah varian **standalone**: aplikasi React dengan halaman login dan route sendiri di root `/`. Varian micro-frontend (Module Federation, dimuat base app GX ONE) ada di branch `mfe`; lihat `docs/ai-assisted.md` bagian _Sumber Boilerplate_.
 
 ### Entry point
 
-| File                       | Peran                                                                                                                                                                               |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/main.tsx`             | Entry standalone. Jika `LOCAL_DEV_MODE` (`import.meta.env.DEV`), merender `<App isDevelopment />` di bawah `ROUTE_APP` dan mengarahkan `/` ke dashboard. Selain itu hanya route 404 |
-| `src/App.tsx`              | Daftar route. Page di-load dengan `lazy()` dan dibungkus `SuspenseLayout` (judul + cek permission). Route publik (`AuthRoute`) hanya dipasang jika `isDevelopment`                  |
-| `src/route/Auth.route.tsx` | Route halaman login (`page/auth/Login.page.tsx`)                                                                                                                                    |
-| `src/ShareApp.tsx`         | Entry yang di-expose ke base app (`exposes: { './App': './src/ShareApp.tsx' }`)                                                                                                     |
-
-Module Federation masih dikomentari di `vite.config.ts`. Langkah mengaktifkannya ada di `README.md` root (_Installation_ step 1–2). Dependency yang di-share: `react`, `react-dom`, `react-router-dom`, `zustand`, `zustand/vanilla`.
+| File                       | Peran                                                                                                                                                                      |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/main.tsx`             | Entry aplikasi. Semua URL di bawah `ROUTE_APP` (kosong di standalone) dirender oleh `<App />`                                                                              |
+| `src/App.tsx`              | Daftar route. Page di-load dengan `lazy()` dan dibungkus `SuspenseLayout` (judul + cek permission). Route publik (`AuthRoute`) selalu dipasang; `/` diarahkan ke dashboard |
+| `src/route/Auth.route.tsx` | Route halaman login (`page/auth/Login.page.tsx`)                                                                                                                           |
 
 ### Halaman bawaan
 
-| Halaman                                          | Path                           | Fungsi                                                                                         |
-| ------------------------------------------------ | ------------------------------ | ---------------------------------------------------------------------------------------------- |
-| `page/auth/Login.page.tsx`                       | `<ROUTE_APP>/login`            | Login dev: `authLogin` → simpan `ls_token` → ke dashboard                                      |
-| `page/dashboard/Dashboard.page.tsx`              | `<ROUTE_APP>/dashboard`        | Halaman awal                                                                                   |
-| `page/example/test/ExampleTest.page.tsx`         | `<ROUTE_APP>/example/test`     | **Contoh acuan** page list: `useDataListHook` + `AdvanceSearch` + store + tabel + `Pagination` |
-| `page/example/nestable/ExampleNestable.page.tsx` | `<ROUTE_APP>/example/nestable` | Contoh nested list (drag & drop)                                                               |
+| Halaman                                          | Path                | Fungsi                                                                                         |
+| ------------------------------------------------ | ------------------- | ---------------------------------------------------------------------------------------------- |
+| `page/auth/Login.page.tsx`                       | `/login`            | Login: `authLogin` → simpan `ls_token` → ke dashboard                                          |
+| `page/dashboard/Dashboard.page.tsx`              | `/dashboard`        | Halaman awal                                                                                   |
+| `page/example/test/ExampleTest.page.tsx`         | `/example/test`     | **Contoh acuan** page list: `useDataListHook` + `AdvanceSearch` + store + tabel + `Pagination` |
+| `page/example/nestable/ExampleNestable.page.tsx` | `/example/nestable` | Contoh nested list (drag & drop)                                                               |
 
 ## Tech Stack
 
 -   React 18 + TypeScript (`strict: false`)
--   Vite + `@originjs/vite-plugin-federation` (belum aktif)
+-   Vite (standalone; Module Federation hanya di branch `mfe`)
 -   React Router v6
 -   Zustand (store data referensi)
 -   Bootstrap 5 (modal, off-canvas, tooltip, dropdown lewat JS Bootstrap), `gx-core-theme`, SCSS
@@ -89,7 +85,9 @@ File: `.env`, `.env.development`, `.env.staging`, `.env.production`. Semua varia
 | API key  | `GOOGLE_API_KEY`                                                                                                                                                         | `VITE_GOOGLE_API_KEY`                                 |
 | Token    | `NETWORK_API_TOKEN`                                                                                                                                                      | `VITE_NETWORK_API_TOKEN`                              |
 
-Variabel lain di `.env` yang dipakai di luar `env.config.ts`: `VITE_DOMAIN_URL` (`vite.config.ts`), `VITE_DOMAIN_PATH_FILE` (`helper/base/pathFile.helper.ts`).
+`VITE_GOOGLE_API_KEY` dan nilai rahasia lain **tidak di-commit**: di `.env` dibiarkan kosong, nilainya diisi di `.env.local` atau `.env.<mode>.local` (di-ignore git) atau env CI.
+
+Variabel lain di `.env` yang dipakai di luar `env.config.ts`: `VITE_DOMAIN_PATH_FILE` (`helper/base/pathFile.helper.ts`).
 
 Saat menambah service backend baru:
 
@@ -101,7 +99,7 @@ Helper mode build: `helper/env.helper.ts` (`isBuildDevelopment`, `isBuildStaging
 
 ## Login Saat Development
 
--   Buka `<ROUTE_APP>/login` dan login, atau
+-   Buka `/login` dan login, atau
 -   Isi key `ls_token` di localStorage secara manual dengan token auth.
 
 Key localStorage ada di `src/config/localStorage.config.ts`. Key role, permission, dan tema diberi awalan dari `STYLE_THEME_MODE` (`ls_<service>_roles`, `ls_<service>_permissions`, `ls_<service>_theme`).
@@ -109,7 +107,6 @@ Key localStorage ada di `src/config/localStorage.config.ts`. Key role, permissio
 ## Checklist Membuat Project Baru dari Boilerplate
 
 1. Jalankan **inisialisasi service** (skill `init-service`, minta AI "inisialisasi project ini"). Checklist-nya ada di `docs/specs/000-project/bootstrap.md` dan mencakup:
-    - aktivasi Module Federation (README root, _Installation_)
     - penggantian nama service `customer` per lokasi (README root, _Service Naming Convention_), termasuk `DOMAIN`, `package.json`, `index.html`, judul README root, dan `CLAUDE.md`
 2. Tempel general spec ke `docs/general-specs/<service>-general-spec.md` (jika sudah ada), lalu isi `docs/specs/000-project/product.md` dan `architecture.md` (`/sdd project`).
 3. Isi base API service di `.env*` dan `env.config.ts`, lalu catat di `docs/specs/000-project/architecture.md` bagian 2.

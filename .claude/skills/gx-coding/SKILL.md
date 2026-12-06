@@ -1,6 +1,6 @@
 ---
 name: gx-coding
-description: Aturan menulis kode project GX ONE (micro-frontend React + TypeScript + Vite). Wajib dipakai sebelum membuat atau mengubah kode di src/, yaitu page, route, path, menu, permission, list/tabel, detail, tab, form, SelectOption, modal, off-canvas, tooltip, komponen baru, API/endpoint, hook, store zustand, context, config, param, helper, tipe, serta saat review, audit, atau menyalin kode dari service lain. Berisi tabel routing tugas → reference (penamaan, import, struktur folder, alur data, komposisi halaman).
+description: Aturan menulis kode project GX ONE (React + TypeScript + Vite, varian standalone dan micro-frontend). Wajib dipakai sebelum membuat atau mengubah kode di src/, yaitu page, route, path, menu, permission, list/tabel, detail, tab, form, SelectOption, modal, off-canvas, tooltip, komponen baru, API/endpoint, hook, store zustand, context, config, param, helper, tipe, serta saat review, audit, atau menyalin kode dari service lain. Berisi tabel routing tugas → reference (penamaan, import, struktur folder, alur data, komposisi halaman).
 ---
 
 # GX ONE Coding Rules
@@ -16,7 +16,7 @@ Aturan inti yang selalu berlaku sudah dimuat dari `.claude/rules/core.md`. Refer
 3. Untuk memilih komponen atau wadah (modal/off-canvas/halaman), baca juga skill `design-system`.
 4. Sebelum selesai, cocokkan dengan [Checklist](#checklist).
 
-Path di reference relatif terhadap `src/`. Jika `page/example/` sudah dihapus, file acuan contoh dibaca dari remote boilerplate: `git show boilerplate/feature/ai-assisted:src/page/example/test/ExampleTest.page.tsx` (remote ditambahkan lewat langkah 1 skill `sync-boilerplate`).
+Path di reference relatif terhadap `src/`. Jika `page/example/` sudah dihapus, file acuan contoh dibaca dari remote boilerplate: `git show boilerplate/<branch>:src/page/example/test/ExampleTest.page.tsx` (remote ditambahkan lewat langkah 1 skill `sync-boilerplate`).
 
 ## Tabel Routing
 

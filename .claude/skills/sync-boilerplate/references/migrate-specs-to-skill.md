@@ -15,7 +15,7 @@ Sebelumnya prosedur SDD, inisialisasi, dan sinkron ada di `docs/specs/README.md`
 
 1. **Tampilkan rencana ke user** (tabel di atas beserta file project yang terdampak) dan tunggu persetujuan.
 2. Cek perubahan khusus project pada file lama: `git diff <versi> HEAD -- docs/specs/constitution.md docs/specs/_template docs/specs/README.md`. Catat dan tampilkan ke user untuk di-merge ke file baru.
-3. Ambil dari boilerplate: `.claude/skills/sdd`, `.claude/skills/init-service`, `.claude/skills/sync-boilerplate`, `.claude/hooks`, `.claude/settings.json`, `docs/specs/README.md` (`git checkout boilerplate/feature/ai-assisted -- <path>`). Jika project sudah punya `.claude/settings.json`, merge blok `hooks`, jangan timpa.
+3. Ambil dari boilerplate: `.claude/skills/sdd`, `.claude/skills/init-service`, `.claude/skills/sync-boilerplate`, `.claude/hooks`, `.claude/settings.json`, `docs/specs/README.md` (`git checkout boilerplate/<branch> -- <path>`). Jika project sudah punya `.claude/settings.json`, merge blok `hooks`, jangan timpa.
 4. Merge perubahan khusus project dari langkah 2.
 5. Hapus file lama: `git rm -r docs/specs/constitution.md docs/specs/_template`. Spec milik project (`000-project/`, `NNN-*/`) **tidak** dihapus.
 6. Perbarui path lama di file milik project (`docs/specs/000-project/**`, `docs/specs/NNN-*/**`, dokumen domain, `CLAUDE.md`):

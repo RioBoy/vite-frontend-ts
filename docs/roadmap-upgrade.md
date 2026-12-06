@@ -24,7 +24,7 @@ Catatan kerja pemindahan boilerplate dari `arbimauday/boilerplate-vite-ts` ke re
 | #   | Branch             | Isi                                                                                                                                                           | Status  |
 | --- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | 1   | `master`           | Snapshot awal, `npm install`, baseline (`tsc` 0 error, `build` OK, `check:standard` 0 error, lint seluruh project 321 masalah lama)                           | Selesai |
-| 2   | `task/standalone`  | `App` selalu dirender, login selalu aktif, hapus `ShareApp.tsx` dan federation, `VITE_ROUTE_APP` kosong, identitas `vite-frontend-ts`, docs & skill           | -       |
+| 2   | `task/standalone`  | `App` selalu dirender, login selalu aktif, hapus `ShareApp.tsx` dan federation, `VITE_ROUTE_APP` kosong, identitas `vite-frontend-ts`, docs & skill           | Selesai |
 | 3   | `task/vite-8`      | Vite 8, `@vitejs/plugin-react` 6, Node ≥22.12 (`.nvmrc`, `engines`), rapikan `vite.config.ts`                                                                 | -       |
 | 4   | `task/react-19`    | React 19.3, `@types` 19, `zustand` 5, `IconBase` untuk `iconsax-react`, ganti `react-tagsinput`, `react-leaflet` 5, `antd` 6, typeahead 6.4, dll.             | -       |
 | 5   | `task/router-v7`   | `react-router-dom` → `react-router` ^7                                                                                                                        | -       |

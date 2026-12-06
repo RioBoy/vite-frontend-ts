@@ -4,8 +4,8 @@
 
 ## Langkah
 
-1. **Persiapan perbandingan**: remote `boilerplate` sudah di-fetch. Cek apakah history sama: `git merge-base HEAD boilerplate/feature/ai-assisted`. Catat di meta (`History git sama`). Jika berbeda, perbandingan dilakukan per file (`git diff --no-index` atau `git show boilerplate/feature/ai-assisted:<path>`), bukan lewat diff sejak versi.
-2. **Checker**: jika `check-standard.mjs` belum ada di project, ambil **sementara** ke root (skrip memindai `src/` relatif terhadap lokasinya): `git show boilerplate/feature/ai-assisted:check-standard.mjs > check-standard.mjs`, jalankan `node check-standard.mjs`, lalu hapus lagi. File permanennya dipasang di Step 2. Jika `docs/legacy-names.md` belum ada, GX12 tidak berjalan; cek nama lama secara manual dari `git show boilerplate/feature/ai-assisted:docs/legacy-names.md`.
+1. **Persiapan perbandingan**: remote `boilerplate` sudah di-fetch. Cek apakah history sama: `git merge-base HEAD boilerplate/<branch>`. Catat di meta (`History git sama`). Jika berbeda, perbandingan dilakukan per file (`git diff --no-index` atau `git show boilerplate/<branch>:<path>`), bukan lewat diff sejak versi.
+2. **Checker**: jika `check-standard.mjs` belum ada di project, ambil **sementara** ke root (skrip memindai `src/` relatif terhadap lokasinya): `git show boilerplate/<branch>:check-standard.mjs > check-standard.mjs`, jalankan `node check-standard.mjs`, lalu hapus lagi. File permanennya dipasang di Step 2. Jika `docs/legacy-names.md` belum ada, GX12 tidak berjalan; cek nama lama secara manual dari `git show boilerplate/<branch>:docs/legacy-names.md`.
 3. **Audit per kelompok** (boleh memakai subagent paralel, satu per kelompok; masing-masing hanya membaca):
 
     | Kelompok              | Yang dibandingkan                                                                                                                                                                                                                                                  |
