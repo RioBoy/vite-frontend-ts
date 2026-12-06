@@ -75,7 +75,7 @@ const ShortAddDropdownMenu = () => {
             {linkShortAdds.map((vm, index) => (
                 <Link
                     to={vm.url}
-                    className="dropdown-item profile-item d-flex justify-content-between align-items-start"
+                    className="menu-item profile-item d-flex justify-content-between align-items-start"
                     key={index}>
                     <div className="me-4">
                         <span className="icon">{vm.icon}</span> {vm.name}

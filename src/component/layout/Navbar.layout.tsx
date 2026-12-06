@@ -71,50 +71,50 @@ const NavbarLayout: FC<NavbarProps> = ({ title = '' }) => {
                     <FeatherMenu size={18} strokeWidth={1.3} />
                 </button>
 
-                <div className="dropdown d-block ms-2 me-3">
+                <div className="d-block ms-2 me-3">
                     <h5 className="fw-400 title-of-page text-ellipsis-line-1">
                         {__titleNavbar || title}
                     </h5>
                 </div>
 
-                <div className="mx-auto d-none d-lg-block">
+                <div className="mx-auto d-none lg:d-block">
                     <ButtonNavbarSearchServiceLoc />
                 </div>
 
-                <ul className="list-unstyled topbar-menu d-flex align-items-center float-end mb-0 Pms-lg-0 me-1">
+                <ul className="list-unstyled topbar-menu d-flex align-items-center ms-auto mb-0 me-1">
                     <li
-                        className="dropdown me-3 d-sm-block d-none"
+                        className="me-3 d-none sm:d-block"
                         id="navbar-link-created">
                         <button
-                            className="dropdown-toggle hide-arrow d-flex btn btn-tint-300 text-tint-100 btn-sm mt-0 btn-circle-icon"
+                            className="d-flex btn-solid theme-primary btn-sm mt-0 btn-circle-icon"
                             id="dropdownMenuCreate"
                             type="button"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false"
-                            aria-haspopup="true">
+                            data-bs-toggle="menu"
+                            data-bs-placement="bottom-end"
+                            aria-expanded="false">
                             <Plus size={20} />
                         </button>
                         <div
-                            className="dropdown-menu topbar-dropdown-menu"
+                            className="menu topbar-dropdown-menu"
                             aria-labelledby="dropdownMenuCreate">
                             <ShortAddDropdownMenu />
                         </div>
                     </li>
 
-                    <li className="dropdownP me-3 d-sm-block d-none">
+                    <li className="me-3 d-none sm:d-block">
                         <a
                             href="#"
-                            className="btn btn-link px-0 text-tint-100 dropdown-toggle hide-arrow"
+                            className="btn-link px-0 text-tint-100"
                             role="button"
                             onClick={() => actionModal(MDGeneralCheckOnu)}>
                             <IconBase icon={Cpu} variant="Bulk" size={24} />
                         </a>
                     </li>
 
-                    <li className="dropdownP me-3 d-sm-block d-none">
+                    <li className="me-3 d-none sm:d-block">
                         <a
                             href="#"
-                            className="btn btn-link px-0 text-tint-100 dropdown-toggle hide-arrow"
+                            className="btn-link px-0 text-tint-100"
                             role="button"
                             onClick={() => actionModal(MDGeneralCheckCoverage)}>
                             <IconBase
@@ -126,12 +126,12 @@ const NavbarLayout: FC<NavbarProps> = ({ title = '' }) => {
                     </li>
 
                     <li
-                        className="dropdownP me-3 d-sm-block d-none"
+                        className="me-3 d-none sm:d-block"
                         // id="link-service-apps"
                     >
                         <a
                             href="#"
-                            className="btn btn-link px-0 text-tint-100 dropdown-toggle hide-arrow"
+                            className="btn-link px-0 text-tint-100"
                             role="button"
                             // id="dropdownListServiceApps"
                             // data-bs-toggle="dropdown"
@@ -157,16 +157,14 @@ const NavbarLayout: FC<NavbarProps> = ({ title = '' }) => {
                     {/* LIST NOTIFICATION */}
                     <NotificationList />
 
-                    <li className="dropdown">
-                        <a
-                            className="align-items-center text-neutral-100 d-flex dropdown-toggle hide-arrow"
-                            data-toggle="dropdown"
-                            href="#"
-                            role="button"
+                    <li>
+                        <button
+                            className="btn-link p-0 d-flex align-items-center text-neutral-100"
+                            type="button"
                             id="dropdownMenuProfile"
-                            aria-haspopup="true"
-                            aria-expanded="false"
-                            data-bs-toggle="dropdown">
+                            data-bs-toggle="menu"
+                            data-bs-placement="bottom-end"
+                            aria-expanded="false">
                             <div className="thumbnail-wrapper circular d32">
                                 <img
                                     src={
@@ -179,15 +177,15 @@ const NavbarLayout: FC<NavbarProps> = ({ title = '' }) => {
                                     alt="Avatar"
                                 />
                             </div>
-                        </a>
+                        </button>
                         <div
-                            className="dropdown-menu topbar-dropdown-menu"
+                            className="menu topbar-dropdown-menu"
                             aria-labelledby="dropdownMenuProfile">
-                            <div className="dropdown-item p">
+                            <div className="menu-header">
                                 Version {String(__APP_VERSION__)}
                             </div>
                             <Link
-                                className="dropdown-item profile-item py-2"
+                                className="menu-item profile-item py-2"
                                 to="#"
                                 role="button"
                                 onClick={() => {
@@ -217,7 +215,7 @@ const NavbarLayout: FC<NavbarProps> = ({ title = '' }) => {
                                 )}
                             </Link>
                             <Link
-                                className="dropdown-item profile-item py-2"
+                                className="menu-item profile-item py-2"
                                 to="/">
                                 <span className="me-2">
                                     <IconBase icon={Home3} variant="Bulk" />
@@ -225,7 +223,7 @@ const NavbarLayout: FC<NavbarProps> = ({ title = '' }) => {
                                 Dashboard
                             </Link>
                             <Link
-                                className="dropdown-item profile-item py-2"
+                                className="menu-item profile-item py-2"
                                 to="#"
                                 role="button"
                                 onClick={() =>
@@ -240,7 +238,7 @@ const NavbarLayout: FC<NavbarProps> = ({ title = '' }) => {
                                 Service Menu
                             </Link>
                             <Link
-                                className="dropdown-item profile-item py-2"
+                                className="menu-item profile-item py-2"
                                 to="#"
                                 role="button"
                                 // disabled={isLoadingRefreshAccess}
@@ -256,7 +254,8 @@ const NavbarLayout: FC<NavbarProps> = ({ title = '' }) => {
                                 ) : null}
                             </Link>
                             <button
-                                className="dropdown-item profile-item py-2"
+                                type="button"
+                                className="menu-item profile-item py-2"
                                 id="logout-btn"
                                 onClick={() => _handleConfirmLogout()}>
                                 <span className="me-2">

@@ -24,7 +24,7 @@ const SidebarLayout = () => {
     return (
         <>
             <aside className="page-sidebar" data-pages="sidebar">
-                <div className="logo-container light-mode">
+                <div className="logo-container logo-light-mode">
                     <img
                         src={LOGO_DEFAULT}
                         className="logo-default"
@@ -38,7 +38,7 @@ const SidebarLayout = () => {
                     />
                 </div>
 
-                <div className="logo-container dark-mode d-none">
+                <div className="logo-container logo-dark-mode">
                     <img
                         src={LOGO_DEFAULT_WHITE}
                         className="logo-default"
@@ -56,7 +56,6 @@ const SidebarLayout = () => {
                     <ul className="nav_list mb-3 wp-sidebar">
                         <MainMenu />
                     </ul>
-                    <div className="clearfix"></div>
                 </div>
             </aside>
 

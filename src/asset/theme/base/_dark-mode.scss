@@ -10,6 +10,14 @@
 
 @use 'variable' as *;
 
+// Bootstrap 6 menulis `:root { color-scheme: light dark }` di luar layer, jadi tanpa
+// atribut tema warna ikut setelan OS. Perilaku GX: terang sampai atribut dipasang
+// (halaman login, sebelum context privat memasang tema). Sengaja di luar layer agar
+// bisa menimpa aturan Bootstrap tersebut; `[data-bs-theme]` tetap berlaku.
+:root:not([#{$theme-attribute-name}]) {
+    color-scheme: light;
+}
+
 @layer custom {
     [#{$theme-attribute-name}='dark'] {
         .wp-bottom-footer {

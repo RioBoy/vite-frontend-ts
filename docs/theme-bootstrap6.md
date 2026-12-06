@@ -69,6 +69,8 @@ Di `theme.scss`, Bootstrap dikonfigurasi lewat `@use 'bootstrap/scss/bootstrap' 
 -   Nilai dark ditulis sebagai pasangan `(light, dark)` di `$gx-palette` / `$gx-tokens` (`base/_variable.scss`).
 -   `_dark-mode.scss` hanya untuk override yang bukan warna token (filter, border tambahan, logo).
 -   Varian standalone (`master`): `$theme-main-wrapper: null`, style dirender di root. Varian `mfe` mengisi wrapper (`.customer`) agar style tidak bocor ke host.
+-   Tanpa atribut `data-bs-theme`, Bootstrap 6 mengikuti setelan OS (`color-scheme: light dark`). GX memaksa terang (`:root:not([data-bs-theme])` di `_dark-mode.scss`, sengaja di luar layer karena aturan Bootstrap-nya juga di luar layer), jadi halaman login tetap terang seperti dulu.
+-   Logo sidebar: `.logo-container.logo-light-mode` / `.logo-dark-mode`.
 -   Atribut lama `data-bs-theme-<service>` tidak dipakai lagi. `VITE_STYLE_THEME_MODE` tetap dipakai sebagai namespace localStorage dan prefix antd.
 
 ### 2.4 Sintaks class responsive
@@ -157,16 +159,16 @@ Library yang masih merender markup Bootstrap 5 diberi style GX sendiri, bukan la
 
 Dimuat di `plugin/_vendor.plugin.scss` dalam `@layer components`:
 
-| Library                   | CSS                                                             |
-| ------------------------- | --------------------------------------------------------------- |
-| bootstrap-icons           | `bootstrap-icons/font/bootstrap-icons`                          |
-| quill                     | `quill/dist/quill.snow`                                         |
-| flatpickr                 | `flatpickr/dist/flatpickr.min`                                  |
-| leaflet                   | `leaflet/dist/leaflet`                                          |
-| react-bootstrap-typeahead | `react-bootstrap-typeahead/css/Typeahead`                       |
-| react-phone-input-2       | `react-phone-input-2/lib/bootstrap`                             |
-| react-nestable            | `react-nestable/dist/styles/index`                              |
-| vanillajs-datepicker      | `vanillajs-datepicker/css/datepicker` (sampai tahap Datepicker) |
+| Library                   | CSS                                                                                    |
+| ------------------------- | -------------------------------------------------------------------------------------- |
+| bootstrap-icons           | `bootstrap-icons/font/bootstrap-icons.scss` (path font lewat alias `~bootstrap-icons`) |
+| quill                     | `quill/dist/quill.snow`                                                                |
+| flatpickr                 | `flatpickr/dist/flatpickr.min`                                                         |
+| leaflet                   | `leaflet/dist/leaflet`                                                                 |
+| react-bootstrap-typeahead | `react-bootstrap-typeahead/css/Typeahead`                                              |
+| react-phone-input-2       | `react-phone-input-2/lib/bootstrap`                                                    |
+| react-nestable            | `react-nestable/dist/styles/index`                                                     |
+| vanillajs-datepicker      | `vanillajs-datepicker/css/datepicker` (sampai tahap Datepicker)                        |
 
 Library baru yang membawa CSS ditambahkan ke daftar ini, lalu dicatat di tabel.
 
@@ -185,7 +187,7 @@ Dari gx-core-theme **1.2.8**. Kolom "Sumber" menunjukkan asal port: contoh (`gxm
 | `base/_button.scss`                                                       | Sudah             | contoh + 6.3 | 6.3: `wp-btn-filter`                                                                                                                                                                               |
 | `base/_form.scss`                                                         | Sebagian          | contoh + 6.3 | 6.3: `input-datepicker-ref`, `focus-required`. Belum: radio GX, `react-tel-input`, avatar input                                                                                                    |
 | `base/_container.scss`, `_navbar.scss`, `_table.scss`, `_pagination.scss` | Sudah             | contoh + 6.3 | 6.3: `tbl-spinner-load`                                                                                                                                                                            |
-| `base/_sidebar.scss`                                                      | Sebagian          | contoh       | Belum: sub-menu collapse (`.sub-menu`, `.menu-arrow`, `.menu-bullet`), dikerjakan bersama markup menu di 6.5                                                                                       |
+| `base/_sidebar.scss`                                                      | Sudah             | contoh + 6.5 | 6.5: sub-menu collapse (`.sub-menu`, `.menu-arrow`, `.menu-bullet`), disembunyikan saat sidebar kecil                                                                                              |
 | `base/_modal.scss`                                                        | Sudah → `_dialog` | contoh       | `.modal.slide-up` tidak dibawa                                                                                                                                                                     |
 | `base/_offcanvas.scss`                                                    | Sudah → `_drawer` | contoh       |                                                                                                                                                                                                    |
 | `base/_partial.scss`                                                      | Sebagian          | contoh + 6.3 | 6.3: nav tabs simple, `long-tab`, avatar, dropdown khusus, `box-preview-file`, `wrap-img-document`, hover, `icon-btn`, z-index, ukuran. Belum: card khusus (`card-currency`, …) yang tidak dipakai |

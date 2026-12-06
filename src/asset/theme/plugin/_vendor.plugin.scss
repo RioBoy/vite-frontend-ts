@@ -11,7 +11,19 @@
 @use 'sass:meta';
 
 @layer components {
-    @include meta.load-css('bootstrap-icons/font/bootstrap-icons');
+    // Path font ditulis ulang lewat alias `~bootstrap-icons` (vite.config.ts); path
+    // relatif bawaan `./fonts` tidak bisa di-resolve dari file ini.
+    @include meta.load-css(
+        'bootstrap-icons/font/bootstrap-icons.scss',
+        $with: (
+            'bootstrap-icons-font-src': (
+                url('~bootstrap-icons/font/fonts/bootstrap-icons.woff2')
+                    format('woff2'),
+                url('~bootstrap-icons/font/fonts/bootstrap-icons.woff')
+                    format('woff'),
+            )
+        )
+    );
     @include meta.load-css('quill/dist/quill.snow');
     @include meta.load-css('flatpickr/dist/flatpickr.min');
     @include meta.load-css('leaflet/dist/leaflet');
