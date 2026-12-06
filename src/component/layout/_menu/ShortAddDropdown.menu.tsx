@@ -1,3 +1,4 @@
+import { ReactElement } from 'react'
 import { Link } from 'react-router-dom'
 import {
     Broom,
@@ -8,12 +9,13 @@ import {
     Setting3,
     Signpost,
 } from 'iconsax-react'
+import IconBase from '@/component/general/IconBase'
 import { ShortAddObject } from '../type/layout.type'
 
 const createShortAddObject = (
     name: string,
     url: string,
-    icon: JSX.Element,
+    icon: ReactElement,
     shortCut: string[] = [],
 ): ShortAddObject => ({
     name,
@@ -23,31 +25,48 @@ const createShortAddObject = (
 })
 
 const linkShortAdds: ShortAddObject[] = [
-    createShortAddObject('Ticket', '#', <MessageTick variant="Bulk" />, [
-        '⌘',
-        '1',
-    ]),
-    createShortAddObject('Maintenance', '#', <Setting3 variant="Bulk" />, [
-        '⌘',
-        '2',
-    ]),
-    createShortAddObject('Wire Down', '#', <Electricity variant="Bulk" />, [
-        '⌘',
-        '3',
-    ]),
-    createShortAddObject('General', '#', <Microscope variant="Bulk" />, [
-        '⌘',
-        '4',
-    ]),
-    createShortAddObject('Gamas', '#', <Broom variant="Bulk" />, ['⌘', '5']),
-    createShortAddObject('Patrol', '#', <Signpost variant="Bulk" />, [
-        '⌘',
-        '6',
-    ]),
-    createShortAddObject('Project', '#', <ChartSuccess variant="Bulk" />, [
-        '⌘',
-        '7',
-    ]),
+    createShortAddObject(
+        'Ticket',
+        '#',
+        <IconBase icon={MessageTick} variant="Bulk" />,
+        ['⌘', '1'],
+    ),
+    createShortAddObject(
+        'Maintenance',
+        '#',
+        <IconBase icon={Setting3} variant="Bulk" />,
+        ['⌘', '2'],
+    ),
+    createShortAddObject(
+        'Wire Down',
+        '#',
+        <IconBase icon={Electricity} variant="Bulk" />,
+        ['⌘', '3'],
+    ),
+    createShortAddObject(
+        'General',
+        '#',
+        <IconBase icon={Microscope} variant="Bulk" />,
+        ['⌘', '4'],
+    ),
+    createShortAddObject(
+        'Gamas',
+        '#',
+        <IconBase icon={Broom} variant="Bulk" />,
+        ['⌘', '5'],
+    ),
+    createShortAddObject(
+        'Patrol',
+        '#',
+        <IconBase icon={Signpost} variant="Bulk" />,
+        ['⌘', '6'],
+    ),
+    createShortAddObject(
+        'Project',
+        '#',
+        <IconBase icon={ChartSuccess} variant="Bulk" />,
+        ['⌘', '7'],
+    ),
 ]
 
 const ShortAddDropdownMenu = () => {

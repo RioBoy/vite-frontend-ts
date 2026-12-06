@@ -32,6 +32,7 @@ import { useGlobalPrivateContext } from '@/context/GlobalPrivate.context'
 import ModalConfirmLogout from '@/common/misc/ModalConfirmLogout'
 import ButtonNavbarSearchServiceLoc from '@/common/misc/ButtonNavbarSearchServiceLoc'
 import LoadingSpinner from '@/component/loading/LoadingSpinner'
+import IconBase from '@/component/general/IconBase'
 import ShortAddDropdownMenu from './_menu/ShortAddDropdown.menu'
 import { NavbarProps } from './type/layout.type'
 
@@ -106,7 +107,7 @@ const NavbarLayout: FC<NavbarProps> = ({ title = '' }) => {
                             className="btn btn-link px-0 text-tint-100 dropdown-toggle hide-arrow"
                             role="button"
                             onClick={() => actionModal(MDGeneralCheckOnu)}>
-                            <Cpu variant="Bulk" size={24} />
+                            <IconBase icon={Cpu} variant="Bulk" size={24} />
                         </a>
                     </li>
 
@@ -116,7 +117,11 @@ const NavbarLayout: FC<NavbarProps> = ({ title = '' }) => {
                             className="btn btn-link px-0 text-tint-100 dropdown-toggle hide-arrow"
                             role="button"
                             onClick={() => actionModal(MDGeneralCheckCoverage)}>
-                            <LocationTick variant="Bulk" size={24} />
+                            <IconBase
+                                icon={LocationTick}
+                                variant="Bulk"
+                                size={24}
+                            />
                         </a>
                     </li>
 
@@ -133,7 +138,11 @@ const NavbarLayout: FC<NavbarProps> = ({ title = '' }) => {
                             // aria-haspopup="true"
                             // aria-expanded="false"
                             onClick={() => actionModal(MDGeneralServiceApp)}>
-                            <IconSaxMenu variant="Bulk" size={24} />
+                            <IconBase
+                                icon={IconSaxMenu}
+                                variant="Bulk"
+                                size={24}
+                            />
                         </a>
                         {/* /!*<div*!/
                  /!*   className="dropdown-menu topbar-dropdown-menu p-3"*!/
@@ -188,14 +197,20 @@ const NavbarLayout: FC<NavbarProps> = ({ title = '' }) => {
                                 {!isDarkMode() ? (
                                     <>
                                         <span className="me-2">
-                                            <Moon variant="Bulk" />
+                                            <IconBase
+                                                icon={Moon}
+                                                variant="Bulk"
+                                            />
                                         </span>
                                         Dark Mode
                                     </>
                                 ) : (
                                     <>
                                         <span className="me-2">
-                                            <Sun1 variant="Bulk" />
+                                            <IconBase
+                                                icon={Sun1}
+                                                variant="Bulk"
+                                            />
                                         </span>
                                         Light Mode
                                     </>
@@ -205,7 +220,7 @@ const NavbarLayout: FC<NavbarProps> = ({ title = '' }) => {
                                 className="dropdown-item profile-item py-2"
                                 to="/">
                                 <span className="me-2">
-                                    <Home3 variant="Bulk" />
+                                    <IconBase icon={Home3} variant="Bulk" />
                                 </span>
                                 Dashboard
                             </Link>
@@ -217,7 +232,10 @@ const NavbarLayout: FC<NavbarProps> = ({ title = '' }) => {
                                     actionModal(MDGeneralServiceApp)
                                 }>
                                 <span className="me-2">
-                                    <IconSaxMenu variant="Bulk" />
+                                    <IconBase
+                                        icon={IconSaxMenu}
+                                        variant="Bulk"
+                                    />
                                 </span>
                                 Service Menu
                             </Link>
@@ -228,7 +246,7 @@ const NavbarLayout: FC<NavbarProps> = ({ title = '' }) => {
                                 // disabled={isLoadingRefreshAccess}
                                 onClick={_handleRefreshAccess}>
                                 <span className="me-2">
-                                    <Refresh variant="Bulk" />
+                                    <IconBase icon={Refresh} variant="Bulk" />
                                 </span>
                                 Refresh Access
                                 {isLoadingRefreshAccess ? (
@@ -242,7 +260,7 @@ const NavbarLayout: FC<NavbarProps> = ({ title = '' }) => {
                                 id="logout-btn"
                                 onClick={() => _handleConfirmLogout()}>
                                 <span className="me-2">
-                                    <Logout variant="Bulk" />
+                                    <IconBase icon={Logout} variant="Bulk" />
                                 </span>
                                 Log Out
                             </button>

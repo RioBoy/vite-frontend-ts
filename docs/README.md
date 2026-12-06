@@ -51,14 +51,14 @@ Boilerplate untuk membuat aplikasi baru di platform GX ONE. Branch ini (`master`
 
 ## Tech Stack
 
--   React 18 + TypeScript (`strict: false`)
+-   React 19 + TypeScript (`strict: false`)
 -   Vite 8 (Rolldown, minify CSS lightningcss), Node ≥22.12. Standalone; Module Federation hanya di branch `mfe`
 -   React Router v6
--   Zustand (store data referensi)
+-   Zustand 5 (store data referensi)
 -   Bootstrap 5 (modal, off-canvas, tooltip, dropdown lewat JS Bootstrap), `gx-core-theme`, SCSS
--   Ant Design (terbatas, mis. `SelectTreeOption`), `rc-image` (preview gambar), `react-select`
+-   Ant Design 5 + `@ant-design/v5-patch-for-react-19` (diimpor di `main.tsx`; terbatas, mis. `SelectTreeOption`), `rc-image` (preview gambar), `react-select`
 -   Axios, lodash, moment
--   Icon: `iconsax-react` (utama), `react-feather`, `bootstrap-icons`
+-   Icon: `iconsax-react` (utama, lewat `IconBase`), `react-feather`, `bootstrap-icons`
 -   Lainnya: Quill (`TextEditor`), `react-phone-input-2`, Chart.js, Google Maps (`@react-google-maps/api`), Swiper
 
 ## Scripts

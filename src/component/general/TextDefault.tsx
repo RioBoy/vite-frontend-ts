@@ -3,6 +3,7 @@ import { isBoolean } from 'lodash'
 import { TickCircle, CloseCircle } from 'iconsax-react'
 import Card from '@/component/card/Card'
 import joinClassNameHelper from '@/helper/base/joinClassName.helper'
+import IconBase from './IconBase'
 import {
     BadgeRequiredProps,
     ContentTitleProps,
@@ -192,7 +193,8 @@ export const TextTrueOrFalse: FC<TextTrueOrFalseProps> = ({
             {isWithIcon ? (
                 <>
                     {value ? (
-                        <TickCircle
+                        <IconBase
+                            icon={TickCircle}
                             variant="Bold"
                             size={iconSize}
                             className={joinClassNameHelper(
@@ -201,7 +203,8 @@ export const TextTrueOrFalse: FC<TextTrueOrFalseProps> = ({
                             )}
                         />
                     ) : (
-                        <CloseCircle
+                        <IconBase
+                            icon={CloseCircle}
                             variant="Bold"
                             size={iconSize}
                             className={joinClassNameHelper(

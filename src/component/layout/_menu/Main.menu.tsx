@@ -6,6 +6,7 @@ import joinClassNameHelper from '@/helper/base/joinClassName.helper'
 import dashboardPath from '@/path/dashboard.path'
 import examplePath from '@/path/example.path'
 import { useGlobalPrivateContext } from '@/context/GlobalPrivate.context'
+import IconBase from '@/component/general/IconBase'
 import {
     labelSectionProps,
     linkMenuProps,
@@ -141,7 +142,7 @@ const MainMenu: FC<mainMenuProps> = ({ idDataBsParent = '#sidebarMenu' }) => {
             <li className="">
                 <LinkMenu
                     name="Dashboard"
-                    icon={<Home variant="Bulk" />}
+                    icon={<IconBase icon={Home} variant="Bulk" />}
                     to={dashboardPath.main}
                 />
             </li>
@@ -150,7 +151,7 @@ const MainMenu: FC<mainMenuProps> = ({ idDataBsParent = '#sidebarMenu' }) => {
                 <LinkMenuDropdown
                     name="Example"
                     to={examplePath.main}
-                    icon={<VoiceCricle variant="Bulk" />}
+                    icon={<IconBase icon={VoiceCricle} variant="Bulk" />}
                     idControl="example"
                     subMenus={[
                         _configParamSubMenu('Test', examplePath.test.main),

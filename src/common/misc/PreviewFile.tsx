@@ -7,6 +7,7 @@ import joinClassNameHelper from '@/helper/base/joinClassName.helper'
 import HoverZoom from '@/component/general/HoverZoom'
 import { downloadBlob } from '@/config/storage.config'
 import CreatePortalLayout from '@/component/layout/CreatePortal.layout'
+import IconBase from '@/component/general/IconBase'
 import ModalPreviewFile from './ModalPreviewFile'
 import { PreviewFileProps } from './type/misc.type'
 
@@ -137,7 +138,7 @@ const PreviewFile = ({
                                 role="status"
                             />
                         ) : (
-                            <Eye variant="Bulk" size={16} />
+                            <IconBase icon={Eye} variant="Bulk" size={16} />
                         )}
                     </div>
                 </button>

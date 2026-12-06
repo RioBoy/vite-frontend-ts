@@ -1,6 +1,7 @@
 import { CloudCross } from 'iconsax-react'
 import ModalMiddle from '@/component/modal/ModalMiddle'
 import { MDTokenExpired } from '@/config/modal.config'
+import IconBase from '@/component/general/IconBase'
 
 const ConfirmAuthExpired = () => {
     return (
@@ -8,7 +9,7 @@ const ConfirmAuthExpired = () => {
             <ModalMiddle id={MDTokenExpired} width="300" isCentered isHideClose>
                 <div className="text-center">
                     <div className="text-danger-200 w-100">
-                        <CloudCross size="72" variant="Bulk" />
+                        <IconBase icon={CloudCross} size="72" variant="Bulk" />
                     </div>
 
                     <h5 className="text-danger-200 mt-3">Expired Tokens</h5>

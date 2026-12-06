@@ -48,6 +48,10 @@ Membuat `SelectOption<Nama>` baru: ikuti [form.md](form.md) bagian "Membuat `Sel
 
 Lihat skill `design-system`: `references/components/general.md`.
 
+| Komponen   | File                             | Fungsi                                                                                   |
+| ---------- | -------------------------------- | ---------------------------------------------------------------------------------------- |
+| `IconBase` | `component/general/IconBase.tsx` | Render ikon `iconsax-react` (`<IconBase icon={Trash} />`); wajib di React 19, lihat GX17 |
+
 ## 4. `component/card`
 
 Lihat skill `design-system`: `references/components/card.md`.

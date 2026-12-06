@@ -1,4 +1,4 @@
-import { ReactNode } from 'react'
+import { ReactElement, ReactNode } from 'react'
 
 // Main Menu
 export interface labelSectionProps {
@@ -30,7 +30,7 @@ export interface menuDropdownProps extends linkMenuProps {
 export interface ShortAddObject {
     name: string
     url: string
-    icon: JSX.Element
+    icon: ReactElement
     shortCut?: string[]
 }
 

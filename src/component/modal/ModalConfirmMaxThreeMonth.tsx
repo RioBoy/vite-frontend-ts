@@ -3,6 +3,7 @@ import { isFunction } from 'lodash'
 import { CalendarRemove } from 'iconsax-react'
 import actionModal from '@/helper/base/actionModal.helper'
 import { MDGeneralFilterMaxThreeMonth } from '@/config/modal.config'
+import IconBase from '@/component/general/IconBase'
 import ModalMiddle from './ModalMiddle'
 import { ModalConfirmMaxThreeMonthProps } from './type/modal.type'
 
@@ -19,7 +20,7 @@ const ModalConfirmMaxThreeMonth: FC<ModalConfirmMaxThreeMonthProps> = ({
         <ModalMiddle id={idModal} isCentered isHideClose isCloseAnywhere>
             <div className="text-center">
                 <div className="text-danger-200 w-100">
-                    <CalendarRemove size="72" variant="Bulk" />
+                    <IconBase icon={CalendarRemove} size="72" variant="Bulk" />
                 </div>
 
                 <h5 className="text-neutral-100 mt-4">
