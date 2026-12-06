@@ -44,7 +44,6 @@ const ModalWithActionFormCRUDLogic: FC<ModalWithActionFormCRUDLogicProps> = (
         isUseDefaultInput = true,
         defaultInputNumberOnly = false,
 
-        isCentered = false,
         isScrollable = false,
         isUseDefaultTitle = true,
 
@@ -132,7 +131,6 @@ const ModalWithActionFormCRUDLogic: FC<ModalWithActionFormCRUDLogicProps> = (
                     : title
             }
             isHideClose={isHideClose}
-            isCentered={isCentered}
             isScrollable={isScrollable}
             classNameModalDialog={classNameModalDialog}
             width={width}
@@ -160,7 +158,7 @@ const ModalWithActionFormCRUDLogic: FC<ModalWithActionFormCRUDLogicProps> = (
                 </WrapFormContext>
 
                 <div className="row mt-3">
-                    <div className="col-md-12">
+                    <div className="md:col-12">
                         <BtnPrimary
                             isOutline
                             disabled={isLoading}

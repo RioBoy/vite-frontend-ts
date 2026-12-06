@@ -339,7 +339,7 @@ useEffect(() => {
 
 ### Styling
 
--   Pakai utility class Bootstrap dan `gx-core-theme` (`row`, `col-md-6`, `mb-2`, `fs-14`, `fw-500`, `text-neutral-100`, `btn-neutral-500`, ...).
+-   Pakai utility class Bootstrap dan `gx-core-theme` (`row`, `md:col-6`, `mb-2`, `fs-14`, `fw-500`, `text-neutral-100`, `bg-neutral-500`, ...). Tombol memakai komponen `Btn*`; pemetaan class Bootstrap 5 → 6 ada di `docs/theme-bootstrap6.md`.
 -   Style custom baru ditaruh di dalam class wrapper di `asset/theme/theme-config.scss` atau file `asset/theme/custom/_<nama>.custom.scss`.
 -   **Jangan menulis inline style** (`style={{ ... }}`, prop `otherStyle`, dll.) jika tidak diminta user. Jika inline style terasa perlu (termasuk untuk nilai dinamis), tanyakan ke user dulu sebelum menuliskannya.
 -   Pengecualian yang sudah disetujui: `otherStyle` di `BadgeStatusGeneral` untuk warna dari response API, lewat helper `backgroundColorAndColor<Nama>`. Detail: [composition.md](composition.md) bagian 2d.

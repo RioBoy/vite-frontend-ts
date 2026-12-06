@@ -16,18 +16,14 @@ const Card: FC<CardProps> = ({
             {title ? (
                 <div
                     className={joinClassNameHelper(
-                        'card-header border-0 bg-white',
+                        'card-header border-0 bg-white-mood-theme',
                         classNameHeader,
                     )}>
                     <div
-                        className={joinClassNameHelper(
-                            'card-title',
-                            classNameTitle,
-                            {
-                                'my-2': isUseDefaultMarginTitle,
-                            },
-                        )}>
-                        <div className="fw-500 fs-18 text-blackP text-neutral-100 mb-0">
+                        className={joinClassNameHelper(classNameTitle, {
+                            'my-2': isUseDefaultMarginTitle,
+                        })}>
+                        <div className="fw-500 fs-18 text-neutral-100 mb-0">
                             {title}
                         </div>
                     </div>

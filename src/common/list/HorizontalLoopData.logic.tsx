@@ -10,7 +10,7 @@ const HorizontalLoopDataLogic: FC<HorizontalLoopDataLogicProps> = ({
     className = '',
     isLastMarginBottom = false,
 }) => {
-    const { titleColumn = 'col-md-3', contentColumn = 'col-md-8' } = config
+    const { titleColumn = 'md:col-3', contentColumn = 'md:col-8' } = config
 
     return (
         <div

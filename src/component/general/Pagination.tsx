@@ -123,14 +123,14 @@ const Pagination: FC<PaginationProps> = (props) => {
 
     return (
         <div className={joinClassNameHelper('row', props.className)}>
-            <div className="col-md-12">
-                <div className="float-md-start">
+            <div className="md:col-12">
+                <div className="md:float-start">
                     <p className="text-end mt-1">
                         Results {props.pagination.count} of{' '}
                         {props.pagination.total}
                     </p>
                 </div>
-                <div className="float-md-end">
+                <div className="md:float-end">
                     <ul className={'pagination d-inline-block'}>{pages}</ul>
                 </div>
             </div>

@@ -131,7 +131,7 @@ const ExampleNestablePage = () => {
                                 <NotAvailable />
                             ) : (
                                 <div className="row">
-                                    <div className="col-md">
+                                    <div className="md:col">
                                         <Nestable
                                             items={__list}
                                             renderItem={(data) => {

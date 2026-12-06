@@ -6,6 +6,7 @@ import {
     MenuIconDropDownProps,
 } from './type/general.type'
 
+// Bootstrap 6 Menu: toggle `data-bs-toggle="menu"` + `.menu` berisi `.menu-item`.
 export const DropdownBtnPrimary: FC<DropdownBtnPrimaryProps> = ({
     isOutline = false,
     classNameBtn = '',
@@ -19,30 +20,28 @@ export const DropdownBtnPrimary: FC<DropdownBtnPrimaryProps> = ({
     icon,
     children,
 }) => (
-    <div className={joinClassNameHelper('dropdown', className)}>
+    <div className={className}>
         <button
             className={joinClassNameHelper(
-                'btn dropdown-toggle',
-                isOutline ? 'btn-outline-primary' : 'btn-primary',
+                'btn',
+                isOutline
+                    ? 'btn-outline theme-primary'
+                    : 'btn-solid theme-primary',
                 classNameBtn,
                 isIcon && 'd-flex align-items-center',
             )}
             disabled={disabled}
             type={type}
-            data-bs-toggle="dropdown"
+            data-bs-toggle="menu"
             aria-expanded="false"
             onClick={handle}>
             {title}
             {isIcon ? icon : null}
         </button>
 
-        <ul
-            className={joinClassNameHelper(
-                'dropdown-menu',
-                classNameDropdownMenu,
-            )}>
+        <div className={joinClassNameHelper('menu', classNameDropdownMenu)}>
             {children}
-        </ul>
+        </div>
     </div>
 )
 
@@ -59,30 +58,28 @@ export const DropdownBtnInfo: FC<DropdownBtnPrimaryProps> = ({
     icon,
     children,
 }) => (
-    <div className={joinClassNameHelper('dropdown', className)}>
+    <div className={className}>
         <button
             className={joinClassNameHelper(
-                'btn dropdown-toggle',
-                isOutline ? 'btn-outline-neutral-300' : 'btn-neutral-300',
+                'btn',
+                isOutline
+                    ? 'btn-outline theme-secondary'
+                    : 'btn-solid theme-secondary',
                 classNameBtn,
                 isIcon && 'd-flex align-items-center',
             )}
             disabled={disabled}
             type={type || 'button'}
-            data-bs-toggle="dropdown"
+            data-bs-toggle="menu"
             aria-expanded="false"
             onClick={handle}>
             {title}
             {isIcon ? icon : null}
         </button>
 
-        <ul
-            className={joinClassNameHelper(
-                'dropdown-menu',
-                classNameDropdownMenu,
-            )}>
+        <div className={joinClassNameHelper('menu', classNameDropdownMenu)}>
             {children}
-        </ul>
+        </div>
     </div>
 )
 
@@ -96,30 +93,21 @@ export const MenuIconDropDown: FC<MenuIconDropDownProps> = ({
     const myId = id || 'drop-action'
 
     return (
-        <div
-            className={joinClassNameHelper(
-                'dropdown dropdown-action',
-                className,
-            )}>
+        <div className={joinClassNameHelper('dropdown-action', className)}>
             <a
-                className={joinClassNameHelper(
-                    'dropdown-toggle',
-                    classNameDropdownToggle,
-                )}
+                className={classNameDropdownToggle}
                 href="#"
                 role="button"
                 id={myId}
-                data-bs-toggle="dropdown"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
                 aria-expanded="false"
                 onClick={(e) => e.stopPropagation()}>
                 <MoreHorizontal size={18} />
             </a>
 
             <div
-                className={joinClassNameHelper(
-                    'dropdown-menu dropdown-menu-right',
-                    classNameDropdownMenu,
-                )}
+                className={joinClassNameHelper('menu', classNameDropdownMenu)}
                 aria-labelledby={myId}>
                 {children}
             </div>

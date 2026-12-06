@@ -2,7 +2,12 @@
 
 ## 1. Modal
 
-Modal memakai Bootstrap JS. Buka/tutup lewat `actionModal(id, hidden)` dengan ID dari config, dan render modal di dalam `CreatePortalLayout`.
+Modal memakai Bootstrap 6 Dialog (`<dialog class="dialog">`). Buka/tutup lewat `actionModal(id, hidden)` dengan ID dari config, dan render modal di dalam `CreatePortalLayout`.
+
+-   Lebar diatur lewat prop `width` (angka = px, default `650`), yang mengisi variabel CSS `--dialog-width`. Jangan memakai class ukuran (`modal-lg`, `dialog-lg`); nilainya kalah oleh `width`.
+-   Tidak ada prop `zIndex` atau `isCentered`: `<dialog>` selalu di atas halaman (top layer) dan berada di tengah.
+-   Event dialog: `shown.bs.dialog` / `hidden.bs.dialog` (bukan `*.bs.modal`).
+-   `isCloseAnywhere`: backdrop dan tombol Esc menutup dialog (`data-bs-backdrop` / `data-bs-keyboard`).
 
 ### a. ID — `src/config/modal.config.ts`
 
@@ -30,7 +35,7 @@ const ModalExampleDetail: FC<ModalExampleDetailProps> = ({
     <ModalMiddle
         id={id}
         title={title}
-        classNameModalDialog="modal-lg"
+        width={800}
         closeAction={actions.closeModal}>
         {detail?.name || '-'}
     </ModalMiddle>
@@ -142,14 +147,16 @@ Sama dengan modal, tetapi:
 
 -   ID di `config/offCanvas.config.ts` (`OC...`)
 -   Dibuka dengan `actionOffCanvas(id, hidden)` dari `@/helper/actionOffCanvas.helper`
--   Komponen dasar `OffCanvasGeneral`
+-   Komponen dasar `OffCanvasGeneral`, dirender sebagai Bootstrap 6 Drawer (`<dialog class="drawer">`)
+-   Posisi lewat `className`: `drawer-start` (default) atau `drawer-end`; lebar lewat prop `width` (variabel CSS `--drawer-width`)
+-   Event: `shown.bs.drawer` / `hidden.bs.drawer`; tidak ada prop `zIndex`
 
 ```tsx
 <CreatePortalLayout>
     <OffCanvasGeneral
         id={OCExampleFeatureForm}
         title="Add Example"
-        className="offcanvas-end"
+        className="drawer-end"
         width="50vw"
         isCloseAnywhere
         closeAction={_handleClose}
@@ -164,7 +171,7 @@ Sama dengan modal, tetapi:
 </CreatePortalLayout>
 ```
 
--   `isCloseAnywhere`: backdrop bisa diklik; `closeAction` juga dipanggil saat off-canvas tertutup (`hidden.bs.offcanvas`).
+-   `isCloseAnywhere`: backdrop bisa diklik; `closeAction` juga dipanggil saat off-canvas tertutup (`hidden.bs.drawer`).
 -   `isUseFormWrap` + `actions.handleSubmit`: isi off-canvas dibungkus `<form>`, jadi footer bisa memakai tombol `type="submit"`.
 -   Form add/edit siap pakai: `OffCanvasWithActionFormCRUDLogic` (prop sama dengan versi modal, default dari kanan, lebar `50vw`, `isCloseAnywhere = true`).
 

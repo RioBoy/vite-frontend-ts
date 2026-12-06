@@ -11,10 +11,10 @@ const CardCount: FC<CardCountProps> = ({
     return (
         <div
             className={joinClassNameHelper(
-                'card card-body border-0 mb-3 mb-md-4 w-100',
+                'card card-body border-0 mb-3 md:mb-4 w-100',
                 className,
             )}>
-            <div className="d-flex align-items-md-start">
+            <div className="d-flex md:align-items-start">
                 <div className="me-3">
                     <div className="avatar-36 d-flex align-items-center justify-content-center circular bg-neutral-500 text-neutral-100">
                         {icon}

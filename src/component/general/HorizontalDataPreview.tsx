@@ -8,14 +8,14 @@ const HorizontalDataPreview: FC<HorizontalDataPreviewProps> = ({
     isLayoutContentDefault = true,
     isLayoutTitleDefault = true,
     subTitle = '',
-    classNameTitleColumn = 'col-md-3',
-    classNameContentColumn = 'col-md-8',
+    classNameTitleColumn = 'md:col-3',
+    classNameContentColumn = 'md:col-8',
 }) => {
     return (
-        <div className="row pb-md-3 pb-4">
+        <div className="row md:pb-3 pb-4">
             <div
                 className={joinClassNameHelper(
-                    'mb-2 mb-md-0',
+                    'mb-2 md:mb-0',
                     classNameTitleColumn,
                 )}>
                 {isLayoutTitleDefault ? (

@@ -52,7 +52,7 @@ const PreviewFileModalMultiLogic = <T extends PreviewFileBase>({
     externalContent = null,
 
     className = '',
-    classNameColumnPreview = 'col-md-4',
+    classNameColumnPreview = 'md:col-4',
     classNameImagePreview = '',
     children = null,
 }: PreviewFileModalMultiLogicProps<T>) => {
@@ -96,13 +96,13 @@ const PreviewFileModalMultiLogic = <T extends PreviewFileBase>({
                                   return (
                                       <div className="rc-image-preview-operations">
                                           <button
-                                              className="bg-transparent border-0 text-reset rc-image-preview-operations-operation rc-image-preview-operations-operation-zoomIn"
+                                              className="bg-transparent border-0 fg-reset rc-image-preview-operations-operation rc-image-preview-operations-operation-zoomIn"
                                               onClick={onZoomOut}>
                                               <MinusCircle size={26} />
                                           </button>
 
                                           <button
-                                              className="bg-transparent border-0 text-reset rc-image-preview-operations-operation rc-image-preview-operations-operation-zoomOut"
+                                              className="bg-transparent border-0 fg-reset rc-image-preview-operations-operation rc-image-preview-operations-operation-zoomOut"
                                               onClick={onZoomIn}>
                                               <PlusCircle size={26} />
                                           </button>

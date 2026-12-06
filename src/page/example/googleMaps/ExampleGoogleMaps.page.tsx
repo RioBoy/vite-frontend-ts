@@ -82,7 +82,7 @@ const ExampleGoogleMapsPage = () => {
             </div>
 
             <div className="row">
-                <div className="col-lg-8 mb-3 mb-lg-0">
+                <div className="lg:col-8 mb-3 lg:mb-0">
                     <Card title="Map">
                         <GoogleMapLogic
                             lat={location.lat}
@@ -96,7 +96,7 @@ const ExampleGoogleMapsPage = () => {
                     </Card>
                 </div>
 
-                <div className="col-lg-4">
+                <div className="lg:col-4">
                     <CardSelectedLocation
                         location={location}
                         actions={{

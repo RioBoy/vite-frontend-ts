@@ -29,7 +29,7 @@ const TestTableData: FC<TestTableDataProps> = ({
 }) => {
     return (
         <div className="row overflow-y position-relative">
-            <div className="col-md-12">
+            <div className="md:col-12">
                 <TableThemeLogic
                     className="tbl-last-no-border"
                     ths={[
@@ -65,7 +65,7 @@ const TestTableData: FC<TestTableDataProps> = ({
                                         {vm.address || '-'}
                                     </p>
 
-                                    <p className="fw-500 text-primary my-2">
+                                    <p className="fw-500 fg-primary my-2">
                                         {vm.number ? `#${vm.number}` : '-'}
                                     </p>
 

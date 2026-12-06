@@ -304,7 +304,7 @@ const OpenStreetMapLogic: FC<OpenStreetMapLogicProps> = ({
                         <div className="p-2 over-map-card-white">
                             <div className="m-1">
                                 <div className="d-flex align-items-center justify-content-between mb-2">
-                                    <span className="badge rounded-pill text-bg-neutral-500">
+                                    <span className="badge rounded-pill bg-neutral-500 text-neutral-100">
                                         Target
                                     </span>
                                     <X
@@ -334,7 +334,7 @@ const OpenStreetMapLogic: FC<OpenStreetMapLogicProps> = ({
                                 {coordinateIsValid ? (
                                     <span
                                         onClick={_handleChangeTargetMarker}
-                                        className="cursor-pointer text-primary fs-14 fw-bold ms-2">
+                                        className="cursor-pointer fg-primary fs-14 fw-bold ms-2">
                                         Go
                                     </span>
                                 ) : null}

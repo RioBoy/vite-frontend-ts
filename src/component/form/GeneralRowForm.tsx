@@ -12,8 +12,8 @@ const GeneralRowForm: FC<RowFormProps> = ({
         <RowForm
             label={label}
             isRequired={isRequired}
-            classNameColumnLabel="col-md-3 col-lg-3"
-            classNameColumnChild="col-md-9"
+            classNameColumnLabel="md:col-3 lg:col-3"
+            classNameColumnChild="md:col-9"
             {...otherProps}>
             {children}
         </RowForm>

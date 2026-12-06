@@ -35,7 +35,7 @@ const OffCanvasWithActionFormCRUDLogic: FC<
 
         width = '50vw',
 
-        className = 'offcanvas-end',
+        className = 'drawer-end',
         classNameHeader = '',
         classNameBody = '',
 
@@ -139,7 +139,7 @@ const OffCanvasWithActionFormCRUDLogic: FC<
         if (isCloseAnywhere) {
             const offCanvas = document.getElementById(id)
 
-            offCanvas.addEventListener('hidden.bs.offcanvas', () => {
+            offCanvas.addEventListener('hidden.bs.drawer', () => {
                 if (isUseEmptySelect && isFunction(configHandle.emptySelect)) {
                     configHandle.emptySelect()
                 }
@@ -167,7 +167,7 @@ const OffCanvasWithActionFormCRUDLogic: FC<
             footerContent={
                 <>
                     <div className="row">
-                        <div className="col-md-12">
+                        <div className="md:col-12">
                             <BtnPrimary
                                 isOutline
                                 disabled={isDisabledBtn || isLoading}

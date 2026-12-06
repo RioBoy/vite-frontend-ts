@@ -79,7 +79,7 @@ const FormInputTimePicker: FC<FormInputTimePickerProps> = (props) => {
                 'btn-flatpickr-clear',
                 'btn',
                 'btn-sm',
-                'btn-gray-400',
+                'bg-gray-400',
                 'd-block',
                 'm-2',
             )
@@ -95,7 +95,7 @@ const FormInputTimePicker: FC<FormInputTimePickerProps> = (props) => {
     }
 
     useEffect(() => {
-        const modals = document.querySelectorAll('.modal')
+        const modals = document.querySelectorAll('dialog.dialog')
         const elem = document.getElementById(idInput)
         const timePicker = _configTimePicker(elem)
 
@@ -109,11 +109,11 @@ const FormInputTimePicker: FC<FormInputTimePickerProps> = (props) => {
         // Handle in modal
         if (modals.length && isResetValue) {
             modals?.forEach((modal) => {
-                modal?.addEventListener('shown.bs.modal', () => {
+                modal?.addEventListener('shown.bs.dialog', () => {
                     timePicker.setDate(timePicker.input.value || '', true)
                 })
 
-                modal?.addEventListener('hidden.bs.modal', () => {
+                modal?.addEventListener('hidden.bs.dialog', () => {
                     timePicker.clear()
                 })
             })

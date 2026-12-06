@@ -95,6 +95,20 @@
         }
     }
 
+    // Dialog tanpa kotak (ModalPreviewImage, ModalPreviewFile): isi melayang di
+    // atas backdrop. Pengganti `.modal-content.bg-transparent` Bootstrap 5.
+    .dialog-transparent {
+        --dialog-width: 800px;
+        padding: 0;
+        background-color: transparent;
+        box-shadow: none;
+        overflow: visible;
+
+        .dialog-body {
+            padding: 0;
+        }
+    }
+
     // Dialog menempel di kanan layar (panel detail)
     .dialog-position-right {
         margin: 0 0 0 auto;

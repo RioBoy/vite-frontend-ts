@@ -59,22 +59,22 @@ const MapInvalidateOnModalShown: FC<{ modalId: string }> = ({ modalId }) => {
         const modal = document.getElementById(modalId)
         const _handleShown = () => map.invalidateSize()
 
-        modal?.addEventListener('shown.bs.modal', _handleShown)
+        modal?.addEventListener('shown.bs.dialog', _handleShown)
 
-        return () => modal?.removeEventListener('shown.bs.modal', _handleShown)
+        return () => modal?.removeEventListener('shown.bs.dialog', _handleShown)
     }, [map, modalId])
 
     return null
 }
 ```
 
-Gunakan event `shown.bs.modal` (setelah animasi selesai), **bukan** `show.bs.modal`.
+Gunakan event `shown.bs.dialog` (setelah animasi selesai), **bukan** `show.bs.dialog`.
 
 ### b. Reset peta saat modal ditutup
 
--   Tetap gunakan `isClearMarker` yang di-set `true` saat event `hidden.bs.modal`, lalu kembali `false` saat modal dibuka (`shown.bs.modal`).
+-   Tetap gunakan `isClearMarker` yang di-set `true` saat event `hidden.bs.dialog`, lalu kembali `false` saat modal dibuka (`shown.bs.dialog`).
 -   Kosongkan juga data coverage di parent (`setDetailLocation({})`).
--   Listener `shown.bs.modal` / `hidden.bs.modal` di `ModalWithActionCheckCoverage` saat ini tidak dilepas (tidak ada `removeEventListener` di cleanup `useEffect`). Tambahkan cleanup saat migrasi.
+-   Listener `shown.bs.dialog` / `hidden.bs.dialog` di `ModalWithActionCheckCoverage` saat ini tidak dilepas (tidak ada `removeEventListener` di cleanup `useEffect`). Tambahkan cleanup saat migrasi.
 
 ### c. Anchor ikon
 

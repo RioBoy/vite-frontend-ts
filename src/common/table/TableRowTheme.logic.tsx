@@ -40,7 +40,7 @@ const TableRowThemeLogic: FC<TableRowThemeLogicProps> = ({
 
                     return !isNull(content) ? (
                         <div
-                            className={className || 'col-md'}
+                            className={className || 'md:col'}
                             key={idx}
                             {...attribute}>
                             <div className="fw-500 mb-0">{content}</div>
@@ -81,7 +81,7 @@ const TableRowThemeLogic: FC<TableRowThemeLogicProps> = ({
 
                                 return (
                                     <div
-                                        className={className || 'col-md'}
+                                        className={className || 'md:col'}
                                         key={index}
                                         {...attribute}>
                                         {content}

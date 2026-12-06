@@ -68,13 +68,13 @@ Acuan: `page/setting/general/container/SettingGeneralTabStatus.tsx` (dengan filt
 return (
     <>
         <div className="row mb-4">
-            <div className="col-md">
+            <div className="md:col">
                 <h5 className="fw-500 fs-18 text-neutral-100">Email</h5>
             </div>
         </div>
 
         <div className="row overflow-y position-relative">
-            <div className="col-md-12">
+            <div className="md:col-12">
                 <TableThemeLogic ths={[...]} isLoading={__isLoading} isWrapHeader>
                     {/* baris */}
                 </TableThemeLogic>
@@ -98,7 +98,7 @@ const { __list, __isLoading, __search, __actionPagination, __actionChange, __act
 return (
     <>
         <div className="row">
-            <div className="col-md">
+            <div className="md:col">
                 <h5 className="fw-500 fs-18 text-neutral-100">Status</h5>
             </div>
         </div>
@@ -117,7 +117,7 @@ return (
             isStatus={false}
             isAdvance={false}
             baseContent={
-                <div className="col-md-4 col-lg-3 mb-lg-0 mb-2">
+                <div className="md:col-4 lg:col-3 lg:mb-0 mb-2">
                     <SelectOptionStatusType label="Status Type" name="typeId" isUseHook className="mb-0" />
                 </div>
             }
@@ -125,7 +125,7 @@ return (
         />
 
         <div className="row overflow-y position-relative">
-            <div className="col-md-12">
+            <div className="md:col-12">
                 <TableThemeLogic ths={[...]} isLoading={__isLoading} isWrapHeader>
                     {/* baris */}
                 </TableThemeLogic>

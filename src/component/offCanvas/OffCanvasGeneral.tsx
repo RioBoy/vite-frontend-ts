@@ -1,4 +1,4 @@
-import { FC, useEffect, useId, useRef } from 'react'
+import { CSSProperties, FC, useEffect, useId, useRef } from 'react'
 import { isEmpty, isFunction } from 'lodash'
 import joinClassNameHelper from '@/helper/base/joinClassName.helper'
 import FormWrap from '@/component/wrapping/Form.wrap'
@@ -44,10 +44,10 @@ const OffCanvasContentDefault: FC<OffCanvasContentDefaultProps> = (props) => {
             {!isHideTitle ? (
                 <div
                     className={joinClassNameHelper(
-                        'offcanvas-header',
+                        'drawer-header',
                         classNameHeader,
                     )}>
-                    <h5 className="title" id={offCanvasLabel}>
+                    <h5 className="drawer-title title" id={offCanvasLabel}>
                         {title}
                     </h5>
 
@@ -63,23 +63,19 @@ const OffCanvasContentDefault: FC<OffCanvasContentDefaultProps> = (props) => {
                             <button
                                 type="button"
                                 className="btn-close"
-                                data-bs-dismiss="offcanvas"
+                                data-bs-dismiss="drawer"
                                 aria-label="Close"
                             />
                         ))}
                 </div>
             ) : null}
 
-            <div
-                className={joinClassNameHelper(
-                    'offcanvas-body',
-                    classNameBody,
-                )}>
+            <div className={joinClassNameHelper('drawer-body', classNameBody)}>
                 {children}
             </div>
 
             {isUseFooter && !isEmpty(footerContent) ? (
-                <div className="offcanvas-footer">{footerContent}</div>
+                <div className="drawer-footer">{footerContent}</div>
             ) : null}
         </>
     )
@@ -89,11 +85,10 @@ const OffCanvasGeneral: FC<OffCanvasGeneralProps> = (props) => {
     const {
         id = '',
         title = '',
-        className = 'offcanvas-start',
+        className = 'drawer-start',
         classNameHeader = '',
         classNameBody = '',
 
-        zIndex = 1055,
         width = 400,
 
         isHideTitle = false,
@@ -115,7 +110,7 @@ const OffCanvasGeneral: FC<OffCanvasGeneralProps> = (props) => {
         },
     } = props
 
-    const offCanvasRef = useRef<HTMLDivElement>(null)
+    const offCanvasRef = useRef<HTMLDialogElement>(null)
 
     const uniqueId = useId()
     const offCanvasLabel = `label-${id || uniqueId}`
@@ -133,24 +128,28 @@ const OffCanvasGeneral: FC<OffCanvasGeneralProps> = (props) => {
             props.closeAction?.()
         }
 
-        element.addEventListener('hidden.bs.offcanvas', handleHidden)
+        element.addEventListener('hidden.bs.drawer', handleHidden)
 
         return () => {
-            element.removeEventListener('hidden.bs.offcanvas', handleHidden)
+            element.removeEventListener('hidden.bs.drawer', handleHidden)
         }
     }, [isCloseAnywhere, props.closeAction])
 
+    const styleWidth = {
+        '--drawer-width': typeof width === 'number' ? `${width}px` : width,
+    } as CSSProperties
+
+    // Bootstrap 6: <dialog class="drawer">. Dibuka/ditutup dengan actionOffCanvas(id).
     return (
-        <div
+        <dialog
             ref={offCanvasRef}
-            className={joinClassNameHelper('offcanvas', className)}
+            className={joinClassNameHelper('drawer', className)}
             id={id}
-            tabIndex={-1}
             data-bs-scroll={isScrollable ? 'true' : 'false'}
             data-bs-backdrop={
                 isCloseAnywhere ? 'true' : isNoBackdrop ? 'false' : 'static'
             }
-            style={{ zIndex, width }}
+            style={styleWidth}
             aria-labelledby={offCanvasLabel}>
             {shouldUseFormWrap ? (
                 <OffCanvasContentWithFormWrap
@@ -185,7 +184,7 @@ const OffCanvasGeneral: FC<OffCanvasGeneralProps> = (props) => {
                     {children}
                 </OffCanvasContentDefault>
             )}
-        </div>
+        </dialog>
     )
 }
 

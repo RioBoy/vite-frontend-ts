@@ -14,10 +14,8 @@ const FormCheckbox: FC<FormCheckboxProps> = (props) => {
     return (
         <div
             className={joinClassNameHelper(
-                'checkbox d-flex',
+                'checkbox d-flex align-items-center',
                 props.className,
-                !props.isDefault && 'theme-checkbox check-success',
-                props.isCircle && 'checkbox-circle',
             )}>
             <input
                 type="checkbox"
@@ -26,7 +24,8 @@ const FormCheckbox: FC<FormCheckboxProps> = (props) => {
                 value={props.value}
                 checked={props.defaultChecked}
                 className={joinClassNameHelper(
-                    'form-check-input custom-control-input',
+                    'check',
+                    props.isCircle && 'checkbox-circle',
                     props.classNameInput,
                 )}
                 id={id}
@@ -35,7 +34,7 @@ const FormCheckbox: FC<FormCheckboxProps> = (props) => {
             {props.label ? (
                 <label
                     className={joinClassNameHelper(
-                        'form-check-label custom-control-label ps-2 text-break-all',
+                        'ps-2 text-break-all',
                         props.classNameLabel,
                     )}
                     htmlFor={id}>

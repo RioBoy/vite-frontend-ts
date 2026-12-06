@@ -189,7 +189,7 @@ Tabel memakai `TableThemeLogic` dan `TblPointData` (acuan: `page/example/test/co
 
 ```tsx
 <div className="row overflow-y position-relative">
-    <div className="col-md-12">
+    <div className="md:col-12">
         <TableThemeLogic
             className="tbl-last-no-border"
             ths={['Name', { content: 'Info', className: 'w-20' }, '']}

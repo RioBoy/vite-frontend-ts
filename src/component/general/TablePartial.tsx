@@ -30,7 +30,7 @@ export const TblLineFirstPrimary: FC<TblLineFirstPrimaryProps> = ({
     isUseDefaultMargin = true,
 }) => (
     <p
-        className={joinClassNameHelper('text-primary', className, {
+        className={joinClassNameHelper('fg-primary', className, {
             'mb-1': isUseDefaultMargin,
         })}>
         {value || children}

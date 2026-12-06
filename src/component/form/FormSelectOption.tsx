@@ -36,7 +36,7 @@ const FormSelectOption: FC<FormSelectOptionProps> = (props) => {
                 value={dataValue || ''}
                 name={props.name}
                 onChange={(e) => handleChange(e)}
-                className={joinClassNameHelper('form-select', classNameSelect)}
+                className={joinClassNameHelper('form-control', classNameSelect)}
                 disabled={disabled}
                 required={required}
                 {...other}>

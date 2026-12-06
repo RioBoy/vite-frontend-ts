@@ -6,7 +6,7 @@ import IconBase from '@/component/general/IconBase'
 const ConfirmAuthExpired = () => {
     return (
         <>
-            <ModalMiddle id={MDTokenExpired} width="300" isCentered isHideClose>
+            <ModalMiddle id={MDTokenExpired} width="300" isHideClose>
                 <div className="text-center">
                     <div className="text-danger-200 w-100">
                         <IconBase icon={CloudCross} size="72" variant="Bulk" />

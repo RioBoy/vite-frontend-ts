@@ -17,7 +17,7 @@ const ModalConfirmMaxThreeMonth: FC<ModalConfirmMaxThreeMonthProps> = ({
     },
 }) => {
     return (
-        <ModalMiddle id={idModal} isCentered isHideClose isCloseAnywhere>
+        <ModalMiddle id={idModal} isHideClose isCloseAnywhere>
             <div className="text-center">
                 <div className="text-danger-200 w-100">
                     <IconBase icon={CalendarRemove} size="72" variant="Bulk" />
@@ -33,7 +33,7 @@ const ModalConfirmMaxThreeMonth: FC<ModalConfirmMaxThreeMonthProps> = ({
                 </p>
 
                 <button
-                    className="btn btn-sm btn-primary"
+                    className="btn btn-sm btn-solid theme-primary"
                     type="button"
                     onClick={() => {
                         if (

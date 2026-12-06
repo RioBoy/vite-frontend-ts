@@ -292,7 +292,7 @@ const SearchItemWarehouse: FC<SearchItemWarehouseProps> = (props) => {
                                                     {option?.quantity
                                                         ?.available || '-'}
                                                 </p>
-                                                <p className="fs-12 text-blue-300 mb-2 mb-md-0">
+                                                <p className="fs-12 text-blue-300 mb-2 md:mb-0">
                                                     {option.sellingPriceFormat}
                                                     {option?.unit?.name
                                                         ? ' / ' +

@@ -4,7 +4,7 @@ const Page404Layout = ({ to = '/' }) => {
     return (
         <div className="box-h-100 d-flex">
             <div className="row d-flex justify-content-center align-items-center w-100">
-                <div className="col-md-12">
+                <div className="md:col-12">
                     <div className="text-center">
                         <h1 className="fw-500">404</h1>
                         <h4 className="fw-500">Page not found</h4>
@@ -14,7 +14,9 @@ const Page404Layout = ({ to = '/' }) => {
                             link or misspelled something in the URL.s
                         </p>
 
-                        <Link to={to || ''} className="btn btn-primary-brand">
+                        <Link
+                            to={to || ''}
+                            className="btn btn-solid theme-primary">
                             Back To Home
                         </Link>
                     </div>

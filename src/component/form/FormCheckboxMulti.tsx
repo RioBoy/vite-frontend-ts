@@ -38,7 +38,7 @@ const FormCheckboxMulti = <T,>(props: FormCheckboxMultiProps<T>) => {
     return (
         <div className={joinClassNameHelper('row', className)}>
             {label ? (
-                <div className="col-md-12">
+                <div className="md:col-12">
                     <label>{props.label}</label>
                 </div>
             ) : null}

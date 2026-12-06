@@ -88,7 +88,7 @@ const FormInputDatePicker: FC<FormInputDatePickerProps> = (props) => {
         import('vanillajs-datepicker').then((module) => {
             const { Datepicker } = module.default || module
 
-            const modals = document.querySelectorAll('.modal')
+            const modals = document.querySelectorAll('dialog.dialog')
             const elem = document.getElementById(idInput)
             const customClearBtn = document.getElementById(idBtnClear)
 
@@ -114,11 +114,11 @@ const FormInputDatePicker: FC<FormInputDatePickerProps> = (props) => {
                 // Handle in modal
                 if (modals.length && isResetValue) {
                     modals?.forEach((modal) => {
-                        modal?.addEventListener('shown.bs.modal', () => {
+                        modal?.addEventListener('shown.bs.dialog', () => {
                             datepickerRef.current.update()
                         })
 
-                        modal?.addEventListener('hidden.bs.modal', () => {
+                        modal?.addEventListener('hidden.bs.dialog', () => {
                             datepickerRef.current.setDate({
                                 clear: true,
                             })

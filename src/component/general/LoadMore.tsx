@@ -17,7 +17,7 @@ const LoadMore: FC<LoadMoreProps> = ({
             pagination.currentPage !== pagination.totalPages ? (
                 <div className="w-100 py-3 text-center">
                     <button
-                        className="btn btn-sm btn-primary-brand fs-13"
+                        className="btn btn-sm btn-solid theme-primary fs-13"
                         type="button"
                         onClick={() =>
                             action?.onMove(pagination.currentPage + 1)
