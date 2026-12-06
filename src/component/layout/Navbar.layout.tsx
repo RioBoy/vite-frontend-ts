@@ -1,5 +1,5 @@
 import { FC, lazy, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import {
     Cpu,
     Home3,

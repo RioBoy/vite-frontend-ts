@@ -1,5 +1,5 @@
 import { useState, useEffect, ChangeEvent, FormEvent } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router'
 import { castArray, cloneDeep, findIndex, isEmpty, isNull } from 'lodash'
 import { isSuccess } from '@/helper/base/condition.helper'
 import { eventChange } from '@/helper/base/actionEvent.helper'

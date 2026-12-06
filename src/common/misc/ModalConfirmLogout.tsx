@@ -1,5 +1,5 @@
 import { FC, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 import { MDLogout } from '@/config/modal.config'
 import { BtnPrimary } from '@/component/general/Button'
 import ModalMiddle from '@/component/modal/ModalMiddle'

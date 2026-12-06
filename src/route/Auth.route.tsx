@@ -1,4 +1,4 @@
-import { Route } from 'react-router-dom'
+import { Route } from 'react-router'
 import SuspenseLayout from '@/component/layout/Suspense.layout'
 import actionRemoveBaseURLHelper from '@/helper/base/actionRemoveBaseURL.helper'
 import authPath from '@/path/auth.path'

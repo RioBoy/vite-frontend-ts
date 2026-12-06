@@ -174,7 +174,7 @@ Semua file di `src/` sudah mengikuti aturan berikut. Kode baru wajib mengikutiny
 Import dikelompokkan dengan urutan di bawah ini. Di dalam satu grup, urutan bebas. Tidak ada baris kosong di antara import, kecuali pemisah blok di entry file (lihat Import style).
 
 1. `react`
-2. Library pihak ketiga (`react-router-dom`, `lodash`, `iconsax-react`, `react-dom/client`, `@react-google-maps/api`, ...)
+2. Library pihak ketiga (`react-router`, `lodash`, `iconsax-react`, `react-dom/client`, `@react-google-maps/api`, ...)
 3. Modul project lewat alias `@/...`
 4. Import relatif (`./`, `../`). Import dari file tipe (`./type/*.type`, `../type/*.type`) diletakkan **paling akhir** di grup ini
 5. `import type ...` (jika ada) paling bawah
@@ -206,7 +206,7 @@ import joinClassNameHelper from '@/helper/base/joinClassName.helper'
 
     ```tsx
     import { lazy } from 'react'
-    import { Navigate, Route, Routes } from 'react-router-dom'
+    import { Navigate, Route, Routes } from 'react-router'
 
     // Style Theme
     import '@/asset/theme/theme-config.scss'
@@ -353,7 +353,6 @@ Ikon `iconsax-react` **selalu** dirender lewat `IconBase` (`component/general/Ic
 ```tsx
 import { Trash } from 'iconsax-react'
 import IconBase from '@/component/general/IconBase'
-
 ;<IconBase icon={Trash} variant="Bold" size="16" />
 ```
 

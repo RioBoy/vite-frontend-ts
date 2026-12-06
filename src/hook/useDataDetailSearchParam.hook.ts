@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useLocation, useSearchParams } from 'react-router-dom'
+import { useLocation, useSearchParams } from 'react-router'
 import { isEmpty } from 'lodash'
 import useDataDetailHook from './base/useDataDetail.hook'
 import { DataConfigDetailSearchParam } from './type/hook.type'

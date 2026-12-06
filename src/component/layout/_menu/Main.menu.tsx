@@ -1,5 +1,5 @@
 import { FC, useLayoutEffect, useState } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router'
 import { isEmpty, isNull } from 'lodash'
 import { Home, VoiceCricle } from 'iconsax-react'
 import joinClassNameHelper from '@/helper/base/joinClassName.helper'
