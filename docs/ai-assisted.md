@@ -143,7 +143,7 @@ Setujui dialog hanya untuk perbaikan yang diminta langsung atau placeholder; sel
 
 ## Checker Standar
 
-[`check-standard.mjs`](../check-standard.mjs) di root project memindai `src/` untuk pelanggaran aturan `core.md` dan `gx-coding` yang **bisa dideteksi mekanis**, mirip `make structure` di BE. Tanpa dependency (Node 20).
+[`check-standard.mjs`](../check-standard.mjs) di root project memindai `src/` untuk pelanggaran aturan `core.md` dan `gx-coding` yang **bisa dideteksi mekanis**, mirip `make structure` di BE. Tanpa dependency (Node sesuai `.nvmrc`).
 
 Aturan yang butuh penilaian tetap diaudit lewat skill `gx-coding`: pemilihan wadah dan komponen, susunan halaman, komponen di dalam komponen, dan mutasi data store.
 

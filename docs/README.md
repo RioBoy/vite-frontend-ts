@@ -52,7 +52,7 @@ Boilerplate untuk membuat aplikasi baru di platform GX ONE. Branch ini (`master`
 ## Tech Stack
 
 -   React 18 + TypeScript (`strict: false`)
--   Vite (standalone; Module Federation hanya di branch `mfe`)
+-   Vite 8 (Rolldown, minify CSS lightningcss), Node ≥22.12. Standalone; Module Federation hanya di branch `mfe`
 -   React Router v6
 -   Zustand (store data referensi)
 -   Bootstrap 5 (modal, off-canvas, tooltip, dropdown lewat JS Bootstrap), `gx-core-theme`, SCSS

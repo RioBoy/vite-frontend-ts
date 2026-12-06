@@ -1,9 +1,12 @@
+import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import * as path from 'path'
 
 const hash: number = Math.floor(Math.random() * 90000) + 10000
 const port: number = 7000
+
+const _resolvePath = (relativePath: string): string =>
+    fileURLToPath(new URL(relativePath, import.meta.url))
 
 export default defineConfig(() => {
     return {
@@ -11,16 +14,12 @@ export default defineConfig(() => {
         plugins: [react()],
         resolve: {
             alias: {
-                '~bootstrap': path.resolve(__dirname, 'node_modules/bootstrap'),
-                '~bootstrap-icons': path.resolve(
-                    __dirname,
-                    'node_modules/bootstrap-icons',
+                '~bootstrap': _resolvePath('./node_modules/bootstrap'),
+                '~bootstrap-icons': _resolvePath(
+                    './node_modules/bootstrap-icons',
                 ),
-                '~gx-core-theme': path.resolve(
-                    __dirname,
-                    'node_modules/gx-core-theme',
-                ),
-                '@': path.resolve(__dirname, './src'),
+                '~gx-core-theme': _resolvePath('./node_modules/gx-core-theme'),
+                '@': _resolvePath('./src'),
             },
             extensions: ['.js', '.ts', '.tsx', '.jsx'],
         },
@@ -34,29 +33,23 @@ export default defineConfig(() => {
             minify: true,
             chunkSizeWarningLimit: 1000,
             assetsInlineLimit: 0,
-            force: true,
-            rollupOptions: {
+            rolldownOptions: {
                 output: {
                     entryFileNames: 'assets/[name]' + hash + '.js',
                     chunkFileNames: 'assets/[name]' + hash + '.js',
                     assetFileNames: 'assets/[name]' + hash + '.[ext]',
-                    manualChunks: {
-                        bootstrap: ['bootstrap'],
-                    },
                 },
             },
-            assets: [
-                {
-                    from: './public/.htaccess',
-                    to: '.htaccess',
-                },
-            ],
         },
-        force: true,
         css: {
+            // Sementara (sampai theme diport ke Bootstrap 6): gx-core-theme berisi
+            // selector tidak valid (`::before.checkbox-primary-brand`) yang ditolak
+            // minifier lightningcss. Rule itu dibuang, sama seperti di browser.
+            lightningcss: {
+                errorRecovery: true,
+            },
             preprocessorOptions: {
                 scss: {
-                    api: 'modern-compiler',
                     additionalData: '@use "sass:math";',
                     quietDeps: true,
                 },
