@@ -21,6 +21,10 @@ export default defineConfig(() => {
                 '@': _resolvePath('./src'),
             },
             extensions: ['.js', '.ts', '.tsx', '.jsx'],
+            // Satu salinan React untuk semua library (dev pre-bundle dan build).
+            // Library yang memasang React sendiri (mis. react-nestable dengan
+            // React 18) memicu React #525 tanpa ini.
+            dedupe: ['react', 'react-dom'],
         },
         define: {
             __APP_VERSION__: JSON.stringify(process.env.npm_package_version),

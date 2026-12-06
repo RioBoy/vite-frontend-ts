@@ -201,7 +201,27 @@ Contoh semua library ini ada di theme preview (`/example/theme-preview`, kartu "
 ### 5.1 Paket CommonJS dan React 19
 
 -   Vite 8 memakai interop CommonJS yang sama dengan Node. `import X from 'paket'` pada paket CJS hasil kompilasi ESM (`__esModule` + `exports.default`) menghasilkan `{ default: X }`, sehingga render gagal (React #130). Ambil komponennya dengan `cjsDefaultHelper` (`helper/base/cjsDefault.helper.ts`); saat ini dipakai untuk `react-phone-input-2` dan `react-nestable`.
--   `react-nestable` mendaftarkan React 18 sebagai `dependencies`, sehingga terpasang salinan React kedua (React #525). `overrides` di `package.json` memaksanya memakai React project. Library lain dengan masalah sama ditambahkan ke `overrides`.
+-   `react-nestable` mendaftarkan React 18 sebagai `dependencies` (bukan peer), sehingga npm memasang salinan React kedua di `node_modules/react-nestable/node_modules` (React #525, "A React Element from an older version of React was rendered"). Dua lapis pengaman:
+    -   `resolve.dedupe: ['react', 'react-dom']` di `vite.config.ts`: Vite selalu memakai React dari root project, di dev (pre-bundle `.vite/deps`) maupun build, walaupun salinan lain masih terpasang. Ini yang membuat tidak ada langkah manual di mesin mana pun. Perubahan `resolve` ikut hash cache Vite, jadi cache dev dibangun ulang otomatis saat dev server di-restart.
+    -   `overrides` di `package.json`: menjaga `node_modules` hasil install baru tetap satu salinan React.
+-   Jika muncul React #525 di dev setelah mengubah dependency, restart dev server (cache `.vite/deps` dibuat saat server start). Tidak perlu menghapus `node_modules`.
+
+### 5.2 Alternatif `react-nestable`
+
+`react-nestable` 3.0.2 (rilis terakhir Desember 2023) masih menargetkan React 18 dan tidak lagi dirawat. Untuk sekarang tetap dipakai (contoh di `/example/nestable`) dengan pengaman di atas. Jika perlu diganti, kandidat berikut sudah mendukung React 19 lewat `peerDependencies` (data npm per Desember 2026):
+
+| Library                             | Versi | Unduhan/minggu | React (peer) | Catatan                                                                                                                                   |
+| ----------------------------------- | ----- | -------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `@minoru/react-dnd-treeview`        | 3.5.4 | ±146 rb        | 18.x, 19.x   | Paling mirip: tree bertingkat drag & drop dengan render item bebas (cocok untuk baris + tombol Edit/Delete). Butuh `react-dnd` 15/16      |
+| `react-arborist`                    | 5.1.0 | ±788 rb        | ≥ 18         | Komponen tree lengkap (virtualized, rename, select, keyboard). Butuh `@dnd-kit/core`. Tampilan lebih "file explorer", perlu styling ulang |
+| `@nosferatu500/react-sortable-tree` | 7.1.0 | ±45 rb         | ^19.2        | Fork `react-sortable-tree` yang dirawat; API mirip, TypeScript. Butuh fork `react-dnd` miliknya sendiri                                   |
+| `he-tree-react`                     | 1.3.1 | ±1,6 rb        | 18, 19       | Ringan, HTML5 drag & drop, data flat atau nested. Komunitas kecil                                                                         |
+| `@dnd-kit/react`                    | 0.5.3 | ±3,4 jt        | 18, 19       | Toolkit drag & drop umum (bukan komponen tree); nesting dibangun sendiri. Masih versi 0.x                                                 |
+| `@atlaskit/pragmatic-drag-and-drop` | 4.0.0 | ±3,8 jt        | tidak ada    | Toolkit dari Atlassian (framework-agnostic), ada contoh tree. Paling fleksibel, paling banyak kode sendiri                                |
+
+Rekomendasi bila mengganti: `@minoru/react-dnd-treeview` (paling dekat dengan pola `react-nestable`: data nested, render item sendiri, drag untuk mengubah urutan dan induk). Pilih `react-arborist` jika butuh tree besar (virtualisasi) atau fitur explorer. Hindari `react-sortable-tree` asli (peer React 16).
+
+Langkah mengganti: ubah `ExampleNestable.page.tsx`, hapus `react-nestable` dari `package.json`, blok `overrides`-nya, entri CSS di `plugin/_vendor.plugin.scss`, `base/_nestable.scss`, dan pemakaian `cjsDefaultHelper` di halaman tersebut.
 
 ## 6. Status Port
 
