@@ -1,0 +1,16 @@
+// customer is the name of the service
+// if used in another service, replace it with
+// example -> [service_name]-antd.ant-tree-select-css-var
+// also, change the dark-mode config -> :root[data-bs-theme-[service_name]='dark']
+
+.customer-antd.ant-tree-select-css-var {
+    --ant-tree-select-node-hover-bg: var(--bs-gray-100);
+    --ant-select-internal_fixed_item_margin: 5px;
+}
+
+:root[data-bs-theme-customer='dark'] {
+    .customer-antd.ant-tree-select-css-var {
+        --ant-tree-select-node-hover-bg: var(--bs-gray-100);
+        --ant-tree-select-node-hover-color: #fff;
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "note": "Salinan skill plugin gxone-design-system. Jangan diedit manual; perbarui dengan `npm run plugin:export -- <path-projek>` di repo gxone-design-system.",
+    "plugin": "gxone-design-system",
+    "version": "0.1.1",
+    "commit": "a1c529c"
+}

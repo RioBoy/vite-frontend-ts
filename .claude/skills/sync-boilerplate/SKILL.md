@@ -1,0 +1,56 @@
+---
+name: sync-boilerplate
+description: Sinkron aturan, skill, docs, dan CLAUDE.md dari boilerplate GX ONE ke project turunan tanpa reset, termasuk migrasi struktur lama dan audit kode setelah sinkron. Hanya dijalankan jika user mengetik /sync-boilerplate.
+disable-model-invocation: true
+argument-hint: '[audit]'
+---
+
+# Sinkron dari Boilerplate
+
+Project mengambil **isi file** dari boilerplate (branch `feature/ai-assisted`), bukan history-nya: project baru dibuat dengan history bersih (README root, _Installation_ Step 0) dan project lama lewat skill `adopt-existing`. Sinkron tidak butuh history yang sama; cukup remote `boilerplate` dan **Versi boilerplate** di `bootstrap.md`. Update `.claude/`, `docs/`, dan `CLAUDE.md` diambil **tanpa reset** dan tanpa `git merge`/`git pull` dari boilerplate (itu akan membawa history boilerplate ke project). Argumen `audit` langsung ke langkah 7.
+
+## Kategori File
+
+| Kategori                    | File                                                                                                                                                                                                                                                                                                                                                         | Cara sinkron                                                                      |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| A. Generik                  | `.claude/rules/**`, `.claude/hooks/**`, `.claude/settings.json`, `.claude/skills/**` (kecuali `gx-coding/references/catalog.md`), `docs/specs/README.md`, `docs/ai-assisted.md`, `docs/general-specs/README.md`, `check-standard.mjs`. Script `check:standard` di `package.json` di-merge seperti B. `skills/design-system/**` diambil utuh, jangan di-merge | Ambil dari boilerplate. Jika project pernah mengubah file ini, merge seperti B    |
+| B. Diubah saat inisialisasi | `CLAUDE.md` (kalimat pembuka, port), `README.md` root (judul, port), `docs/README.md` (jika folder contoh dihapus)                                                                                                                                                                                                                                           | Merge: ambil aturan baru, pertahankan nama service, port, dan isi khusus project  |
+| C. Generik tapi bertambah   | `.claude/skills/gx-coding/references/catalog.md`                                                                                                                                                                                                                                                                                                             | Merge per baris, jangan hapus komponen yang ditambahkan project                   |
+| D. Milik project            | `docs/general-specs/<service>-general-spec.md`, `docs/specs/000-project/**`, `docs/specs/NNN-*/**`, `docs/standard-exceptions.md`, dokumen domain (`docs/<service>-feature.md`, `docs/glossary.md`, `docs/<domain>-logic.md`)                                                                                                                                | Jangan disentuh                                                                   |
+| E. Kode `src/`              | File yang ikut berubah di boilerplate                                                                                                                                                                                                                                                                                                                        | Opsional, hanya jika user minta. Merge per file, karena kode project bisa berbeda |
+
+## Langkah
+
+0. **Cek working tree** dengan `git status --short`. Jika belum bersih, berhenti dan minta user commit (atau stash) dulu. `git checkout <ref> -- <file>` menimpa perubahan lokal tanpa bisa dibatalkan, dan hasil sinkron harus bisa dilihat terpisah lewat `git diff`.
+1. Pastikan remote boilerplate ada, lalu fetch:
+
+    ```bash
+    git remote -v
+    git remote add boilerplate https://github.com/arbimauday/boilerplate-vite-ts.git   # sekali saja
+    git fetch boilerplate feature/ai-assisted
+    ```
+
+2. Ambil **Versi boilerplate** dari meta `docs/specs/000-project/bootstrap.md`, lalu lihat perubahan sejak versi itu:
+
+    ```bash
+    git diff --stat <versi> boilerplate/feature/ai-assisted -- .claude docs specs CLAUDE.md README.md
+    ```
+
+    - Versi masih `-` (project lama) → coba `git merge-base HEAD boilerplate/feature/ai-assisted` (hanya ada jika project dulu di-clone beserta history boilerplate). Jika kosong, jangan menebak versi: bandingkan per file dengan `git diff HEAD boilerplate/feature/ai-assisted -- <path>`, atau jika project belum pernah memakai struktur boilerplate, sarankan `/adopt-existing`.
+    - Masih ada folder `specs/` di root atau `docs/coding-standard.md` → jalankan dulu [migrate-docs-to-claude.md](references/migrate-docs-to-claude.md).
+    - Masih ada `.claude/rules/coding-standard.md` atau `.claude/rules/component/` → jalankan dulu [migrate-rules-to-skill.md](references/migrate-rules-to-skill.md).
+    - Masih ada `docs/specs/_template/` atau `docs/specs/constitution.md` → jalankan dulu [migrate-specs-to-skill.md](references/migrate-specs-to-skill.md).
+
+3. **Tampilkan ke user** daftar file yang berubah per kategori (A–E) beserta ringkasan perubahannya. Jangan menimpa atau merge sebelum disetujui.
+4. Setelah disetujui:
+    - A (tidak pernah diubah project): `git checkout boilerplate/feature/ai-assisted -- <file>`.
+    - A yang pernah diubah project, B, dan C: terapkan `git diff <versi> boilerplate/feature/ai-assisted -- <file>` ke file project, pertahankan isi khusus project.
+    - D: lewati.
+5. Format file yang diubah (`npx prettier --write <file>`), lalu ubah **Versi boilerplate** di `bootstrap.md` menjadi `git rev-parse --short boilerplate/feature/ai-assisted`.
+6. Jangan commit kecuali diminta. Saran: `docs: sync docs dan specs dari boilerplate <hash>`.
+7. **Audit kepatuhan kode** (tawarkan setelah sinkron, sebaiknya setelah di-commit):
+    - Dari diff langkah 2, daftar aturan yang baru atau berubah.
+    - Jalankan `npm run check:standard` (aturan GX01–GX16, menghormati `docs/standard-exceptions.md`), lalu cari pelanggaran aturan baru lain yang tidak bisa dicek mekanis (grep pola terkait, baca file relevan).
+    - Tampilkan tabel **File → Aturan yang dilanggar → Usulan perbaikan → Spec terkait** (`docs/specs/NNN-<scope>` pemilik file, atau "tanpa spec").
+    - **Jangan mengubah kode sebelum disetujui.** Fitur `Done` → tawarkan `change/YYYY-MM-DD-sync-standar.md` lewat skill `sdd`. Fitur `In Progress` → tawarkan memperbarui `plan.md` dan `tasks.md`.
+    - Kerjakan hanya task yang disetujui, lalu verifikasi (`tsc`, `build`, `check:standard -- --changed`, lint file yang diubah).
