@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Boilerplate **GX ONE** (React 18 + TypeScript + Vite), varian **standalone** (branch `master`): aplikasi React dengan login dan route sendiri. Varian micro-frontend ada di branch `mfe` (lihat `docs/ai-assisted.md` bagian _Sumber Boilerplate_). Dipakai sebagai titik awal service baru. Kata `customer` di beberapa file adalah contoh nama service yang harus diganti (lihat `README.md` root, bagian _Service Naming Convention_).
+Boilerplate **GX ONE** (React 19 + TypeScript + Vite), varian **standalone** (branch `master`): aplikasi React dengan login dan route sendiri. Varian micro-frontend ada di branch `mfe` (lihat `docs/ai-assisted.md` bagian _Sumber Boilerplate_). Dipakai sebagai titik awal service baru. Kata `customer` di beberapa file adalah contoh nama service yang harus diganti (lihat `README.md` root, bagian _Service Naming Convention_).
 
 ## Langkah 0: Inisialisasi Service
 
@@ -46,7 +46,7 @@ npm run dev       # port 7000
 npm run lint      # --max-warnings 0
 npm run format    # prettier seluruh project (hindari; format per file, lihat Pengingat Utama)
 npm run build     # tsc -b && vite build
-npm run check:standard   # checker standar GX01–GX16 (-- --changed, -- --path <folder>, -- --json)
+npm run check:standard   # checker standar GX01–GX17 (-- --changed, -- --path <folder>, -- --json)
 ```
 
 Tidak ada test runner. Verifikasi perubahan dengan `npx tsc -p tsconfig.app.json --noEmit`, `npm run build`, dan `npm run check:standard -- --changed`. Jika `docs/standard-exceptions.md` ada, baca sebelum audit atau rewrite kode; pengecualian standar hanya lewat file itu. Lint seluruh project belum bersih (masih ada `any` dan warning lama), jadi pastikan file yang diubah tidak menambah masalah lint baru. Pengecualian: warning `react-hooks/exhaustive-deps` dari `useEffect` dibiarkan (lihat Pengingat Utama).

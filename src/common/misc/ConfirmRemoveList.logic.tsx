@@ -5,6 +5,7 @@ import actionModal from '@/helper/base/actionModal.helper'
 import { isSuccess } from '@/helper/base/condition.helper'
 import ModalConfirmRemove from '@/component/modal/ModalConfirmRemove'
 import joinClassNameHelper from '@/helper/base/joinClassName.helper'
+import IconBase from '@/component/general/IconBase'
 import { ConfirmRemoveListLogicProps } from './type/misc.type'
 
 const defaultDataConfig = {
@@ -18,7 +19,7 @@ const ConfirmRemoveListLogic: FC<ConfirmRemoveListLogicProps> = ({
     title = 'Are you sure to remove?',
     message = 'The data will be removed from the system forever and you will not be able to retrieve it later.',
     classNameMessage = 'text-center',
-    icon = <Trash variant="Bulk" size="72" />,
+    icon = <IconBase icon={Trash} variant="Bulk" size="72" />,
     configHandle = { ...defaultDataConfig },
 }) => {
     const passConfigHandle = { ...defaultDataConfig, ...configHandle }

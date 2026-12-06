@@ -1,6 +1,7 @@
 import { FC } from 'react'
 import { ArrowDown2 } from 'iconsax-react'
 import joinClassNameHelper from '@/helper/base/joinClassName.helper'
+import IconBase from './IconBase'
 import { AccordionItemProps, AccordionWrapperProps } from './type/general.type'
 
 export const AccordionWrapper: FC<AccordionWrapperProps> = ({
@@ -49,7 +50,14 @@ export const AccordionItem: FC<AccordionItemProps> = ({
                 </div>
 
                 <div className="col-md-auto">
-                    {icon ? icon : <ArrowDown2 className="text-neutral-300" />}
+                    {icon ? (
+                        icon
+                    ) : (
+                        <IconBase
+                            icon={ArrowDown2}
+                            className="text-neutral-300"
+                        />
+                    )}
                 </div>
             </div>
 

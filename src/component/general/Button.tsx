@@ -3,6 +3,7 @@ import { Edit } from 'react-feather'
 import { Printer, Send2, Trash, Eye, CloseCircle, Slash } from 'iconsax-react'
 import LoadingSpinner from '@/component/loading/LoadingSpinner'
 import joinClassNameHelper from '@/helper/base/joinClassName.helper'
+import IconBase from './IconBase'
 import { BtnTooltipProps, PropsBtnBase } from './type/general.type'
 
 export const BtnBase: FC<PropsBtnBase> = ({
@@ -148,7 +149,7 @@ export const BtnCircleRemove: FC<PropsBtnBase> = ({
         )}
         type="button"
         {...rest}>
-        <Trash variant="Bold" size="16" />
+        <IconBase icon={Trash} variant="Bold" size="16" />
     </BtnBase>
 )
 
@@ -182,7 +183,7 @@ export const BtnCirclePrint: FC<PropsBtnBase> = ({
         )}
         type="button"
         {...rest}>
-        <Printer variant="Bold" size="16" />
+        <IconBase icon={Printer} variant="Bold" size="16" />
     </BtnBase>
 )
 
@@ -199,7 +200,7 @@ export const BtnCircleSend: FC<PropsBtnBase> = ({
         )}
         type="button"
         {...rest}>
-        <Send2 variant="Bold" size="16" />
+        <IconBase icon={Send2} variant="Bold" size="16" />
     </BtnBase>
 )
 
@@ -216,7 +217,7 @@ export const BtnCircleDetail: FC<PropsBtnBase> = ({
         )}
         type="button"
         {...rest}>
-        <Eye variant="Outline" size="16" />
+        <IconBase icon={Eye} variant="Outline" size="16" />
     </BtnBase>
 )
 
@@ -233,7 +234,7 @@ export const BtnCircleVoid: FC<PropsBtnBase> = ({
         )}
         type="button"
         {...rest}>
-        <Slash variant="Outline" size="16" />
+        <IconBase icon={Slash} variant="Outline" size="16" />
     </BtnBase>
 )
 
@@ -250,6 +251,6 @@ export const BtnCircleCancel: FC<PropsBtnBase> = ({
         )}
         type="button"
         {...rest}>
-        <CloseCircle variant="Outline" size="16" />
+        <IconBase icon={CloseCircle} variant="Outline" size="16" />
     </BtnBase>
 )

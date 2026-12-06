@@ -61,6 +61,7 @@ const RULES = {
         'warning',
         'core.md Larangan, folder-structure.md Arah dependensi',
     ],
+    GX17: ['iconsax-via-iconbase', 'error', 'coding-standard.md Icon'],
 }
 
 // Pengecualian bawaan aturan (bukan pengecualian project)
@@ -464,6 +465,30 @@ const _checkFile = (file, legacyNames) => {
                     m[0].startsWith('<button') ? '<button>' : '<p onClick>'
                 } mentah; pakai BtnPrimary/BtnInfo/BtnDanger atau HyperLink`,
         )
+    }
+
+    // GX17
+    const iconsaxImport = code.match(
+        /import\s*\{([^}]*)\}\s*from\s*['"]iconsax-react['"]/,
+    )
+    if (isTsx && iconsaxImport) {
+        const iconNames = iconsaxImport[1]
+            .split(',')
+            .map((part) =>
+                part
+                    .trim()
+                    .split(/\s+as\s+/)
+                    .pop(),
+            )
+            .filter(Boolean)
+        for (const name of iconNames) {
+            each(
+                'GX17',
+                new RegExp(`<${name}(?=[\\s/>])`, 'g'),
+                () =>
+                    `<${name}> dirender langsung; pakai <IconBase icon={${name}} /> (defaultProps iconsax tidak berlaku di React 19)`,
+            )
+        }
     }
 
     return findings

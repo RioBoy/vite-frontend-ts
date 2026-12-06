@@ -5,6 +5,7 @@ import {
     ReactNode,
     RefObject,
 } from 'react'
+import type { Icon, IconProps } from 'iconsax-react'
 
 // Advance Search
 interface StatusListAdvanceFilter {
@@ -437,4 +438,9 @@ export interface AccordionItemProps {
     show?: boolean
     className?: string
     children?: ReactNode
+}
+
+// Icon Base
+export interface IconBaseProps extends IconProps {
+    icon: Icon
 }

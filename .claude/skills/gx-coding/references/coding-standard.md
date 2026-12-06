@@ -348,6 +348,15 @@ useEffect(() => {
 
 Pakai `iconsax-react` dengan `variant="Outline"` dan `size="16"` untuk tombol aksi tabel. `react-feather` dan `bootstrap-icons` juga ada di kode lama.
 
+Ikon `iconsax-react` **selalu** dirender lewat `IconBase` (`component/general/IconBase.tsx`), bukan sebagai JSX langsung. `iconsax-react` 0.0.8 memakai `defaultProps` (`variant`, `color`, `size`) yang tidak lagi diterapkan React 19, sehingga ikon tanpa props tidak terlihat. `IconBase` mengisi default yang sama dengan library (`Linear`, `currentColor`, `24`). Dicek checker GX17.
+
+```tsx
+import { Trash } from 'iconsax-react'
+import IconBase from '@/component/general/IconBase'
+
+;<IconBase icon={Trash} variant="Bold" size="16" />
+```
+
 ### Komentar
 
 -   Komentar penanda section: `// Lead Start` / `// Lead End`, `{/* Preview Full Screen */}`.

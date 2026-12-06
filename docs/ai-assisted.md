@@ -186,6 +186,7 @@ Total: 1 error, 1 warning, 1 dikecualikan (GX10: 1) · 120 file dipindai
 | GX14 | Render kondisional `{cond && <Jsx />}`; pakai ternary `: null`                                                                                                             | `core.md` Pola penulisan                                  | warning |
 | GX15 | `<button>` atau `<p onClick>` mentah di `page/`                                                                                                                            | `composition.md` §5                                       | warning |
 | GX16 | File di `common/`, `component/`, `config/`, `context/`, `helper/`, `hook/`, `param/`, `service/`, `store/`, `type/` tidak mengimpor dari `page/`                           | `core.md` Larangan, `folder-structure.md` Arah dependensi | warning |
+| GX17 | Ikon `iconsax-react` dirender lewat `<IconBase icon={Nama} />`, bukan `<Nama />` langsung (React 19)                                                                       | `coding-standard.md` Icon                                 | error   |
 
 `warning` dipakai untuk aturan heuristik yang bisa salah deteksi: dilaporkan, tetapi tidak menggagalkan.
 

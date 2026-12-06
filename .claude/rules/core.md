@@ -33,6 +33,7 @@ Path di aturan ini dan di skill relatif terhadap `src/` (mis. `page/example/...`
 -   Cek data dengan lodash (`isEmpty`, `isNull`, `cloneDeep`); cek hasil API dengan `isSuccess(resData)`; reset form dengan `cloneDeep(<defaultPayload>)`.
 -   Update state dari nilai sebelumnya dengan bentuk fungsi (`setList((prev) => ...)`).
 -   Gabung class dengan `joinClassNameHelper(...)`, bukan konkatenasi string.
+-   Ikon `iconsax-react` dirender lewat `<IconBase icon={Nama} />`, bukan `<Nama />` langsung (React 19 mengabaikan `defaultProps` library).
 -   Pakai komponen di `component/` dan `common/` sebelum membuat yang baru (cek skill `design-system`).
 
 ## Penamaan singkat

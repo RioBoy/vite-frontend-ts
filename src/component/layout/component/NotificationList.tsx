@@ -1,5 +1,6 @@
 import { Notification as NotificationIconSax } from 'iconsax-react'
 import { NotAvailable } from '@/component/general/TextDefault'
+import IconBase from '@/component/general/IconBase'
 
 const NotificationList = () => {
     return (
@@ -17,7 +18,11 @@ const NotificationList = () => {
                     aria-haspopup="true"
                     aria-expanded="false"
                     onClick={() => {}}>
-                    <NotificationIconSax variant="Bulk" size={24} />
+                    <IconBase
+                        icon={NotificationIconSax}
+                        variant="Bulk"
+                        size={24}
+                    />
                     <div className="badge header-bell-badge badge-tint-300 badge-new-notification"></div>
                 </a>
                 <div

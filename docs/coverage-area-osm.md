@@ -133,7 +133,7 @@ Tombol fullscreen memakai `requestFullscreen()` pada wrapper peta, dan ukuran pe
     npm install leaflet@^1.9.4 react-leaflet@^4.2.1
     npm install -D @types/leaflet
     ```
-    `react-leaflet` v5 membutuhkan React 19, jadi gunakan v4.
+    `react-leaflet` v5 membutuhkan React 19, jadi gunakan v4 selama base app masih React 18. Boilerplate sudah memakai React 19 + `react-leaflet` ^5; setelah base app naik ke React 19, pakai `react-leaflet@^5.0.0`.
 2. **Salin dari boilerplate**:
     - `src/common/misc/OpenStreetMap.logic.tsx`
     - `src/common/misc/CoverageMapLayer.logic.tsx`

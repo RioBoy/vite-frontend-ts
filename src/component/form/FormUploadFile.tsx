@@ -40,6 +40,7 @@ import { isUrlImage, isUrlPDF } from '@/config/storage.config'
 import PreviewFileLink from '@/component/_customDev/PreviewFileLink'
 import HoverZoom from '@/component/general/HoverZoom'
 import { BtnCircleRemove, BtnPrimary } from '@/component/general/Button'
+import IconBase from '@/component/general/IconBase'
 import {
     FileType,
     FormUploadFileIframeProps,
@@ -173,7 +174,7 @@ const LayoutDocument: FC<LayoutImageAndDocumentProps> = ({
                             type="button"
                             className="btn btn-sm text-blue-300 p-0 mt-0 me-3"
                             onClick={_handleOpenPreview}>
-                            <Eye variant="Bold" size="18" />
+                            <IconBase icon={Eye} variant="Bold" size="18" />
                         </button>
                     ) : null}
 
@@ -181,7 +182,7 @@ const LayoutDocument: FC<LayoutImageAndDocumentProps> = ({
                         type="button"
                         className="btn btn-sm text-danger-200 p-0 mt-0"
                         onClick={() => actions.remove(passIndex)}>
-                        <Trash variant="Bold" size="16" />
+                        <IconBase icon={Trash} variant="Bold" size="16" />
                     </button>
                 </div>
             </div>
