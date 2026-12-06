@@ -1,9 +1,10 @@
 import loadBootstrapHelper from './base/loadBootstrap.helper'
 
+// Tampilkan tooltip secara manual; `hidden` menghapus instance-nya.
 export default async function actionTooltip(
     idName: string,
     hidden: boolean = false,
-) {
+): Promise<void> {
     const element = document.getElementById(idName)
 
     if (!element) return
@@ -11,10 +12,10 @@ export default async function actionTooltip(
     const { Tooltip } = await loadBootstrapHelper()
 
     if (hidden) {
-        const bsTooltip = Tooltip.getInstance(element)
-        bsTooltip && bsTooltip.dispose()
+        Tooltip.getInstance(element)?.dispose()
     } else {
-        const bootstrapTooltip = new Tooltip(element, { trigger: 'manual' })
-        bootstrapTooltip.show()
+        await Tooltip.getOrCreateInstance(element, {
+            trigger: 'manual',
+        }).show()
     }
 }

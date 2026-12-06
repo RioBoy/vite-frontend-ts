@@ -6,11 +6,14 @@ export const MDGeneralServiceApp = 'modalGeneralServiceApp'
 export const MDGeneralCheckOnu: string = 'modalGeneralCheckOnu'
 export const MDGeneralCheckCoverage: string = 'modalGeneralCheckCoverage'
 export const MDGeneralSearchServiceLocation: string =
-   'modalGeneralSearchServiceLocation'
+    'modalGeneralSearchServiceLocation'
 export const MDGeneralAdvanceFilter: string = 'modalGeneralAdvanceFilter'
 export const MDGeneralRemove: string = 'modalGeneralRemove'
 export const MDGeneralFilterMaxThreeMonth: string =
-   'modalGeneralFilterMaxThreeMonth'
+    'modalGeneralFilterMaxThreeMonth'
 export const MDGeneralConfirm: string = 'modalGeneralConfirm'
 export const MDGeneralFormCRUD: string = 'modalGeneralFormCRUD'
 export const MDGeneralPreviewFile: string = 'modalGeneralPreviewFile'
+
+// Example
+export const MDExampleThemePreview: string = 'modalExampleThemePreview'

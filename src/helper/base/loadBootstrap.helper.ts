@@ -1,17 +1,18 @@
-declare global {
-   interface Window {
-      globalBootstrap: any
-   }
-}
+import type * as Bootstrap from 'bootstrap'
 
-const loadBootstrapHelper = async (): Promise<any> => {
-   if (!window.globalBootstrap) {
-      const dataBootstrap: any = await import(
-         'bootstrap/dist/js/bootstrap.bundle.js'
-      )
-      window.globalBootstrap = dataBootstrap
-   }
-   return window.globalBootstrap
+type BootstrapModule = typeof Bootstrap
+
+let bootstrapModule: Promise<BootstrapModule> | null = null
+
+// Bootstrap 6 dimuat sekali (lazy). Import pertama juga memasang data API
+// (`data-bs-toggle="dialog|drawer|menu"`, `data-bs-dismiss`), jadi helper ini
+// dipanggil saat aplikasi mulai (main.tsx).
+const loadBootstrapHelper = (): Promise<BootstrapModule> => {
+    if (!bootstrapModule) {
+        bootstrapModule = import('bootstrap')
+    }
+
+    return bootstrapModule
 }
 
 export default loadBootstrapHelper

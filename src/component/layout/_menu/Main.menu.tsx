@@ -171,6 +171,10 @@ const MainMenu: FC<mainMenuProps> = ({ idDataBsParent = '#sidebarMenu' }) => {
                             'Coverage Area (OSM)',
                             examplePath.coverageAreaOsm.main,
                         ),
+                        _configParamSubMenu(
+                            'Theme Preview',
+                            examplePath.themePreview.main,
+                        ),
                     ]}
                 />
             </li>

@@ -1,29 +1,19 @@
 import loadBootstrapHelper from './loadBootstrap.helper'
 
+// Buka/tutup dialog Bootstrap 6 berdasarkan ID (`<dialog class="dialog" id="MD...">`).
 export default async function actionModal(
     idName: string,
     hidden: boolean = false,
-    zIndex: number = 1005,
-) {
-    const dataModal: HTMLElement | null = document.getElementById(idName)
+): Promise<void> {
+    const dataModal = document.getElementById(idName)
 
-    if (!dataModal) {
-        return
+    if (!(dataModal instanceof HTMLDialogElement)) return
+
+    const { Dialog } = await loadBootstrapHelper()
+
+    if (hidden) {
+        await Dialog.getInstance(dataModal)?.hide()
     } else {
-        const { Modal } = await loadBootstrapHelper()
-
-        if (hidden) {
-            const bootstrapModalClose = Modal.getInstance(dataModal)
-            bootstrapModalClose?.hide()
-        } else {
-            const bootstrapModal = new Modal(dataModal)
-            bootstrapModal.show()
-
-            const modalBackdrop = document.querySelector('.modal-backdrop.show')
-
-            if (modalBackdrop) {
-                modalBackdrop['style'].zIndex = zIndex
-            }
-        }
+        await Dialog.getOrCreateInstance(dataModal).show()
     }
 }

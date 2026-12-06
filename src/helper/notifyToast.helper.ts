@@ -73,11 +73,10 @@ const notifyToastHelper = async (
     toast.role = 'alert'
     toast.ariaLive = 'assertive'
     toast.ariaAtomic = 'true'
-    toast.setAttribute('data-bs-delay', config.timeout.toString())
 
     if (config.title) {
         toast.innerHTML = `
-      <div class="toast-header border-bottom-1 border-gray-400 ${config.classNameHeader}">
+      <div class="toast-header border-bottom border-gray-400 ${config.classNameHeader}">
         <span class="text-neutral-100">${config.title}</span>
         <button type="button" class="btn-close ms-auto" data-bs-dismiss="toast" aria-label="Close"></button>
       </div>
@@ -98,7 +97,9 @@ const notifyToastHelper = async (
     container.appendChild(toast)
 
     // Initialize bootstrap toast
-    const bsToast = Toast.getOrCreateInstance(toast)
+    const bsToast = Toast.getOrCreateInstance(toast, {
+        delay: config.timeout,
+    })
     bsToast.show()
 
     // Cleanup when toast is hidden

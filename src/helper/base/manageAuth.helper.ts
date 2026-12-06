@@ -11,26 +11,19 @@ import authPath from '@/path/auth.path'
 export const manageLoginPath = authPath.login
 
 export const manageHandleTokenExpired = async () => {
-    const dataModal: HTMLElement | null =
-        document.getElementById(MDTokenExpired)
+    const dataModal = document.getElementById(MDTokenExpired)
 
-    if (dataModal) {
-        const { Modal } = await loadBootstrapHelper()
+    if (!(dataModal instanceof HTMLDialogElement) || dataModal.open) return
 
-        const myModal = Modal.getOrCreateInstance(dataModal)
+    const { Dialog } = await loadBootstrapHelper()
 
-        if (!myModal._isShown) {
-            const bootstrapModal = new Modal(dataModal)
-            bootstrapModal.show()
+    await Dialog.getOrCreateInstance(dataModal).show()
+    manageClearTokenAuth()
 
-            manageClearTokenAuth()
-
-            setTimeout(() => {
-                Modal.getInstance(dataModal).hide()
-                window.location.href = manageLoginPath
-            }, 2000)
-        }
-    }
+    setTimeout(() => {
+        Dialog.getInstance(dataModal)?.hide()
+        window.location.href = manageLoginPath
+    }, 2000)
 }
 
 export const manageClearTokenAuth = () => {
