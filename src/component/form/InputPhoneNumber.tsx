@@ -1,6 +1,5 @@
 import { FC, useEffect, useState } from 'react'
 import PhoneInput from 'react-phone-input-2'
-import 'react-phone-input-2/lib/bootstrap.css'
 import joinClassNameHelper from '@/helper/base/joinClassName.helper'
 import { useHookContextForm } from '@/context/Form.context'
 import {

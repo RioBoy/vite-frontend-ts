@@ -1,0 +1,115 @@
+// =============================================================================
+// GX Core Theme - Button
+// Sumber: gx-core-theme `base/_button.scss` + bagian button di `_partial.scss`.
+// Varian warna memakai API Bootstrap 6: `.btn-solid|.btn-outline|.btn-subtle|.btn-text`
+// + `.theme-<warna>` (lihat docs/theme-bootstrap6.md bagian Button).
+// =============================================================================
+
+@layer custom {
+    .btn,
+    .btn-solid,
+    .btn-outline,
+    .btn-subtle,
+    .btn-text {
+        font-weight: 500;
+    }
+
+    .with-icon-svg {
+        display: flex;
+        align-items: center;
+
+        svg {
+            margin-left: 0.25rem;
+        }
+    }
+
+    .btn-circle-icon {
+        cursor: pointer;
+        width: 1.625rem;
+        height: 1.625rem;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2px;
+    }
+
+    .btn-icon-remove-top-right {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        box-shadow: 0 2px 2px #00000045;
+    }
+
+    .wp-btn-filter {
+        .btn-filter:disabled {
+            border: 1px solid transparent;
+        }
+
+        .btn-count-filter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 0;
+            right: 0;
+            transform: translateX(7px) translateY(2px);
+            height: 20px;
+            min-width: 20px;
+            border: 2px solid var(--gx-base-border-mood-theme);
+        }
+    }
+
+    // Hover border
+    @each $color in ('primary-brand', 'secondary-brand', 'neutral-200') {
+        .hover-border-#{$color}:hover {
+            border-color: var(--gx-#{$color}) !important;
+        }
+    }
+
+    @each $color
+        in (
+            'primary-brand',
+            'secondary-brand',
+            'blue-300',
+            'neutral-100',
+            'neutral-200'
+        )
+    {
+        .hover-action-border-#{$color} {
+            cursor: pointer;
+            border: 1px solid transparent;
+
+            &:hover {
+                border-color: var(--gx-#{$color});
+            }
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Port gx-core-theme 1.2.8 (Tahap 6.3): kelas yang dipakai aplikasi
+// -----------------------------------------------------------------------------
+
+@layer custom {
+    .wp-btn-filter {
+        .btn-filter {
+            &:disabled {
+                border: 1px solid transparent;
+            }
+        }
+
+        .btn-count-filter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 0;
+            right: 0;
+            transform: translateX(7px) translateY(2px);
+            height: 20px;
+            min-width: 20px;
+            border: 2px solid var(--gx-base-border-mood-theme);
+        }
+    }
+}

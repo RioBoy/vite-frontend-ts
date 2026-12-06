@@ -1,0 +1,25 @@
+// =============================================================================
+// GX Core Theme - Daftar style dasar
+// Urutan sama dengan gx-core-theme `base/_index.base.scss`.
+// Status port per file: docs/theme-bootstrap6.md.
+// =============================================================================
+
+@use 'typography';
+@use 'form';
+@use 'container';
+@use 'sidebar';
+@use 'sidebar-second';
+@use 'navbar';
+@use 'dialog';
+@use 'drawer';
+@use 'table';
+@use 'pagination';
+@use 'partial';
+@use 'auth';
+@use 'splace-loading-screen';
+@use 'nestable';
+@use 'rc-image';
+@use 'button';
+@use 'notifyMessage';
+@use 'responsive-custom';
+@use 'dark-mode';

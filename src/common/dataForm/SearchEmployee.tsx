@@ -1,7 +1,6 @@
 import { useState, useEffect, useId, FC } from 'react'
 import { isEmpty } from 'lodash'
 import { AsyncTypeahead } from 'react-bootstrap-typeahead'
-import 'react-bootstrap-typeahead/css/Typeahead.css'
 import { useHookContextForm } from '@/context/Form.context'
 import { SearchEmployeeResponse } from '@/type/employee.type'
 import { getEmployee } from '@/service/api/humanResource/employee.api'

@@ -1,0 +1,33 @@
+// =============================================================================
+// GX Core Theme - react-nestable (menu bertingkat drag & drop)
+// Sumber: gx-core-theme 1.2.8 `base/_nestable.scss` (diport ke Bootstrap 6 di Tahap 6.3)
+// =============================================================================
+
+@layer custom {
+    .nested-menu {
+        .single-item:hover {
+            background-color: var(--gx-neutral-600);
+        }
+        .single-item {
+            padding: 0.5rem;
+        }
+        .nestable-item-name {
+            padding: unset !important;
+            .label-menu {
+                display: flex;
+                align-items: center;
+            }
+            .label-menu:before {
+                content: url('../../image/icon/drag.svg');
+                margin-right: 0.8em;
+            }
+            .action {
+                display: flex;
+                align-items: center;
+                span {
+                    margin: 0 5px;
+                }
+            }
+        }
+    }
+}

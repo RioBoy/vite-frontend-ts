@@ -32,10 +32,10 @@ const SelectOption: FC<SelectOptionProps> = (props) => {
                     ? 'var(--gx-input-border-color)'
                     : 'var(--gx-input-border-color)',
                 borderWidth: '1px',
-                boxShadow: !isFocused ? '' : '0 0 0 1px var(--bs-body-color)',
+                boxShadow: !isFocused ? '' : '0 0 0 1px var(--gx-body-color)',
                 ':hover': {
                     borderColor: !isFocused
-                        ? 'var(--bs-tint-300)'
+                        ? 'var(--gx-tint-300)'
                         : 'var(--gx-input-border-color)',
                     borderWidth: '1px',
                 },
@@ -46,31 +46,33 @@ const SelectOption: FC<SelectOptionProps> = (props) => {
             return {
                 ...styles,
                 backgroundColor: isFocused
-                    ? 'var(--bs-tint-300)'
-                    : 'var(--bs-white-mood-theme)',
-                color: isFocused ? 'var(--bs-black)' : 'var(--bs-neutral-100)',
+                    ? 'var(--gx-tint-300)'
+                    : 'var(--gx-white-mood-theme)',
+                color: isFocused
+                    ? 'var(--gx-black-100)'
+                    : 'var(--gx-neutral-100)',
 
                 ':hover': {
-                    backgroundColor: 'var(--bs-tint-300)',
-                    color: 'var(--bs-black)',
+                    backgroundColor: 'var(--gx-tint-300)',
+                    color: 'var(--gx-black-100)',
                 },
             }
         },
         singleValue: (styles, { data }) => {
             return {
                 ...styles,
-                color: 'var(--bs-neutral-200)',
+                color: 'var(--gx-neutral-200)',
             }
         },
         input: (styles) => {
             return {
                 ...styles,
-                color: 'var(--bs-neutral-200)',
+                color: 'var(--gx-neutral-200)',
             }
         },
         menu: (baseStyles, state) => ({
             ...baseStyles,
-            backgroundColor: 'var(--bs-white-mood-theme)',
+            backgroundColor: 'var(--gx-white-mood-theme)',
             borderRadius: '8px',
             zIndex: '1055',
         }),

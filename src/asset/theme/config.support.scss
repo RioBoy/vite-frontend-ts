@@ -1,0 +1,156 @@
+// =============================================================================
+// GX Core Theme - Style pendukung
+// Sumber: gx-core-theme `config.support.scss`
+// =============================================================================
+
+@mixin config-thumbnail-wp($size) {
+    width: $size;
+    height: $size;
+
+    > * {
+        line-height: $size;
+    }
+}
+
+@layer custom {
+    .thumbnail-wrapper {
+        display: inline-block;
+        overflow: hidden;
+
+        > * {
+            vertical-align: middle;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+        }
+
+        @each $size in (24, 32, 39, 45, 46, 64, 86, 104) {
+            &.d#{$size} {
+                @include config-thumbnail-wp(#{$size}px);
+            }
+        }
+    }
+
+    .circular {
+        border-radius: 50%;
+    }
+
+    .activity-log {
+        max-height: 375px;
+        overflow: auto;
+
+        li {
+            padding: 0.75rem 0;
+
+            &:first-child {
+                padding-top: 0;
+            }
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Port gx-core-theme 1.2.8 (Tahap 6.3): kelas yang dipakai aplikasi
+// -----------------------------------------------------------------------------
+
+@layer custom {
+    .text-underline {
+        text-decoration: underline;
+    }
+
+    .custom-tree-select {
+        height: 100%;
+        .ant-select-selector {
+            min-height: 36px;
+            height: auto;
+        }
+
+        .ant-select-clear {
+            transform: translateY(-50%);
+            margin-top: 0;
+        }
+
+        &.ant-select-focused {
+            .ant-select-selector {
+                box-shadow: 0 0 0 2px rgba(249, 201, 0, 0.4) !important;
+            }
+        }
+    }
+
+    .custom-google-maps {
+        width: 100%;
+        height: 600px;
+
+        .over-map-transparent {
+            position: absolute !important;
+            top: 10px;
+            left: 10px;
+            z-index: 99;
+            background: transparent;
+
+            .over-map-card-white {
+                background: white;
+                -webkit-box-shadow: 0px 5px 19px -4px rgba(0, 0, 0, 0.4);
+                -moz-box-shadow: 0px 5px 19px -4px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        .over-map-search {
+            display: flex;
+            align-items: center;
+            position: absolute !important;
+            top: 10px;
+            z-index: 99;
+            background: white;
+            padding: 3px 5px;
+            -webkit-box-shadow: 0px 5px 19px -4px rgba(0, 0, 0, 0.4);
+            -moz-box-shadow: 0px 5px 19px -4px rgba(0, 0, 0, 0.4);
+            box-shadow: 0px 5px 19px -4px rgba(0, 0, 0, 0.4);
+            width: 350px;
+            right: 0;
+            margin-right: 10px;
+            border-radius: 20px;
+
+            .wp-icon-google {
+                &::before {
+                    font-family: 'Bootstrap-icons';
+                    content: '\F3F0';
+                    color: var(--gx-neutral-400);
+                    font-size: 1rem;
+                    padding: 0.25rem;
+                    float: left;
+                }
+            }
+
+            input {
+                width: 100%;
+                border: none;
+                height: 30px;
+                background: transparent;
+
+                &:focus,
+                &:active {
+                    outline: none;
+                    box-shadow: none;
+                }
+            }
+        }
+    }
+
+    .round-input {
+        border-radius: 20px;
+        border: 0.5px solid #e0e0e0;
+        padding: 3px 8px;
+    }
+
+    .wp-input-group-append {
+        position: relative;
+
+        .custom-clear-btn {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+        }
+    }
+}

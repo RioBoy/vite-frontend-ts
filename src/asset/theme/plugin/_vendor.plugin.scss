@@ -1,0 +1,22 @@
+// =============================================================================
+// CSS library pihak ketiga
+// -----------------------------------------------------------------------------
+// Dimuat di sini, bukan di-import dari file TS. Alasannya: CSS tanpa layer
+// selalu menang atas semua `@layer`, sehingga override GX (layer `custom`)
+// tidak akan berlaku. Di sini CSS library dimasukkan ke layer `components`
+// (setelah komponen Bootstrap, sebelum `custom`).
+// Library baru yang membawa CSS: tambahkan di daftar ini.
+// =============================================================================
+
+@use 'sass:meta';
+
+@layer components {
+    @include meta.load-css('bootstrap-icons/font/bootstrap-icons');
+    @include meta.load-css('quill/dist/quill.snow');
+    @include meta.load-css('flatpickr/dist/flatpickr.min');
+    @include meta.load-css('leaflet/dist/leaflet');
+    @include meta.load-css('react-bootstrap-typeahead/css/Typeahead');
+    @include meta.load-css('react-phone-input-2/lib/bootstrap');
+    @include meta.load-css('react-nestable/dist/styles/index');
+    @include meta.load-css('vanillajs-datepicker/css/datepicker');
+}

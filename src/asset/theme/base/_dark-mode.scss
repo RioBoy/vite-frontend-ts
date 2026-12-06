@@ -1,0 +1,33 @@
+// =============================================================================
+// GX Core Theme - Dark mode
+// Sumber: gx-core-theme `base/_dark-mode.scss`
+//
+// Warna dark mode sudah diatur lewat `light-dark()` di `_root.scss` (nilai kedua
+// di `$gx-palette` / `$gx-tokens`). File ini hanya untuk override elemen yang
+// bukan sekadar warna token.
+// Aktifkan dengan <html data-bs-theme="dark">.
+// =============================================================================
+
+@use 'variable' as *;
+
+@layer custom {
+    [#{$theme-attribute-name}='dark'] {
+        .wp-bottom-footer {
+            border-top: 1px solid var(--gx-base-border-mood-theme);
+            box-shadow: 0 -4px 5px 0 rgb(8 8 8 / 30%);
+        }
+
+        .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        // Logo / splash screen
+        .default-logo {
+            display: none !important;
+        }
+
+        .dark-mode-logo {
+            display: block !important;
+        }
+    }
+}

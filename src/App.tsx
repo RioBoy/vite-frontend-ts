@@ -2,7 +2,6 @@ import { lazy } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 
 // Style Theme
-import '@/asset/theme/theme-config.scss'
 
 import Page404Layout from '@/component/layout/Page404.layout'
 import SuspenseLayout from '@/component/layout/Suspense.layout'

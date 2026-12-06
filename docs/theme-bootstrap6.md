@@ -1,0 +1,210 @@
+# Theme: GX Core Theme di Bootstrap 6
+
+Acuan tampilan boilerplate setelah upgrade ke **Bootstrap 6.0.0-alpha.2**. Paket npm `gx-core-theme` (Bootstrap 5) belum punya versi Bootstrap 6, jadi theme-nya **disimpan sementara di project** (`src/asset/theme/`). Port mengikuti contoh `gxmvp-meeting-transcriber` (dari gx-core-theme 1.2.7), lalu dilengkapi dari gx-core-theme **1.2.8** untuk class yang dipakai boilerplate.
+
+-   Kode theme: `src/asset/theme/`
+-   Halaman pengecekan visual: `/example/theme-preview`
+-   Setiap perubahan token atau komponen di `asset/theme/` wajib memperbarui dokumen ini.
+-   Jika `gx-core-theme` sudah merilis versi Bootstrap 6, folder `theme.scss`, `config.support.scss`, dan `base/` diganti paket npm; `custom/` dan `plugin/` tetap di project.
+
+## 1. Struktur Folder
+
+```
+src/asset/theme/
+├── theme-config.scss      # Entry (diimpor sekali di main.tsx): theme + plugin + custom
+├── theme.scss             # GX Core Theme: Bootstrap 6 + token + base
+├── config.support.scss    # Style pendukung (thumbnail-wrapper, google maps, tree select, ...)
+├── base/                  # Port gx-core-theme (generik, dipakai semua service)
+│   ├── _variable.scss         # Token & konfigurasi (tanpa output CSS)
+│   ├── _root.scss             # Render token menjadi CSS variable --gx-*
+│   ├── _utilities-custom.scss # Utility GX (warna, fs-*, fw-*, b-rad-*, ...)
+│   ├── _index.base.scss       # Daftar style dasar
+│   └── _<komponen>.scss       # typography, form, sidebar, dialog, drawer, partial, auth, ...
+├── plugin/
+│   └── _vendor.plugin.scss    # CSS library pihak ketiga, di layer `components`
+└── custom/                # Style khusus aplikasi, di layer `custom`
+    ├── _app.custom.scss            # Entry custom: kumpulan style aplikasi
+    ├── _color-status.custom.scss   # .status-<warna>-<n>, .color-status-*, .bg-status-*
+    ├── _config-svg.custom.scss     # SVG mengikuti currentColor
+    ├── _tree-select.custom.scss    # Override CSS variable TreeSelect antd
+    └── _datepicker-dev.custom.scss # Override vanillajs-datepicker (sementara)
+```
+
+Aturan penempatan:
+
+-   Style generik yang berguna untuk service GX lain ditulis di `base/` dan dicatat di [Status Port](#6-status-port).
+-   Style khusus aplikasi ditulis di `custom/_<nama>.custom.scss` lalu di-`@include` dari `custom/_app.custom.scss`.
+-   CSS library pihak ketiga dimuat di `plugin/_vendor.plugin.scss`, **bukan** di-import dari file `.ts/.tsx`.
+-   Semua file SCSS memakai Sass modules (`@use` / `@forward`). Jangan memakai `@import`.
+
+## 2. Cara Kerja dengan Bootstrap 6
+
+### 2.1 Cascade layer
+
+Bootstrap 6 mendeklarasikan urutan layer:
+
+```
+colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities
+```
+
+| Isi                                 | Layer        | Alasan                                               |
+| ----------------------------------- | ------------ | ---------------------------------------------------- |
+| Token `--gx-*` (`_root.scss`)       | `root`       | Sejajar dengan token Bootstrap                       |
+| CSS library (`_vendor.plugin.scss`) | `components` | Bisa ditimpa style GX dan utility                    |
+| Style GX (`base/*`, `custom/*`)     | `custom`     | Menimpa komponen Bootstrap, tetap kalah dari utility |
+| Utility GX (`_utilities-custom`)    | `utilities`  | Sejajar dengan utility Bootstrap                     |
+
+CSS tanpa layer selalu menang atas semua layer. Karena itu **jangan menulis style tanpa layer**, dan jangan meng-import CSS library dari file TS (CSS-nya akan berada di luar layer dan menimpa style GX).
+
+### 2.2 Konfigurasi Bootstrap
+
+Di `theme.scss`, Bootstrap dikonfigurasi lewat `@use 'bootstrap/scss/bootstrap' with (...)`:
+
+-   Gradient dan shadow bawaan Bootstrap 6 dimatikan karena gaya GX datar.
+-   `$theme-colors` digabung Bootstrap secara **dangkal**, jadi setiap warna wajib mengisi semua key: `base`, `fg`, `fg-emphasis`, `bg`, `bg-subtle`, `bg-muted`, `border`, `focus-ring`, `contrast`.
+
+### 2.3 Dark mode dan wrapper
+
+-   Mode diatur lewat atribut `data-bs-theme="light|dark"` di `<html>`. Semua token GX berpindah otomatis lewat `light-dark()`.
+-   Nilai dark ditulis sebagai pasangan `(light, dark)` di `$gx-palette` / `$gx-tokens` (`base/_variable.scss`).
+-   `_dark-mode.scss` hanya untuk override yang bukan warna token (filter, border tambahan, logo).
+-   Varian standalone (`master`): `$theme-main-wrapper: null`, style dirender di root. Varian `mfe` mengisi wrapper (`.customer`) agar style tidak bocor ke host.
+-   Atribut lama `data-bs-theme-<service>` tidak dipakai lagi. `VITE_STYLE_THEME_MODE` tetap dipakai sebagai namespace localStorage dan prefix antd.
+
+### 2.4 Sintaks class responsive
+
+Bootstrap 6 memakai **prefix breakpoint**, bukan sufiks. Breakpoint: `sm` 576px, `md` 768px, `lg` 1024px, `xl` 1280px, `2xl` 1536px (`lg` dan `xl` berbeda dari Bootstrap 5).
+
+| Bootstrap 5          | Bootstrap 6          |
+| -------------------- | -------------------- |
+| `col-md-6`           | `md:col-6`           |
+| `d-none d-sm-inline` | `d-none sm:d-inline` |
+| `mb-md-0`            | `md:mb-0`            |
+| `float-md-end`       | `md:float-end`       |
+
+Class tanpa breakpoint (`col-6`, `d-flex`, `mb-3`) tetap sama.
+
+## 3. Token
+
+### 3.1 Warna (palet GX)
+
+Setiap key di `$gx-palette` menghasilkan CSS variable `--gx-<key>` dan utility `.text-<key>`, `.bg-<key>`, `.border-<key>`.
+
+| Grup    | Key                                                               |
+| ------- | ----------------------------------------------------------------- |
+| Brand   | `primary-brand`, `secondary-brand`                                |
+| Neutral | `neutral-100` … `neutral-700` (100 = teks utama)                  |
+| Gray    | `gray-100` … `gray-900`                                           |
+| Tint    | `tint-100` … `tint-600`                                           |
+| Blue    | `blue-100` … `blue-600`                                           |
+| Status  | `success-*`, `danger-*`, `warning-*`, `info-*` (100 … 300)        |
+| Mode    | `white-mood-theme`, `base-border-mood-theme`                      |
+| Tetap   | `white-100` (ikut mode), `white-full` (selalu putih), `black-100` |
+
+Token pendukung (tanpa utility): `--gx-body-bg`, `--gx-body-color`, `--gx-input-border-color`, `--gx-tbl-border-th-color`, `--gx-tbl-bg-hover`, `--gx-tab-border-color`, `--gx-custom-modal`, `--gx-custom-modal-bg-btn`, `--gx-navbar-shadow`, `--gx-dropdown-shadow`, `--gx-time-transition`, `--gx-sidebar-width(-small)`, `--gx-navbar-height`.
+
+### 3.2 Prefix `--bs-*` → `--gx-*`
+
+Bootstrap 6 sudah memakai nama seperti `--gray-100` dengan skala berbeda, jadi palet GX memakai prefix `--gx-`. Semua `var(--bs-<warna>)` di SCSS **dan** TS (mis. `styles` react-select) diganti `var(--gx-<warna>)`.
+
+| Lama                  | Baru                                                     |
+| --------------------- | -------------------------------------------------------- |
+| `var(--bs-<key>)`     | `var(--gx-<key>)`                                        |
+| `var(--bs-primary)`   | `var(--gx-primary-brand)`                                |
+| `var(--bs-white)`     | `var(--gx-white-100)`                                    |
+| `var(--bs-black)`     | `var(--gx-black-100)`                                    |
+| `var(--bs-body)`      | `var(--gx-body-bg)`                                      |
+| `var(--bs-<key>-rgb)` | `var(--gx-<key>)` (pakai `color-mix()` bila butuh alpha) |
+
+### 3.3 Warna tema Bootstrap (`.theme-<warna>`)
+
+Dipakai button, badge, alert, dan komponen Bootstrap 6 lain: `primary` (`primary-brand`, teks hitam), `secondary` (`neutral-500`), `success`, `danger`, `warning`, `info`, `blue`.
+
+### 3.4 Tipografi
+
+Font **Inter** (Google Fonts, dimuat di `index.html`). Body 14px/20px. Utility: `fs-10` … `fs-32`, `fw-100` … `fw-900`, `.text-ellipsis`, `.text-line-first`, `.text-underline`, `.normal`, `.btn-small`.
+
+## 4. Padanan Class Bootstrap 5 → 6
+
+Dipakai saat migrasi markup (Tahap 6.5) dan oleh project turunan. Class di kolom kiri **tidak lagi distyle** Bootstrap 6.
+
+| Bootstrap 5 / gx-core-theme lama                          | Bootstrap 6                                                |
+| --------------------------------------------------------- | ---------------------------------------------------------- | ------------------------ | ----------------------- | ------ | ------ |
+| `btn-primary`, `btn-primary-brand`                        | `btn-solid theme-primary`                                  |
+| `btn-outline-primary`                                     | `btn-outline theme-primary`                                |
+| `btn-danger`, `btn-outline-danger`                        | `btn-solid theme-danger`, `btn-outline theme-danger`       |
+| `btn-neutral-500`                                         | `btn-solid theme-secondary`                                |
+| `btn-<warna GX>` (`btn-gray-300`, `btn-tint-300`, …)      | ditentukan di 6.5 (`theme-*` atau helper GX)               |
+| `text-primary`, `text-danger`, `text-white`, `text-black` | `fg-primary`, `fg-danger`, `fg-white`, `fg-black`          |
+| `text-reset`                                              | `fg-reset`                                                 |
+| `text-bg-<warna>`                                         | `theme-<warna>` atau `bg-<key> text-<key>`                 |
+| `.modal > .modal-dialog > .modal-content`                 | `<dialog class="dialog">` + `.dialog-header/-body/-footer` |
+| `modal-dialog-centered`, `modal-dialog-scrollable`        | default dialog, `.dialog-scrollable`                       |
+| `.offcanvas`, `offcanvas-start/end`                       | `.drawer`, `drawer-start/end`                              |
+| `.dropdown-menu > .dropdown-item`                         | `.menu > .menu-item`                                       |
+| `form-check-input` (checkbox/radio/switch)                | `<input class="check">`, `.radio`, `.switch`               |
+| `form-select`                                             | `form-control` di `<select>`                               |
+| `spinner-border-sm`                                       | `spinner-border spinner-sm`                                |
+| `card-title`                                              | heading biasa (`h5`, `.title`)                             |
+| `accordion-collapse`, `collapse` (sidebar sub-menu)       | dicek di 6.5 (accordion Bootstrap 6 / `<details>`)         |
+| `clearfix`                                                | `d-flow-root` atau flex                                    |
+| `data-bs-toggle="modal                                    | offcanvas                                                  | dropdown"`               | `data-bs-toggle="dialog | drawer | menu"` |
+| `data-bs-dismiss="modal                                   | offcanvas"`                                                | `data-bs-dismiss="dialog | drawer"`                |
+
+Library yang masih merender markup Bootstrap 5 diberi style GX sendiri, bukan lapisan kompatibilitas: `react-bootstrap-typeahead` (`.rbt-menu.dropdown-menu > .dropdown-item`, di `base/_partial.scss`).
+
+## 5. CSS Library Pihak Ketiga
+
+Dimuat di `plugin/_vendor.plugin.scss` dalam `@layer components`:
+
+| Library                   | CSS                                                             |
+| ------------------------- | --------------------------------------------------------------- |
+| bootstrap-icons           | `bootstrap-icons/font/bootstrap-icons`                          |
+| quill                     | `quill/dist/quill.snow`                                         |
+| flatpickr                 | `flatpickr/dist/flatpickr.min`                                  |
+| leaflet                   | `leaflet/dist/leaflet`                                          |
+| react-bootstrap-typeahead | `react-bootstrap-typeahead/css/Typeahead`                       |
+| react-phone-input-2       | `react-phone-input-2/lib/bootstrap`                             |
+| react-nestable            | `react-nestable/dist/styles/index`                              |
+| vanillajs-datepicker      | `vanillajs-datepicker/css/datepicker` (sampai tahap Datepicker) |
+
+Library baru yang membawa CSS ditambahkan ke daftar ini, lalu dicatat di tabel.
+
+## 6. Status Port
+
+Dari gx-core-theme **1.2.8**. Kolom "Sumber" menunjukkan asal port: contoh (`gxmvp-meeting-transcriber`, dari 1.2.7) atau Tahap 6.3 (kelas yang dipakai boilerplate).
+
+| File asal                                                                 | Status            | Sumber       | Catatan                                                                                                                                                                                            |
+| ------------------------------------------------------------------------- | ----------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `theme.scss`                                                              | Sudah             | contoh       | Ditulis ulang untuk Sass modules + Bootstrap 6                                                                                                                                                     |
+| `config.support.scss`                                                     | Sudah             | contoh + 6.3 | 6.3: `text-underline`, `custom-tree-select`, `custom-google-maps`, `round-input`, `wp-input-group-append`                                                                                          |
+| `base/_variable.scss`                                                     | Sudah             | contoh       | Ditambah `white-full`                                                                                                                                                                              |
+| `base/_dark-mode.scss`                                                    | Sudah             | contoh       | Warna pindah ke `light-dark()`                                                                                                                                                                     |
+| `base/_utilities-custom.scss`, `_flex-custom.scss`                        | Sudah             | contoh       | Digabung                                                                                                                                                                                           |
+| `base/_typography.scss`                                                   | Sudah             | contoh + 6.3 | 6.3: `btn-small`, `normal`                                                                                                                                                                         |
+| `base/_button.scss`                                                       | Sudah             | contoh + 6.3 | 6.3: `wp-btn-filter`                                                                                                                                                                               |
+| `base/_form.scss`                                                         | Sebagian          | contoh + 6.3 | 6.3: `input-datepicker-ref`, `focus-required`. Belum: radio GX, `react-tel-input`, avatar input                                                                                                    |
+| `base/_container.scss`, `_navbar.scss`, `_table.scss`, `_pagination.scss` | Sudah             | contoh + 6.3 | 6.3: `tbl-spinner-load`                                                                                                                                                                            |
+| `base/_sidebar.scss`                                                      | Sebagian          | contoh       | Belum: sub-menu collapse (`.sub-menu`, `.menu-arrow`, `.menu-bullet`), dikerjakan bersama markup menu di 6.5                                                                                       |
+| `base/_modal.scss`                                                        | Sudah → `_dialog` | contoh       | `.modal.slide-up` tidak dibawa                                                                                                                                                                     |
+| `base/_offcanvas.scss`                                                    | Sudah → `_drawer` | contoh       |                                                                                                                                                                                                    |
+| `base/_partial.scss`                                                      | Sebagian          | contoh + 6.3 | 6.3: nav tabs simple, `long-tab`, avatar, dropdown khusus, `box-preview-file`, `wrap-img-document`, hover, `icon-btn`, z-index, ukuran. Belum: card khusus (`card-currency`, …) yang tidak dipakai |
+| `base/_notifyMessage.scss`                                                | Sudah             | contoh + 6.3 | 6.3: `pgn-bar`, `pgn-circle`, `pgn-flip`                                                                                                                                                           |
+| `base/_responsive-custom.scss`                                            | Sebagian          | contoh       | Class domain lama tidak dibawa                                                                                                                                                                     |
+| `base/_sidebar-second.scss`                                               | Sudah             | 6.3          |                                                                                                                                                                                                    |
+| `base/_auth.scss`                                                         | Sudah             | 6.3          | Dulu di-import dari `Login.page.tsx`                                                                                                                                                               |
+| `base/_rc-image.scss`                                                     | Sudah             | 6.3          |                                                                                                                                                                                                    |
+| `base/_nestable.scss`                                                     | Sudah             | 6.3          | Ikon drag dipindah dari `theme-config.scss`                                                                                                                                                        |
+| `base/_splace-loading-screen.scss`                                        | Sudah             | 6.3          |                                                                                                                                                                                                    |
+| `base/_pace.scss`                                                         | Belum             |              | Pace dimuat dari CDN di `index.html`                                                                                                                                                               |
+| `base/_datepicker-dev.scss`, `plugin/_datepicker.plugin.scss`             | Belum             |              | Diganti di tahap Datepicker (`vanilla-calendar-pro`)                                                                                                                                               |
+
+Saat memport file berstatus Belum/Sebagian: tulis di `base/`, bungkus `@layer custom`, ganti `var(--bs-*)` menjadi `var(--gx-*)`, ganti `media-breakpoint-*` dengan media query breakpoint Bootstrap 6, lalu perbarui tabel ini.
+
+## 7. Keputusan yang Berbeda dari gx-core-theme Lama
+
+1.  **Tanpa lapisan kompatibilitas Bootstrap 5.** Class BS5 di kolom kiri [bagian 4](#4-padanan-class-bootstrap-5--6) tidak diberi style pengganti; markup dimigrasi.
+2.  **Prefix variabel** `--bs-<warna>` menjadi `--gx-<warna>`.
+3.  **Atribut dark mode** `data-bs-theme-<service>` menjadi `data-bs-theme` bawaan Bootstrap 6.
+4.  **CSS library** dimuat di `plugin/_vendor.plugin.scss`, tidak lagi di-import dari komponen.
+5.  **Warna link** memakai `blue-300` (hover `blue-200`), mengikuti contoh. Perlu dikonfirmasi tim desain.

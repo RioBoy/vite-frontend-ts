@@ -1,0 +1,25 @@
+// =============================================================================
+// GX Core Theme - Responsive
+// Sumber: gx-core-theme `base/_responsive-custom.scss` (bagian generik saja;
+// class khusus domain lama seperti pipeline/ticket/google maps tidak diport).
+// Utility mobile (`mobile-my-xs-*`, `border-sm-0`) ada di `_utilities-custom.scss`.
+// =============================================================================
+
+@use 'variable' as *;
+
+@layer custom {
+    // Pencarian + header tabel menempel saat scroll (layar besar)
+    @media screen and (min-width: 1440px) {
+        .wrap-sticky-search-with-list {
+            .data-search {
+                position: sticky;
+                top: $navbar-height;
+                z-index: 999;
+                padding: 1rem 0 1.25rem;
+                margin-top: 0;
+                margin-bottom: 0;
+                background-color: var(--gx-white-mood-theme);
+            }
+        }
+    }
+}

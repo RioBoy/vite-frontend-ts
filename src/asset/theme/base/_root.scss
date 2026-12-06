@@ -1,0 +1,37 @@
+// =============================================================================
+// GX Core Theme - CSS variables
+// Menghasilkan `--gx-<key>` dari palet dan token di `_variable.scss`.
+// Nilai light/dark memakai `light-dark()`, mengikuti `color-scheme` yang diatur
+// Bootstrap 6 lewat atribut `data-bs-theme`.
+// =============================================================================
+
+@use 'sass:list';
+@use 'sass:meta';
+@use 'variable' as *;
+
+@function gx-color-value($value) {
+    @if meta.type-of($value) == 'list' and list.length($value) == 2 {
+        @return light-dark(list.nth($value, 1), list.nth($value, 2));
+    }
+
+    @return $value;
+}
+
+@mixin gx-tokens($map) {
+    @each $key, $value in $map {
+        --gx-#{$key}: #{gx-color-value($value)};
+    }
+}
+
+@layer root {
+    :root,
+    :host {
+        @include gx-tokens($gx-palette);
+        @include gx-tokens($gx-tokens);
+
+        --gx-time-transition: #{$time-transition};
+        --gx-sidebar-width: #{$sidebar-width};
+        --gx-sidebar-width-small: #{$sidebar-width-small};
+        --gx-navbar-height: #{$navbar-height};
+    }
+}

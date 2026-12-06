@@ -1,0 +1,101 @@
+// =============================================================================
+// GX Core Theme - Navbar utama (header tetap di atas)
+// Sumber: gx-core-theme `base/_navbar.scss`
+// =============================================================================
+
+@use 'bootstrap/scss/layout/breakpoints' as *;
+@use 'variable' as *;
+
+@layer custom {
+    .navbar-main {
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: $sidebar-width;
+        z-index: 1001;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: $navbar-height;
+        padding: 0 20px;
+        background-color: var(--gx-white-mood-theme);
+        box-shadow: 6px 2px 14px 0 var(--gx-navbar-shadow);
+        transition: left var(--gx-time-transition);
+
+        .button-menu-mobile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            margin-left: -10px;
+            border: none;
+            border-radius: $radius;
+            background-color: transparent;
+            color: var(--gx-neutral-100);
+            cursor: pointer;
+
+            &:hover {
+                background-color: var(--gx-neutral-500);
+            }
+
+            svg {
+                height: 20px;
+                width: 20px;
+            }
+        }
+
+        .title-of-page {
+            margin-bottom: 0;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--gx-neutral-100);
+        }
+
+        .navbar-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-left: auto;
+
+            // Margin negatif hanya untuk tombol hamburger di tepi kiri
+            .button-menu-mobile {
+                margin-left: 0;
+                margin-right: -10px;
+            }
+        }
+    }
+
+    .body-wp-small {
+        .navbar-main,
+        .wp-bottom-footer {
+            left: $sidebar-width-small;
+        }
+    }
+
+    [data-bs-theme='dark'] .navbar-main {
+        border-bottom: 1px solid var(--gx-base-border-mood-theme);
+    }
+
+    @include media-breakpoint-between(md, xl) {
+        .navbar-main,
+        .wp-bottom-footer,
+        .body-wp-small .navbar-main,
+        .body-wp-small .wp-bottom-footer {
+            left: $sidebar-width-small;
+        }
+    }
+
+    @include media-breakpoint-down(md) {
+        .navbar-main,
+        .wp-bottom-footer,
+        .body-wp-small .navbar-main,
+        .body-wp-small .wp-bottom-footer {
+            left: 0;
+        }
+
+        .navbar-main {
+            padding: 0 15px;
+        }
+    }
+}

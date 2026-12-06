@@ -1,5 +1,4 @@
 import { Link } from 'react-router'
-import 'gx-core-theme/src/asset/theme/base/_auth.scss'
 import { LOGO_PAGE_LOGIN } from '@/config/logoPath.config'
 import { BtnPrimary } from '@/component/general/Button'
 import { WrapFormContext } from '@/context/Form.context'

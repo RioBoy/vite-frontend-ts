@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { isEmpty } from 'lodash'
 import Nestable from 'react-nestable'
-import 'react-nestable/dist/styles/index.css'
 import { Loading, NotAvailable } from '@/component/general/TextDefault'
 import { categoriesWO } from '@/config/dummy.config'
 import PageTitle from '@/component/general/PageTitle'

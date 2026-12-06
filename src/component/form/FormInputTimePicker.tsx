@@ -1,7 +1,6 @@
 import { useEffect, useId, FC, ChangeEvent } from 'react'
 import { isEmpty, isFunction } from 'lodash'
 import flatpickr from 'flatpickr'
-import 'flatpickr/dist/flatpickr.min.css'
 import { useHookContextForm } from '@/context/Form.context'
 import { eventChange } from '@/helper/actionEvent.helper'
 import joinClassNameHelper from '@/helper/base/joinClassName.helper'

@@ -1,7 +1,6 @@
 import { useState, useEffect, useId, FC } from 'react'
 import { isEmpty } from 'lodash'
 import { AsyncTypeahead, Token } from 'react-bootstrap-typeahead'
-import 'react-bootstrap-typeahead/css/Typeahead.css'
 import { useHookContextForm } from '@/context/Form.context'
 import { SearchItemResponse } from '@/type/itemWarehouse.type'
 import { getItemWarehouse } from '@/service/api/inventory/itemWarehouse.api'

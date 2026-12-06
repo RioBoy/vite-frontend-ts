@@ -10,7 +10,6 @@ import {
 import { isEmpty } from 'lodash'
 import { Maximize2, Minimize2, X } from 'react-feather'
 import L from 'leaflet'
-import 'leaflet/dist/leaflet.css'
 import {
     MapContainer,
     Marker,

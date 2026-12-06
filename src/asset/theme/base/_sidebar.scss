@@ -1,0 +1,264 @@
+// =============================================================================
+// GX Core Theme - Sidebar
+// Sumber: gx-core-theme `base/_sidebar.scss` (disederhanakan: tanpa sub-menu
+// collapse dan sidebar-second; lihat docs/theme-bootstrap6.md bagian Status Port).
+//
+// Perilaku (tombol menu di navbar):
+// - ≥ xl     : lebar penuh 240px; tombol menu memperkecil ke 60px (`.body-wp-small`)
+// - md – xl  : 60px, melebar saat hover; tombol menu membuka sidebar penuh di atas
+//              konten (`.sidebar-full` + `.overlay-sidebar.overlay-active`)
+// - < md     : tersembunyi; tombol menu membuka sidebar penuh + overlay
+// =============================================================================
+
+@use 'bootstrap/scss/layout/breakpoints' as *;
+@use 'variable' as *;
+
+@mixin sidebar-small {
+    width: $sidebar-width-small;
+    padding: 10px 8px;
+
+    .logo-container {
+        .logo-default {
+            display: none;
+        }
+
+        .logo-icon {
+            display: block;
+        }
+    }
+
+    .nav_list {
+        .label-menu {
+            display: none;
+        }
+
+        li a {
+            justify-content: center;
+
+            .menu-icon {
+                padding-right: 0;
+            }
+
+            .menu-title {
+                display: none;
+            }
+        }
+    }
+}
+
+@mixin sidebar-expanded {
+    width: $sidebar-width;
+    padding: 10px 16px;
+
+    .logo-container {
+        .logo-default {
+            display: block;
+        }
+
+        .logo-icon {
+            display: none;
+        }
+    }
+
+    .nav_list {
+        .label-menu {
+            display: block;
+        }
+
+        li a {
+            justify-content: flex-start;
+
+            .menu-icon {
+                padding-right: 14px;
+            }
+
+            .menu-title {
+                display: -webkit-box;
+            }
+        }
+    }
+}
+
+@layer custom {
+    .page-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1002;
+        width: $sidebar-width;
+        height: 100%;
+        padding: 10px 16px;
+        overflow: hidden;
+        background-color: var(--gx-white-mood-theme);
+        border-right: 1px solid var(--gx-base-border-mood-theme);
+        transition:
+            width var(--gx-time-transition),
+            padding var(--gx-time-transition);
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 50px;
+            margin-bottom: 2rem;
+
+            .logo-default {
+                width: 9rem;
+            }
+
+            .logo-icon {
+                display: none;
+                width: 24px;
+                height: 24px;
+            }
+
+            &.logo-dark-mode {
+                display: none;
+            }
+        }
+
+        .sidebar-menu {
+            position: relative;
+            width: 100%;
+            height: calc(100% - 82px);
+            padding-bottom: 1rem;
+            overflow-y: auto;
+
+            &::-webkit-scrollbar {
+                width: 0;
+                background: transparent;
+            }
+        }
+
+        .nav_list {
+            list-style-type: none;
+            padding-left: 0;
+            margin-bottom: 0;
+
+            .label-menu {
+                padding: 20px 8px 10px;
+                font-size: 0.75rem;
+                font-weight: 500;
+                color: var(--gx-gray-600);
+                white-space: nowrap;
+            }
+
+            li {
+                padding: 4px 0;
+
+                a {
+                    display: flex;
+                    align-items: center;
+                    padding: 8px;
+                    border-radius: $radius;
+                    font-size: 0.875rem;
+                    font-weight: 400;
+                    line-height: 24px;
+                    color: var(--gx-gray-600);
+                    text-decoration: none;
+                    white-space: nowrap;
+
+                    .menu-icon {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        min-width: 24px;
+                        padding-right: 14px;
+
+                        svg {
+                            height: 20px;
+                            width: 20px;
+                        }
+                    }
+
+                    .menu-title {
+                        flex-grow: 1;
+                        display: -webkit-box;
+                        -webkit-line-clamp: 1;
+                        -webkit-box-orient: vertical;
+                        overflow: hidden;
+                    }
+
+                    &:hover {
+                        color: var(--gx-tint-200);
+                    }
+
+                    &.active {
+                        font-weight: 500;
+                        color: var(--gx-tint-200);
+                        background-color: var(--gx-tint-600);
+                    }
+                }
+            }
+        }
+    }
+
+    [data-bs-theme='dark'] .page-sidebar .logo-container {
+        &.logo-light-mode {
+            display: none;
+        }
+
+        &.logo-dark-mode {
+            display: flex;
+        }
+    }
+
+    // Desktop: mode kecil
+    .body-wp-small .page-sidebar {
+        @include sidebar-small;
+
+        &:hover {
+            @include sidebar-expanded;
+            z-index: 1100;
+        }
+    }
+
+    // Tablet: selalu kecil, melebar saat hover
+    @include media-breakpoint-between(md, xl) {
+        .page-sidebar {
+            @include sidebar-small;
+
+            &:hover {
+                @include sidebar-expanded;
+                z-index: 1100;
+            }
+        }
+    }
+
+    // Mobile: tersembunyi, dibuka lewat tombol menu
+    @include media-breakpoint-down(md) {
+        .page-sidebar {
+            display: none;
+        }
+    }
+
+    // Tablet & mobile: tombol menu membuka sidebar penuh di atas konten
+    @include media-breakpoint-down(xl) {
+        .page-sidebar.sidebar-full,
+        .page-sidebar.sidebar-full:hover {
+            display: block;
+            z-index: 1105;
+            @include sidebar-expanded;
+        }
+    }
+
+    // Overlay gelap saat sidebar mobile terbuka
+    .overlay-sidebar {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 1004;
+        background: var(--gx-neutral-200);
+        opacity: 0;
+        transition: opacity var(--gx-time-transition) ease-in-out;
+
+        &.overlay-active {
+            display: block;
+            opacity: 0.5;
+        }
+    }
+
+    .body-hide-overlay {
+        overflow: hidden;
+    }
+}
