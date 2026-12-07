@@ -92,12 +92,11 @@ VITE_ROUTE_APP=
 
 `VITE_STYLE_THEME_MODE` becomes the `localStorage` prefix (`ls_customer_*`) and the Ant Design CSS variable key (`customer-antd`, `src/config/treeSelect.config.ts`).
 
-**2. SCSS file — Ant Design CSS variable override** (`src/asset/theme/custom/_tree-select.custom.scss`)
+**2. SCSS file — Ant Design TreeSelect hover** (`src/asset/theme/custom/_tree-select.custom.scss`)
 
 ```scss
-.customer-antd.ant-tree-select-css-var {
-    --ant-tree-select-node-hover-bg: var(--gx-gray-100);
-    --ant-select-internal_fixed_item_margin: 5px;
+.customer-antd .ant-select-tree-node-content-wrapper:hover {
+    background-color: var(--gx-gray-100);
 }
 ```
 

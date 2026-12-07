@@ -56,11 +56,11 @@
         }
 
         // antd TreeSelect (base/_vendor.scss)
-        .ant-select-selector {
+        .ant-select {
             color: var(--gx-neutral-200);
             background-color: var(--gx-white-mood-theme);
 
-            .ant-select-selection-placeholder {
+            .ant-select-placeholder {
                 color: var(--gx-neutral-400);
             }
 

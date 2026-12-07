@@ -40,7 +40,7 @@ Urutan kerja yang disepakati (2026-12-07). Satu poin satu branch `task/<scope>`,
 | 1   | Uji browser React 19 sisa: typeahead (`AsyncTypeahead` lewat `SearchEmployee` dengan API di-mock, `Typeahead` sync), Leaflet (`/example/open-street-map`, `/example/coverage-area-osm`), Google Maps + `SearchPlaces`, `CustomLineChart` / `CustomPieChart` / `CustomVerticalBarChart` | Selesai  |
 | 2   | **ESLint 10** (flat config `eslint.config.js`) + `typescript-eslint` 8 + `eslint-plugin-react-hooks` 7, ganti `.eslintrc.cjs`. Baseline lint seluruh project tidak boleh bertambah                                                                                                     | Selesai  |
 | 3   | **React Compiler**: `babel-plugin-react-compiler` + `@rolldown/plugin-babel` (peer opsional `@vitejs/plugin-react` 6). Setelah poin 2 supaya pelanggaran _Rules of React_ terlihat lebih dulu                                                                                          | Selesai  |
-| 4   | **antd 6**: `SelectTreeOption` (`popupClassName`, `showSearch`), CSS variable `_tree-select.custom.scss`, hapus `@ant-design/v5-patch-for-react-19` dari `main.tsx` (dan `ShareApp.tsx` di `mfe`)                                                                                      | -        |
+| 4   | **antd 6**: `SelectTreeOption` (`popupClassName`, `showSearch`), CSS variable `_tree-select.custom.scss`, hapus `@ant-design/v5-patch-for-react-19` dari `main.tsx` (dan `ShareApp.tsx` di `mfe`)                                                                                      | Selesai  |
 | 5   | **Datepicker**: `flatpickr` / `vanillajs-datepicker` → `vanilla-calendar-pro`. Props `FormInputDatePicker`, `FormInputDateRangePicker`, `FormInputTimePicker` tetap                                                                                                                    | -        |
 | 6   | **TypeScript 7**: menunggu `typescript-eslint` mendukung TS ≥ 7 (8.74 baru `< 6.1`)                                                                                                                                                                                                    | Tertahan |
 
@@ -65,6 +65,15 @@ Catatan hasil poin 3:
 -   Lint seluruh project: 317 (`no-explicit-any` 263, `exhaustive-deps` 48, `react-refresh` 6).
 -   Build ±2,6 detik → ±4,9 detik.
 -   Uji browser (API di-mock) dibandingkan dengan `master` sebelum compiler: menu sidebar, Accordion, Avatar fallback, tabel, Pagination, Nestable, hasil sama.
+
+Catatan hasil poin 4:
+
+-   `antd` 6.7, `@ant-design/cssinjs` 2.1; `@ant-design/v5-patch-for-react-19` dihapus.
+-   `@ant-design/cssinjs` dipaksa satu versi lewat `overrides`. Tanpa itu `@ant-design/cssinjs-utils` membawa salinan 2.2, `StyleProvider layer` tidak terbaca, dan 273 aturan antd keluar tanpa layer (menimpa theme GX).
+-   `SelectTreeOption`: `classNames.popup.root`, `suffix`, `showSearch.filterTreeNode`; inline style `width: 100%` diganti class `w-100`.
+-   Theme: selector `.ant-select-selector` → `.ant-select` (antd 6 tidak punya elemen selector), placeholder `.ant-select-placeholder`, wadah tag `.ant-select-content`.
+-   Hover node TreeSelect sekarang lewat class. Override variabel `--ant-tree-select-node-hover-*` sejak v5 tidak pernah berlaku (deklarasi token antd di luar layer); di mode gelap teks node yang di-hover dulu hitam di atas latar gelap.
+-   Uji browser dibandingkan dengan v5 (`master` sebelum upgrade): tinggi, border, radius, warna kotak, popup, dan teks node sama di terang dan gelap; cari, centang, dan hapus tag sama.
 
 Diputuskan tidak dikerjakan:
 

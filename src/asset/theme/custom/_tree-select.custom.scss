@@ -1,17 +1,19 @@
-// Override CSS variable TreeSelect antd.
+// Hover node TreeSelect antd (SelectTreeOption).
 // `customer` adalah nama service (VITE_STYLE_THEME_MODE): ganti dengan
-// `<service>-antd.ant-tree-select-css-var` saat inisialisasi.
+// `<service>-antd` saat inisialisasi (class dari `cssVar.key` di treeSelect.config.ts,
+// dipasang antd di elemen select dan popup).
+// Lewat class, bukan variabel `--ant-tree-select-*`: deklarasi token antd selalu
+// di luar layer sehingga override variabel dari layer `custom` tidak berlaku.
 @use '../base/variable' as gx;
 
 @mixin treeSelectStyle {
-    .customer-antd.ant-tree-select-css-var {
-        --ant-tree-select-node-hover-bg: var(--gx-gray-100);
-        --ant-select-internal_fixed_item_margin: 5px;
+    .customer-antd .ant-select-tree-node-content-wrapper:hover {
+        background-color: var(--gx-gray-100);
     }
 
     @include gx.dark-mode {
-        .customer-antd.ant-tree-select-css-var {
-            --ant-tree-select-node-hover-color: #fff;
+        .customer-antd .ant-select-tree-node-content-wrapper:hover {
+            color: #fff;
         }
     }
 }
