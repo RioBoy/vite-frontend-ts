@@ -13,7 +13,7 @@ Path di aturan ini dan di skill relatif terhadap `src/` (mis. `page/example/...`
 
 ## Larangan
 
--   Tanpa `useCallback`, `useMemo`, `memo` (project disiapkan untuk React Compiler).
+-   Tanpa `useCallback`, `useMemo`, `memo` (React Compiler aktif). Default props hanya literal sederhana atau konstanta level modul, bukan `{ ...obj }`, `'x' + id`, atau JSX.
 -   Tanpa `eslint-disable` untuk warning `useEffect`; biarkan warning-nya.
 -   Maksimal 2 `useEffect` per hook/komponen; coba alternatif dulu, tanya user sebelum menambah yang ke-3 (detail: `gx-coding` → `coding-standard.md` bagian useEffect).
 -   Tanpa inline style (`style={{}}`, `otherStyle`); tanya user dulu jika terasa perlu. Pengecualian: warna badge dari API lewat helper `backgroundColorAndColor<Nama>`.

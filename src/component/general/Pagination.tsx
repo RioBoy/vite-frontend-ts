@@ -12,16 +12,18 @@ const Pagination: FC<PaginationProps> = (props) => {
     if (props.pagination.totalPages > 1) {
         if (props.pagination.totalPages <= 6) {
             for (let i = 0; i < props.pagination.totalPages; i++) {
+                const pageNumber = i + 1
+
                 pages.push(
                     <li
                         key={i}
-                        onClick={() => props.onMove(i + 1)}
+                        onClick={() => props.onMove(pageNumber)}
                         className={
-                            props.pagination.currentPage === i + 1
+                            props.pagination.currentPage === pageNumber
                                 ? 'active'
                                 : ''
                         }>
-                        <p className="mb-0">{i + 1}</p>
+                        <p className="mb-0">{pageNumber}</p>
                     </li>,
                 )
             }
@@ -52,16 +54,18 @@ const Pagination: FC<PaginationProps> = (props) => {
             }
 
             for (let i = startLoop; i <= endLoop; i++) {
+                const pageNumber = i + 1
+
                 pages.push(
                     <li
                         key={i}
-                        onClick={() => props.onMove(i + 1)}
+                        onClick={() => props.onMove(pageNumber)}
                         className={
-                            props.pagination.currentPage === i + 1
+                            props.pagination.currentPage === pageNumber
                                 ? 'active'
                                 : ''
                         }>
-                        <p className="mb-0">{i + 1}</p>
+                        <p className="mb-0">{pageNumber}</p>
                     </li>,
                 )
             }

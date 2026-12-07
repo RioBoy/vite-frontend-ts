@@ -1,7 +1,8 @@
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig, loadEnv } from 'vite'
 import { federation } from '@module-federation/vite'
-import react from '@vitejs/plugin-react'
+import babel from '@rolldown/plugin-babel'
+import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 
 const hash: number = Math.floor(Math.random() * 90000) + 10000
 const port: number = 7000
@@ -19,8 +20,12 @@ export default defineConfig(({ mode }) => {
     return {
         // URL publik remote: chunk dan aset dimuat dari domain remote, bukan host.
         base: env.VITE_DOMAIN_URL || '/',
+        // React Compiler (Babel): memoization otomatis, jadi kode tidak memakai
+        // memo/useMemo/useCallback. Komponen yang melanggar Rules of React
+        // dilewati compiler; cek dengan `npm run lint` (aturan react-hooks).
         plugins: [
             react(),
+            babel({ presets: [reactCompilerPreset()] }),
             federation({
                 name: federationName,
                 filename: 'remoteEntry.js',

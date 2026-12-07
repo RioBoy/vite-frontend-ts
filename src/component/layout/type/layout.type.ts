@@ -12,7 +12,7 @@ export interface mainMenuProps {
 export interface linkMenuProps {
     name: string
     to?: string
-    icon: ReactNode
+    icon?: ReactNode
     isPathActive?: boolean
 }
 
@@ -25,6 +25,7 @@ export interface menuDropdownProps extends linkMenuProps {
     children?: ReactNode
     idControl?: string
     subMenus?: linkSubMenuProps[]
+    idDataBsParent?: string
 }
 
 export interface ShortAddObject {

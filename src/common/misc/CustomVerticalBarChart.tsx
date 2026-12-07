@@ -98,25 +98,17 @@ export const App = () => {
         'July',
     ]
 
-    const randomNumber = ({ min = 0, max = 9999 }): number => {
-        if (min > max) {
-            throw new Error('min cannot be greater than max')
-        }
-
-        return Math.floor(Math.random() * (max - min + 1)) + min
-    }
-
     const chartData = {
         labels,
         datasets: [
             {
                 label: 'Dataset 1',
-                data: labels.map(() => randomNumber({ min: 0, max: 1000 })),
+                data: [650, 590, 800, 810, 560, 550, 400],
                 backgroundColor: 'rgba(255, 99, 132, 0.5)',
             },
             {
                 label: 'Dataset 2',
-                data: labels.map(() => randomNumber({ min: 0, max: 1000 })),
+                data: [280, 480, 400, 190, 860, 270, 900],
                 backgroundColor: 'rgba(53, 162, 235, 0.5)',
             },
         ],

@@ -130,7 +130,6 @@ const SearchServiceLocation: FC<SearchServiceLocationProps> = (props) => {
     }
 
     const _handleFilter = (option: SearchServiceLocationResponse) => {
-        let found: number = 0
         const stringQuery: string = query.toLocaleLowerCase()
 
         const filteredBy: string[] = [
@@ -139,7 +138,7 @@ const SearchServiceLocation: FC<SearchServiceLocationProps> = (props) => {
             'fullName',
         ]
 
-        filteredBy.forEach((key) => {
+        return filteredBy.some((key) => {
             let search: string
 
             if (!isEmpty(option.customer) && key === 'fullName') {
@@ -148,14 +147,8 @@ const SearchServiceLocation: FC<SearchServiceLocationProps> = (props) => {
                 search = option[key]
             }
 
-            if (search) {
-                if (search.toLowerCase().includes(stringQuery)) {
-                    found++
-                }
-            }
+            return !!search && search.toLowerCase().includes(stringQuery)
         })
-
-        return !!found
     }
 
     const _handleSearch = (query: string = '') => {

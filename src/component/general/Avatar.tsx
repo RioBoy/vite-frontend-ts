@@ -1,4 +1,4 @@
-import { FC, useRef } from 'react'
+import { FC, SyntheticEvent } from 'react'
 import ImgGeneralDefault from '@/asset/image/default/general-default.svg'
 import { defaultURLAvatarText } from '@/helper/base/generateAvatar.helper'
 import joinClassNameHelper from '@/helper/base/joinClassName.helper'
@@ -7,25 +7,14 @@ import {
     AvatarCardBoxNoImageProps,
     AvatarInTableProps,
     ConfigAvatarGeneralProps,
-    UseCheckErrorLinkReturn,
 } from './type/general.type'
 
-const useCheckErrorLink = (
-    srcDefault: string = '',
-): UseCheckErrorLinkReturn => {
-    const imageRef = useRef<HTMLImageElement>(null)
-
-    const _handleCheckError = () => {
-        if (imageRef.current) {
-            imageRef.current.src = srcDefault || ImgGeneralDefault
-        }
+// Gambar gagal dimuat: ganti ke gambar default
+const _handleImageError =
+    (srcDefault: string = '') =>
+    (event: SyntheticEvent<HTMLImageElement>) => {
+        event.currentTarget.src = srcDefault || ImgGeneralDefault
     }
-
-    return {
-        ref: imageRef,
-        _handleCheck: _handleCheckError,
-    }
-}
 
 // ============================= Config
 
@@ -63,8 +52,6 @@ export const AvatarCardCircle: FC<ConfigAvatarGeneralProps> = ({
     badge = '',
     subTitle = '',
 }) => {
-    const imgCheck = useCheckErrorLink(srcDefault)
-
     return (
         <div
             className={joinClassNameHelper(
@@ -73,8 +60,7 @@ export const AvatarCardCircle: FC<ConfigAvatarGeneralProps> = ({
                 className,
             )}>
             <img
-                ref={imgCheck.ref}
-                onError={imgCheck._handleCheck}
+                onError={_handleImageError(srcDefault)}
                 src={src}
                 alt={alt}
                 className={joinClassNameHelper('circular me-2', classNameImg, {
@@ -126,8 +112,6 @@ export const AvatarCardBox: FC<ConfigAvatarGeneralProps> = ({
         click: () => {},
     },
 }) => {
-    const imgCheck = useCheckErrorLink()
-
     return (
         <div
             className={joinClassNameHelper(
@@ -140,8 +124,7 @@ export const AvatarCardBox: FC<ConfigAvatarGeneralProps> = ({
                     <HoverZoom className={classNameHoverZoom} />
 
                     <img
-                        ref={imgCheck.ref}
-                        onError={imgCheck._handleCheck}
+                        onError={_handleImageError()}
                         src={src}
                         alt={alt}
                         className={joinClassNameHelper(
@@ -152,8 +135,7 @@ export const AvatarCardBox: FC<ConfigAvatarGeneralProps> = ({
                 </div>
             ) : (
                 <img
-                    ref={imgCheck.ref}
-                    onError={imgCheck._handleCheck}
+                    onError={_handleImageError()}
                     src={src}
                     alt={alt}
                     className={joinClassNameHelper(

@@ -26,7 +26,7 @@ export const NotAvailable: FC<NotAvailableProps> = ({
     isCard = false,
     isUseDefaultMargin = true,
 }) => {
-    const UIMessage = () => (
+    const uiMessage = (
         <h5
             className={joinClassNameHelper(
                 'fw-400 text-neutral-300',
@@ -42,13 +42,7 @@ export const NotAvailable: FC<NotAvailableProps> = ({
     return (
         <div className={joinClassNameHelper('row', className)}>
             <div className="md:col-12 text-center">
-                {isCard ? (
-                    <Card>
-                        <UIMessage />
-                    </Card>
-                ) : (
-                    <UIMessage />
-                )}
+                {isCard ? <Card>{uiMessage}</Card> : uiMessage}
             </div>
         </div>
     )

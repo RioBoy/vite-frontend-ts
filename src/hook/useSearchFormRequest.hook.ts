@@ -2,6 +2,14 @@ import { useEffect, useState } from 'react'
 import { isEmpty } from 'lodash'
 import { SearchFormRequestHook } from './type/hook.type'
 
+const _defaultMapSelectedItem = (item: {
+    id?: string | number
+    name?: string
+}) => ({
+    id: item.id,
+    name: item.name,
+})
+
 const useSearchFormRequestHook = <
     T extends { id?: string | number; name?: string },
 >({
@@ -13,10 +21,7 @@ const useSearchFormRequestHook = <
     isSearchAfterClear = true,
     initialData = [],
     advancedSearch = {},
-    mapSelectedItem = (item: T) => ({
-        id: item.id,
-        name: item.name,
-    }),
+    mapSelectedItem = _defaultMapSelectedItem,
 }: SearchFormRequestHook<T>) => {
     const [dataFormRequest, setDataFormRequest] = useState<T[]>([])
 

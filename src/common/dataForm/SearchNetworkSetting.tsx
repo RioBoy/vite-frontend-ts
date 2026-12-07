@@ -119,22 +119,15 @@ const SearchNetworkSetting: FC<SearchNetworkSettingProps> = (props) => {
     }
 
     const _handleFilter = (option) => {
-        let found: number = 0
         const stringQuery: string = query.toLocaleLowerCase()
 
         const filteredBy: string[] = ['name']
 
-        filteredBy.forEach((key) => {
+        return filteredBy.some((key) => {
             const search: string = option[key]
 
-            if (search) {
-                if (search.toLowerCase().includes(stringQuery)) {
-                    found++
-                }
-            }
+            return !!search && search.toLowerCase().includes(stringQuery)
         })
-
-        return !!found
     }
 
     const _handleSearch = (query: string = '') => {
