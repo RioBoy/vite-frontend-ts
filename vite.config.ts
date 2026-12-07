@@ -1,6 +1,7 @@
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import babel from '@rolldown/plugin-babel'
+import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 
 const hash: number = Math.floor(Math.random() * 90000) + 10000
 const port: number = 7000
@@ -11,7 +12,10 @@ const _resolvePath = (relativePath: string): string =>
 export default defineConfig(() => {
     return {
         base: '/',
-        plugins: [react()],
+        // React Compiler (Babel): memoization otomatis, jadi kode tidak memakai
+        // memo/useMemo/useCallback. Komponen yang melanggar Rules of React
+        // dilewati compiler; cek dengan `npm run lint` (aturan react-hooks).
+        plugins: [react(), babel({ presets: [reactCompilerPreset()] })],
         resolve: {
             alias: {
                 '~bootstrap': _resolvePath('./node_modules/bootstrap'),

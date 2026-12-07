@@ -67,6 +67,14 @@ const _getAddressFromLatLng = async (
     }
 }
 
+const _searchPlaces = async (
+    query: string,
+): Promise<NominatimPlaceResponse[]> => {
+    const res = await searchPlaceOSM(query)
+
+    return res.data || []
+}
+
 const OpenStreetMapClickHandler: FC<OpenStreetMapClickHandlerProps> = ({
     isDisable = false,
     actions,
@@ -180,8 +188,7 @@ const OpenStreetMapLogic: FC<OpenStreetMapLogicProps> = ({
         setIsSearchEmpty(false)
 
         try {
-            const res = await searchPlaceOSM(searchQuery.trim())
-            const results = res.data || []
+            const results = await _searchPlaces(searchQuery.trim())
 
             setSearchResults(results)
             setIsSearchEmpty(isEmpty(results))
@@ -189,9 +196,9 @@ const OpenStreetMapLogic: FC<OpenStreetMapLogicProps> = ({
             console.error('Search place failed:', error)
             setSearchResults([])
             setIsSearchEmpty(true)
-        } finally {
-            setIsSearching(false)
         }
+
+        setIsSearching(false)
     }
 
     const _handleSelectPlace = (place: NominatimPlaceResponse) => {

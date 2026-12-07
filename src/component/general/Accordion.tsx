@@ -1,23 +1,28 @@
-import { FC } from 'react'
+import { FC, useId } from 'react'
 import { ArrowDown2 } from 'iconsax-react'
 import joinClassNameHelper from '@/helper/base/joinClassName.helper'
 import IconBase from './IconBase'
 import { AccordionItemProps, AccordionWrapperProps } from './type/general.type'
 
 export const AccordionWrapper: FC<AccordionWrapperProps> = ({
-    id = 'accordionExample' + Math.random().toString(36),
+    id = '',
     className,
     children,
 }) => {
+    const uniqueId = useId()
+    const idWrapper = id || 'accordionExample' + uniqueId
+
     return (
-        <div className={joinClassNameHelper('accordion', className)} id={id}>
+        <div
+            className={joinClassNameHelper('accordion', className)}
+            id={idWrapper}>
             {children}
         </div>
     )
 }
 
 export const AccordionItem: FC<AccordionItemProps> = ({
-    idItem = 'collapseAccordionExample' + Math.random().toString(36),
+    idItem = '',
     idParent, // Add parent id to ensure only one accordion is open at a time. Parent id is the id of the accordion wrapper
     title = 'Accordion Item',
     classNameTitle,
@@ -28,6 +33,9 @@ export const AccordionItem: FC<AccordionItemProps> = ({
     className,
     children,
 }) => {
+    const uniqueId = useId()
+    const idCollapse = idItem || 'collapseAccordionExample' + uniqueId
+
     return (
         <div
             className={joinClassNameHelper(
@@ -40,7 +48,7 @@ export const AccordionItem: FC<AccordionItemProps> = ({
                     classNameTitle,
                 )}
                 data-bs-toggle="collapse"
-                data-bs-target={`#${idItem}`}>
+                data-bs-target={`#${idCollapse}`}>
                 <div className="md:col">
                     {customTitle ? (
                         customTitle
@@ -62,7 +70,7 @@ export const AccordionItem: FC<AccordionItemProps> = ({
             </div>
 
             <div
-                id={idItem}
+                id={idCollapse}
                 data-bs-parent={idParent && `#${idParent}`}
                 className={joinClassNameHelper('collapse', { show })}>
                 <div

@@ -276,9 +276,11 @@ Ringkasan aturan yang detailnya ada di reference lain. Baca reference terkait (l
         id = MDGeneralRemove,
         title = 'Are you sure to remove?',
         classNameMessage = 'text-center',
-        configHandle = { ...defaultDataConfig },
+        icon = defaultIcon,
+        configHandle = defaultDataConfig,
     }) => { ... }
     ```
+-   Nilai default props cukup literal sederhana (`''`, `false`, `[]`, objek literal seperti `actions = { change: () => {} }`) atau nama konstanta. React Compiler melewati komponen yang default-nya berupa spread (`{ ...defaultConfig }`), gabungan string dengan variabel (`'select-x' + uniqueId`), JSX (`<></>`, `<IconBase ... />`), atau arrow function yang mengembalikan objek. Taruh nilainya di konstanta level modul (`configHandle = defaultDataConfig`, `icon = defaultIcon`), pakai `null` untuk elemen kosong, dan gabungkan id di badan komponen (`const myId = id || 'select-x' + uniqueId`).
 -   Jika memanggil callback opsional dari `actions`, pakai `actions.xxx?.()` atau `isFunction(actions.xxx)`. **Jangan** pakai `isEmpty` dari lodash untuk mengecek function (`isEmpty(fn)` selalu `true`).
 -   Satu komponen utama di-`export default` di bagian bawah file. File seperti `Button.tsx` atau `TextDefault.tsx` mengekspor beberapa komponen dengan named export.
 -   Jangan mendefinisikan komponen di dalam komponen lain (mis. `const IframeLayout = () => ...` di dalam render); pindahkan ke luar dan kirim data lewat props supaya tidak di-mount ulang setiap render.
@@ -396,10 +398,14 @@ Project lain yang dibuat dari versi lama boilerplate (mis. customer) mungkin mas
 -   ESLint 10 dengan flat config `eslint.config.js` (`@eslint/js`, `typescript-eslint`, `eslint-plugin-react-hooks` 7, `eslint-plugin-react-refresh`). Hanya file `.ts`/`.tsx` yang diberi aturan.
 -   ESLint mematikan `no-unused-vars`, `@typescript-eslint/no-unused-vars`, `no-non-null-assertion`, dan `ban-ts-comment`. `@typescript-eslint/no-explicit-any` aktif sebagai error.
 -   `@typescript-eslint/no-unused-expressions` mengizinkan `cond && fn()` dan `cond ? fnA() : fnB()` sebagai statement. Ternary dengan cabang `null` (`cond ? fn() : null`) di luar JSX ditulis sebagai `if (cond) { fn() }`. Ternary `: null` tetap dipakai untuk render kondisional di JSX.
--   Preset `react-hooks` 7 aktif, termasuk aturan React Compiler (`set-state-in-effect`, `static-components`, `refs`, `purity`, `immutability`) sebagai error. Kode lama masih punya temuan aturan ini (dikerjakan bersama pemasangan React Compiler, lihat `docs/roadmap-upgrade.md`). Kode baru tidak boleh menambahnya; jika pola di reference memaksa (mis. reset state di `useEffect`), sebutkan ke user.
+-   **React Compiler aktif** (`babel-plugin-react-compiler` lewat `@rolldown/plugin-babel` di `vite.config.ts`). Komponen dan hook dimemoisasi otomatis, kecuali yang melanggar _Rules of React_ atau memakai sintaks yang belum didukung compiler; komponen seperti itu tetap jalan, hanya tidak dioptimasi.
+-   Preset `react-hooks` 7 aktif, termasuk aturan React Compiler (`static-components`, `refs`, `purity`, `immutability`) sebagai error. Kode baru tidak boleh menambah temuan aturan ini. `set-state-in-effect` dimatikan, karena hook data project memang fetch saat mount dan input menyalin props ke state lewat `useEffect`. Yang sering muncul:
+    -   `refs`: jangan membaca `ref.current` atau mengoper objek berisi ref saat render. Untuk gambar fallback, ubah `event.currentTarget.src` di `onError`.
+    -   `purity`: jangan memanggil `Math.random()` / `Date.now()` saat render; untuk id pakai `useId()`.
+    -   Sintaks yang belum didukung compiler: `i++` / `found++` pada variabel yang ditangkap callback (pakai `some`/`filter`, atau konstanta per iterasi loop), `try { ... } finally { ... }` (tulis isi `finally` setelah blok `try/catch` jika `catch` tidak melempar ulang), dan ekspresi `||`, `?.`, atau ternary di dalam `try` (pindahkan ke helper level modul).
 -   Dependency array `useEffect` sering dikosongkan (`[]`) untuk efek sekali jalan.
 -   **Jangan menambahkan** `// eslint-disable-next-line react-hooks/exhaustive-deps` (atau komentar `eslint-disable` lain) untuk menghilangkan warning `useEffect`. Warning `exhaustive-deps` dibiarkan dan tidak dihitung sebagai masalah lint baru.
--   **Jangan memakai** `useCallback`, `useMemo`, atau `memo` di kode baru maupun kode yang diedit. Project disiapkan untuk React 19, yang optimasi re-render-nya ditangani React Compiler. Pemakaian lama (mis. `component/form/FormUploadFile.tsx`) dibiarkan sampai file itu disentuh.
+-   **Jangan memakai** `useCallback`, `useMemo`, atau `memo` di kode baru maupun kode yang diedit. Optimasi re-render ditangani React Compiler. Pemakaian lama (mis. `component/form/FormUploadFile.tsx`) dibiarkan sampai file itu disentuh.
 -   Loop render (`Maximum update depth exceeded`) dicegah dengan data yang stabil dari sumbernya, bukan dengan memoization:
     -   Store mengembalikan array yang tersimpan di state zustand apa adanya. Jangan `filter`/`map` di dalam hook store untuk pemanggil `isFormatList: false`; filter yang didukung backend dikirim ke API (lihat [api-state-data-flow.md](api-state-data-flow.md) bagian "Store dengan filter dari backend").
     -   Fallback list kosong memakai konstanta di level modul, bukan `|| []` di dalam render (`|| []` membuat array baru setiap render).

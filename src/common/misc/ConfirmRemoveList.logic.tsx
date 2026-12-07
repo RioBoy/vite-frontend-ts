@@ -14,13 +14,15 @@ const defaultDataConfig = {
     emptySelect: () => {},
 }
 
+const defaultIcon = <IconBase icon={Trash} variant="Bulk" size="72" />
+
 const ConfirmRemoveListLogic: FC<ConfirmRemoveListLogicProps> = ({
     id = MDGeneralRemove,
     title = 'Are you sure to remove?',
     message = 'The data will be removed from the system forever and you will not be able to retrieve it later.',
     classNameMessage = 'text-center',
-    icon = <IconBase icon={Trash} variant="Bulk" size="72" />,
-    configHandle = { ...defaultDataConfig },
+    icon = defaultIcon,
+    configHandle = defaultDataConfig,
 }) => {
     const passConfigHandle = { ...defaultDataConfig, ...configHandle }
 

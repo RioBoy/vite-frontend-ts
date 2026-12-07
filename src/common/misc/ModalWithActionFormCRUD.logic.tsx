@@ -54,9 +54,7 @@ const ModalWithActionFormCRUDLogic: FC<ModalWithActionFormCRUDLogicProps> = (
             toggleModal: () => {},
             other: {},
         },
-        configHandle = {
-            ...dataConfig,
-        },
+        configHandle = dataConfig,
     } = props
 
     const [isLoading, setIsLoading] = useState<boolean>(false)

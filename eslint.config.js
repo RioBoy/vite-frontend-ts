@@ -30,6 +30,9 @@ export default defineConfig([
             'no-unused-vars': 'off',
             '@typescript-eslint/no-unused-vars': 'off',
             '@typescript-eslint/ban-ts-comment': 'off',
+            // Pola project: hook data fetch saat mount dan input menyalin props ke
+            // state lewat useEffect. Tidak menghalangi React Compiler.
+            'react-hooks/set-state-in-effect': 'off',
             // `cond && fn()` dan `cond ? fnA() : fnB()` boleh; `cond ? fn() : null` tulis sebagai `if`
             '@typescript-eslint/no-unused-expressions': [
                 'error',

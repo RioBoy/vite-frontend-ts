@@ -25,7 +25,7 @@ const SelectOptionBranchOffice: FC<SelectOptionBranchOfficeProps> = (props) => {
     }
 
     const {
-        id = 'select-branch-office' + uniqueId,
+        id = '',
         name = '',
         className = '',
         label = '',

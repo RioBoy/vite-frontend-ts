@@ -124,21 +124,15 @@ const SearchItemWarehouse: FC<SearchItemWarehouseProps> = (props) => {
     }
 
     const _handleFilter = (option) => {
-        let found = 0
         const stringQuery = query.toLocaleLowerCase()
 
         const filteredBy = ['name', 'surname', 'givenName']
 
-        filteredBy.forEach((key) => {
+        return filteredBy.some((key) => {
             const search = option[key]
 
-            if (search) {
-                if (search.toLowerCase().includes(stringQuery)) {
-                    found++
-                }
-            }
+            return !!search && search.toLowerCase().includes(stringQuery)
         })
-        return !!found
     }
 
     const _handleSearch = (query: string = '') => {

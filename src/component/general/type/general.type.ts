@@ -3,7 +3,6 @@ import {
     CSSProperties,
     MouseEvent,
     ReactNode,
-    RefObject,
 } from 'react'
 import type { Icon, IconProps } from 'iconsax-react'
 
@@ -73,11 +72,6 @@ export interface AdvanceSearchProps {
 }
 
 // Avatar
-export interface UseCheckErrorLinkReturn {
-    ref: RefObject<HTMLImageElement>
-    _handleCheck: () => void
-}
-
 export interface ConfigAvatarGeneralProps {
     isCenter?: boolean
     isUseHoverZoom?: boolean

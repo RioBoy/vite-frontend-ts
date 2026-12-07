@@ -1,4 +1,4 @@
-import { FC, useLayoutEffect, useState } from 'react'
+import { FC } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import { isEmpty, isNull } from 'lodash'
 import { Home, VoiceCricle } from 'iconsax-react'
@@ -15,90 +15,65 @@ import {
     menuDropdownProps,
 } from '../type/layout.type'
 
+const ID_DATA_BS_PARENT = '#sidebarMenu'
+
 const _configParamSubMenu = (name: string, to?: string) => ({ name, to })
 
-const MainMenu: FC<mainMenuProps> = ({ idDataBsParent = '#sidebarMenu' }) => {
+// Komponen menu didefinisikan di level modul (bukan di dalam MainMenu).
+// Status buka/aktif dibaca dari path yang sedang dibuka.
+const LinkMenu: FC<linkMenuProps> = ({
+    name,
+    to = '#',
+    icon = null,
+    isPathActive = false,
+}) => {
     const location = useLocation()
-    const currentPath = useLocation().pathname
+    const isCheckPathActive = location.pathname === to
 
-    const { __permissions } = useGlobalPrivateContext()
-
-    const [pathNow, setPathNow] = useState<string>('')
-
-    const _handleExpanded = (parentPath: string, passPathNow: string) => {
-        return passPathNow.includes(parentPath) ? 'true' : 'false'
-    }
-
-    const _handleCheckPathInclude = (passPath: string) => {
-        return pathNow.includes(passPath)
-    }
-
-    const _handleTogglePath = (
-        passPath: string,
-        isDropdown: boolean = false,
-    ) => {
-        setPathNow((prevState) =>
-            isDropdown
-                ? prevState.includes(passPath)
-                    ? passPath
-                    : ''
-                : passPath !== prevState
-                ? passPath
-                : '',
-        )
-    }
-
-    const LinkMenu: FC<linkMenuProps> = ({
-        name,
-        to = '#',
-        icon = <></>,
-        isPathActive = false,
-    }) => {
-        const isCheckPathActive = location.pathname === to
-
-        return (
-            <NavLink
-                to={to}
-                className={({ isActive }) => {
-                    return isPathActive
-                        ? isCheckPathActive
-                            ? 'active'
-                            : ''
-                        : isActive
-                        ? 'active'
-                        : ''
-                }}
-                onClick={() => _handleTogglePath(to)}>
-                <span className="menu-icon">{icon}</span>
-                <span className="menu-title">{name}</span>
-            </NavLink>
-        )
-    }
-
-    const LinkSubMenu: FC<linkSubMenuProps> = ({ name, to = '#' }) => (
+    return (
         <NavLink
             to={to}
-            className={({ isActive }) => (isActive ? 'active' : '')}
-            onClick={() => _handleTogglePath(to)}>
-            <span className="menu-bullet" />
+            className={({ isActive }) => {
+                return isPathActive
+                    ? isCheckPathActive
+                        ? 'active'
+                        : ''
+                    : isActive
+                    ? 'active'
+                    : ''
+            }}>
+            <span className="menu-icon">{icon}</span>
             <span className="menu-title">{name}</span>
         </NavLink>
     )
+}
 
-    const LinkMenuDropdown: FC<menuDropdownProps> = ({
-        name,
-        to = '#',
-        icon = <></>,
-        children,
-        idControl = '',
-        subMenus = [],
-    }) => (
+const LinkSubMenu: FC<linkSubMenuProps> = ({ name, to = '#' }) => (
+    <NavLink to={to} className={({ isActive }) => (isActive ? 'active' : '')}>
+        <span className="menu-bullet" />
+        <span className="menu-title">{name}</span>
+    </NavLink>
+)
+
+const LinkMenuDropdown: FC<menuDropdownProps> = ({
+    name,
+    to = '#',
+    icon = null,
+    children,
+    idControl = '',
+    subMenus = [],
+    idDataBsParent = ID_DATA_BS_PARENT,
+}) => {
+    const location = useLocation()
+    const isOpen = location.pathname.includes(to)
+
+    return (
         <>
             <NavLink
                 to={to}
                 data-bs-target={'#group-menu-' + idControl}
                 data-bs-toggle="collapse"
-                aria-expanded={_handleExpanded(to, pathNow)}
+                aria-expanded={isOpen ? 'true' : 'false'}
                 aria-controls={'group-menu-' + idControl}>
                 <span className="menu-icon">{icon}</span>
                 <span className="menu-title">{name}</span>
@@ -106,7 +81,7 @@ const MainMenu: FC<mainMenuProps> = ({ idDataBsParent = '#sidebarMenu' }) => {
             </NavLink>
             <ul
                 className={joinClassNameHelper('sub-menu collapse', {
-                    show: _handleCheckPathInclude(to),
+                    show: isOpen,
                 })}
                 id={'group-menu-' + idControl}
                 data-bs-parent={idDataBsParent}>
@@ -123,16 +98,16 @@ const MainMenu: FC<mainMenuProps> = ({ idDataBsParent = '#sidebarMenu' }) => {
             </ul>
         </>
     )
+}
 
-    const MenuSection: FC<labelSectionProps> = ({ name }) => (
-        <>
-            <li className="label-menu pt-4">{name}</li>
-        </>
-    )
+const MenuSection: FC<labelSectionProps> = ({ name }) => (
+    <li className="label-menu pt-4">{name}</li>
+)
 
-    useLayoutEffect(() => {
-        setPathNow(currentPath)
-    }, [])
+const MainMenu: FC<mainMenuProps> = ({
+    idDataBsParent = ID_DATA_BS_PARENT,
+}) => {
+    const { __permissions } = useGlobalPrivateContext()
 
     return (
         <>
@@ -150,6 +125,7 @@ const MainMenu: FC<mainMenuProps> = ({ idDataBsParent = '#sidebarMenu' }) => {
                     to={examplePath.main}
                     icon={<IconBase icon={VoiceCricle} variant="Bulk" />}
                     idControl="example"
+                    idDataBsParent={idDataBsParent}
                     subMenus={[
                         _configParamSubMenu('Test', examplePath.test.main),
                         _configParamSubMenu(
