@@ -138,7 +138,7 @@ Font **Inter** (Google Fonts, dimuat di `index.html`). Body 14px/20px. Utility: 
 
 ## 4. Padanan Class Bootstrap 5 → 6
 
-Dipakai saat migrasi markup (Tahap 6.5) dan oleh project turunan. Class di kolom kiri **tidak lagi distyle** Bootstrap 6. Sebagian besar dideteksi checker GX18 (`npm run check:standard`), termasuk `var(--bs-*)` di SCSS.
+Dipakai saat migrasi markup (Tahap 6.5) dan oleh project turunan (langkah lengkapnya di [migrate-stack-upgrade.md](../.claude/skills/sync-boilerplate/references/migrate-stack-upgrade.md)). Class di kolom kiri **tidak lagi distyle** Bootstrap 6. Sebagian besar dideteksi checker GX18 (`npm run check:standard`), termasuk `var(--bs-*)` di SCSS.
 
 | Bootstrap 5 / gx-core-theme lama                      | Bootstrap 6                                                                    |
 | ----------------------------------------------------- | ------------------------------------------------------------------------------ |

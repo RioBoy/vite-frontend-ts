@@ -19,14 +19,17 @@ Aturan menulis kode, skill Claude Code (`gx-coding`, `design-system`, `sdd`, `in
 
 ## Spec dan Dokumen Lain
 
-| File                                               | Isi                                                                                          |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| [specs/README.md](specs/README.md)                 | Ringkasan Spec-Driven Development: struktur folder, status, dan perintah skill               |
-| [ai-assisted.md](ai-assisted.md)                   | Katalog aturan, skill, dan hook Claude Code                                                  |
-| [general-specs/README.md](general-specs/README.md) | Aturan memakai general spec                                                                  |
-| [open-street-map.md](open-street-map.md)           | Status OpenStreetMap dan panduan pemakaian komersial                                         |
-| [legacy-names.md](legacy-names.md)                 | Nama lama (typo) yang sudah diperbaiki di boilerplate, untuk menyalin kode dari project lama |
-| [coverage-area-osm.md](coverage-area-osm.md)       | Migrasi Coverage Area dari Google Maps ke OpenStreetMap                                      |
+| File                                                                                               | Isi                                                                                              |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| [specs/README.md](specs/README.md)                                                                 | Ringkasan Spec-Driven Development: struktur folder, status, dan perintah skill                   |
+| [ai-assisted.md](ai-assisted.md)                                                                   | Katalog aturan, skill, dan hook Claude Code                                                      |
+| [general-specs/README.md](general-specs/README.md)                                                 | Aturan memakai general spec                                                                      |
+| [open-street-map.md](open-street-map.md)                                                           | Status OpenStreetMap dan panduan pemakaian komersial                                             |
+| [legacy-names.md](legacy-names.md)                                                                 | Nama lama (typo) yang sudah diperbaiki di boilerplate, untuk menyalin kode dari project lama     |
+| [coverage-area-osm.md](coverage-area-osm.md)                                                       | Migrasi Coverage Area dari Google Maps ke OpenStreetMap                                          |
+| [theme-bootstrap6.md](theme-bootstrap6.md)                                                         | Theme GX di Bootstrap 6: layer, token, padanan class Bootstrap 5 → 6, CSS library, theme preview |
+| [roadmap-upgrade.md](roadmap-upgrade.md)                                                           | Catatan kerja upgrade boilerplate (untuk pengelola boilerplate)                                  |
+| [migrate-stack-upgrade.md](../.claude/skills/sync-boilerplate/references/migrate-stack-upgrade.md) | Panduan migrasi project turunan ke React 19, React Router 7, Vite 8, Bootstrap 6                 |
 
 ## Gambaran Umum
 

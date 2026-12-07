@@ -97,7 +97,7 @@ Kategori sinkron dijelaskan di skill `sync-boilerplate` (A = ambil dari boilerpl
 
 ### `sync-boilerplate`
 
-[`SKILL.md`](../.claude/skills/sync-boilerplate/SKILL.md) berisi kategori file A–E dan langkah sinkron. `references/migrate-*.md` dipakai sekali untuk project dengan struktur lama (aturan di `docs/`, rule di `.claude/rules/`, atau template di `docs/specs/_template/`).
+[`SKILL.md`](../.claude/skills/sync-boilerplate/SKILL.md) berisi kategori file A–E dan langkah sinkron. `references/migrate-*.md` dipakai sekali untuk project dengan struktur lama (aturan di `docs/`, rule di `.claude/rules/`, atau template di `docs/specs/_template/`). `references/migrate-stack-upgrade.md` memandu migrasi kode project yang masih React 18 / `react-router-dom` / Vite 5 / Bootstrap 5 ke stack boilerplate sekarang; ditawarkan di langkah 2, dikerjakan terpisah setelah user setuju.
 
 ### `adopt-existing`
 
