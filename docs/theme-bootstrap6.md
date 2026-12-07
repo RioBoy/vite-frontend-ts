@@ -29,7 +29,7 @@ src/asset/theme/
     ├── _color-status.custom.scss   # .status-<warna>-<n>, .color-status-*, .bg-status-*
     ├── _config-svg.custom.scss     # SVG mengikuti currentColor
     ├── _tree-select.custom.scss    # Override CSS variable TreeSelect antd
-    └── _datepicker-dev.custom.scss # Override vanillajs-datepicker (sementara)
+    └── _datepicker-dev.custom.scss # Token `--datepicker-*` Bootstrap Datepicker + `.input-daterange`
 ```
 
 Aturan penempatan:
@@ -189,7 +189,6 @@ Dimuat di `plugin/_vendor.plugin.scss` dalam `@layer components`:
 | react-bootstrap-typeahead | `react-bootstrap-typeahead/css/Typeahead`                                              |
 | react-phone-input-2       | `react-phone-input-2/lib/bootstrap`                                                    |
 | react-nestable            | `react-nestable/dist/styles/index`                                                     |
-| vanillajs-datepicker      | `vanillajs-datepicker/css/datepicker` (sampai tahap Datepicker)                        |
 
 Library baru yang membawa CSS ditambahkan ke daftar ini, lalu dicatat di tabel. Override GX untuk library (warna, markup Bootstrap 5 yang dirender library) ditulis di `base/_vendor.scss`, override dark mode-nya di `base/_dark-mode.scss` (lihat 2.3):
 
@@ -256,7 +255,7 @@ Dari gx-core-theme **1.2.8**. Kolom "Sumber" menunjukkan asal port: contoh (`gxm
 | `base/_nestable.scss`                                                     | Sudah             | 6.3          | Ikon drag dipindah dari `theme-config.scss`                                                                                                                                                                                                                                    |
 | `base/_splace-loading-screen.scss`                                        | Sudah             | 6.3          |                                                                                                                                                                                                                                                                                |
 | `base/_pace.scss`                                                         | Belum             |              | Pace dimuat dari CDN di `index.html`                                                                                                                                                                                                                                           |
-| `base/_datepicker-dev.scss`, `plugin/_datepicker.plugin.scss`             | Belum             |              | Diganti di tahap Datepicker (`vanilla-calendar-pro`)                                                                                                                                                                                                                           |
+| `base/_datepicker-dev.scss`, `plugin/_datepicker.plugin.scss`             | Diganti           | Datepicker   | Kalender memakai Bootstrap 6 Datepicker (CSS ikut Bootstrap). Warna GX lewat token `--datepicker-*` di `custom/_datepicker-dev.custom.scss`                                                                                                                                    |
 
 Saat memport file berstatus Belum/Sebagian: tulis di `base/`, bungkus `@layer custom`, ganti `var(--bs-*)` menjadi `var(--gx-*)`, ganti `media-breakpoint-*` dengan media query breakpoint Bootstrap 6, lalu perbarui tabel ini.
 

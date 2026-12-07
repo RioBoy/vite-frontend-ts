@@ -126,6 +126,8 @@ export const vendorFormParam: VendorFormThemePreviewType = {
     multi: [selectOptionParam[0], selectOptionParam[1]],
     tree: ['denpasar'],
     phone: '',
+    date: '',
+    dateRange: { fromDate: '', toDate: '' },
     time: '',
     editor: '',
 }

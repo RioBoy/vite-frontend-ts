@@ -1,23 +1,21 @@
-import { useEffect, useId, FC, ChangeEvent, useRef } from 'react'
+import { useId, FC, ChangeEvent } from 'react'
 import { isEmpty, isFunction } from 'lodash'
 import { X } from 'react-feather'
 import { useHookContextForm } from '@/context/Form.context'
-import { eventChange } from '@/helper/actionEvent.helper'
 import joinClassNameHelper from '@/helper/base/joinClassName.helper'
-import {
-    BaseDatePickerOption,
-    FormInputDatePickerProps,
-} from './type/componentForm.type'
+import useDatePickerHook from '@/hook/base/useDatePicker.hook'
+import { FormInputDatePickerProps } from './type/componentForm.type'
 
+// Kalender: Bootstrap 6 Datepicker (lihat `useDatePickerHook`).
+// Nilai yang dikirim ke form berupa teks sesuai `format` (default `dd/mm/yyyy`).
 const FormInputDatePicker: FC<FormInputDatePickerProps> = (props) => {
-    const datepickerRef = useRef<any>(null)
-
     const ctx = useHookContextForm()
     const defaultId = useId()
 
     const {
         id = '',
         idClearBtn = 'custom-clear-btn',
+        name = '',
         className = '',
         classNameInput = '',
         label = '',
@@ -43,15 +41,16 @@ const FormInputDatePicker: FC<FormInputDatePickerProps> = (props) => {
         isUseHook = true,
     } = props
 
-    const idInput = id || 'text-datepicker-' + (props.name || '') + defaultId
+    const idInput = id || 'text-datepicker-' + name + defaultId
     const idBtnClear = idClearBtn + defaultId
 
     const dataValue =
-        (!isEmpty(ctx.__value) && ctx.__value[props.name]) || props?.value || ''
+        (!isEmpty(ctx.__value) && ctx.__value[name]) || props?.value || ''
 
-    const _handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = eventChange(event)
-
+    const _handleChangeValue = (
+        value: string,
+        event?: Event | ChangeEvent<HTMLInputElement>,
+    ) => {
         if (!isEmpty(ctx.__value) && isUseHook) {
             if (nameOfChange && isFunction(ctx.__actions[nameOfChange])) {
                 ctx.__actions[nameOfChange](name, value)
@@ -59,102 +58,25 @@ const FormInputDatePicker: FC<FormInputDatePickerProps> = (props) => {
                 ctx.__handleChange(name, value)
             }
         } else {
-            actions?.onChange(name, value, event)
+            actions?.onChange?.(name, value, event)
         }
     }
 
-    const _configDatePicker = (
-        element = null,
-        Datepicker: object | any = {},
-    ) => {
-        const baseConfig: BaseDatePickerOption = {
-            clearButton: true,
-            buttonClass: 'btn',
-            format: format,
-            autohide: true,
-            prevArrow: '‹',
-            nextArrow: '›',
-        }
+    const { __actionClear } = useDatePickerHook({
+        id: idInput,
+        value: dataValue,
+        format,
+        config,
+        index,
+        isResetValue,
+        isApplyNewConfig,
+        isManualClearDate,
+        onChange: _handleChangeValue,
+    })
 
-        return new Datepicker(element, {
-            ...baseConfig,
-            ...config,
-            // ... other config options
-        })
+    const _handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+        _handleChangeValue(event.target.value, event)
     }
-
-    useEffect(() => {
-        // Dynamic import
-        import('vanillajs-datepicker').then((module) => {
-            const { Datepicker } = module.default || module
-
-            const modals = document.querySelectorAll('dialog.dialog')
-            const elem = document.getElementById(idInput)
-            const customClearBtn = document.getElementById(idBtnClear)
-
-            if (!elem) return
-
-            if (!datepickerRef.current) {
-                datepickerRef.current =
-                    _configDatePicker(elem, Datepicker) || {}
-
-                elem?.addEventListener(
-                    'changeDate',
-                    (e: ChangeEvent<HTMLInputElement> | any) => {
-                        _handleChange(e || {})
-                    },
-                )
-
-                customClearBtn?.addEventListener('click', (e) => {
-                    datepickerRef.current.setDate({
-                        clear: true,
-                    })
-                })
-
-                // Handle in modal
-                if (modals.length && isResetValue) {
-                    modals?.forEach((modal) => {
-                        modal?.addEventListener('shown.bs.dialog', () => {
-                            datepickerRef.current.update()
-                        })
-
-                        modal?.addEventListener('hidden.bs.dialog', () => {
-                            datepickerRef.current.setDate({
-                                clear: true,
-                            })
-                        })
-                    })
-                }
-            }
-        })
-    }, [index])
-
-    // Apply new config: instance dibuat ulang (bukan setOptions) supaya
-    // defaultViewDate, minDate, maxDate, dan datesDisabled baru langsung berlaku
-    useEffect(() => {
-        if (datepickerRef.current && !isEmpty(config) && isApplyNewConfig) {
-            import('vanillajs-datepicker').then((module) => {
-                const { Datepicker } = module.default || module
-                const elem = document.getElementById(idInput)
-
-                if (!elem) return
-
-                datepickerRef.current.destroy()
-                datepickerRef.current = _configDatePicker(elem, Datepicker)
-
-                if (isManualClearDate) {
-                    datepickerRef.current.setDate({
-                        clear: true,
-                    })
-                }
-            })
-        }
-    }, [
-        config?.defaultViewDate,
-        config?.minDate,
-        config?.maxDate,
-        config?.datesDisabled,
-    ])
 
     return (
         <div className="wp-custom-datepicker">
@@ -172,18 +94,19 @@ const FormInputDatePicker: FC<FormInputDatePickerProps> = (props) => {
                     {required ? (
                         <input
                             value={dataValue}
-                            onChange={(e) => _handleChange(e)}
+                            onChange={_handleChange}
                             required={required}
+                            tabIndex={-1}
                             className="input-datepicker-ref"
                         />
                     ) : null}
 
+                    {/* Tanpa `name`: Bootstrap mengganti input bernama dengan input hidden ISO */}
                     <input
                         id={idInput}
                         type="text"
                         value={dataValue}
-                        name={props.name}
-                        onChange={(e) => _handleChange(e)}
+                        onChange={_handleChange}
                         className={joinClassNameHelper(
                             'form-control',
                             classNameInput,
@@ -203,7 +126,8 @@ const FormInputDatePicker: FC<FormInputDatePickerProps> = (props) => {
                             clearButton && dataValue ? 'd-block' : 'd-none',
                         )}
                         type="button"
-                        disabled={disabled}>
+                        disabled={disabled}
+                        onClick={__actionClear}>
                         <X size={14} strokeWidth={5} />
                     </button>
                 </div>

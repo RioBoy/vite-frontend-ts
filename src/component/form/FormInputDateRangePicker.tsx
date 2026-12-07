@@ -1,17 +1,15 @@
-import { useEffect, useId, FC, useRef } from 'react'
+import { useId, FC, ChangeEvent } from 'react'
 import { isEmpty, isFunction } from 'lodash'
 import { X } from 'react-feather'
 import { useHookContextForm } from '@/context/Form.context'
-import { eventChange } from '@/helper/actionEvent.helper'
 import joinClassNameHelper from '@/helper/base/joinClassName.helper'
-import {
-    BaseDatePickerOption,
-    FormInputDateRangePickerProps,
-} from './type/componentForm.type'
+import useDatePickerHook from '@/hook/base/useDatePicker.hook'
+import { FormInputDateRangePickerProps } from './type/componentForm.type'
 
+// Dua Bootstrap 6 Datepicker yang terhubung: tanggal To tidak bisa sebelum From,
+// dan From tidak bisa setelah To. Nilai dibaca dari `value[startName]` dan
+// `value[endName]`, lalu dikirim per input (`startName` / `endName`).
 const FormInputDateRangePicker: FC<FormInputDateRangePickerProps> = (props) => {
-    const dateRangePickerRef = useRef<any>(null)
-
     const ctx = useHookContextForm()
     const defaultId = useId()
 
@@ -51,87 +49,51 @@ const FormInputDateRangePicker: FC<FormInputDateRangePickerProps> = (props) => {
         other,
     } = props
 
-    const idInput = id || 'text-daterangepicker-' + (name || '') + defaultId
-    const idClearFromDate =
-        idStartDate + 'clear-btn' || 'custom-clear-btn-fromDate'
-    const idClearToDate = idEndDate + 'clear-btn' || 'custom-clear-btn-toDate'
+    const idInput = id || 'text-daterangepicker-' + name + defaultId
+    const idInputStart = idStartDate || startName + defaultId
+    const idInputEnd = idEndDate || endName + defaultId
 
     const dataValue = (!isEmpty(ctx.__value) && ctx.__value[name]) || value
+    const startValue = dataValue?.[startName] || ''
+    const endValue = dataValue?.[endName] || ''
 
-    const _handleChange = (event) => {
-        const { name, value } = eventChange(event)
-
-        isFunction(ctx.__handleChange) && !isEmpty(ctx.__value)
-            ? ctx.__handleChange(name, value)
-            : actions.onChange(name, value, event)
-    }
-
-    const _configDateRangePicker = (
-        element: null | any = null,
-        DateRangePicker: object | any = {},
+    const _handleChangeValue = (
+        name: string,
+        value: string,
+        event?: Event | ChangeEvent<HTMLInputElement>,
     ) => {
-        const baseConfig: BaseDatePickerOption = {
-            clearButton: false,
-            buttonClass: 'btn',
-            format: format,
-            autohide: true,
-            prevArrow: '‹',
-            nextArrow: '›',
+        if (isFunction(ctx.__handleChange) && !isEmpty(ctx.__value)) {
+            ctx.__handleChange(name, value)
+        } else {
+            actions?.onChange?.(name, value, event)
         }
-
-        return new DateRangePicker(element, {
-            ...baseConfig,
-            ...config,
-            // ... other config options
-        })
     }
 
-    useEffect(() => {
-        import('vanillajs-datepicker').then((module) => {
-            const { DateRangePicker } = module.default || module
+    const { __actionClear: __actionClearStart } = useDatePickerHook({
+        id: idInputStart,
+        value: startValue,
+        format,
+        config,
+        maxDate: endValue,
+        onChange: (value, event) => _handleChangeValue(startName, value, event),
+    })
 
-            // clear button
-            const elem = document.getElementById(idInput)
-            const customClearBtnFromDate =
-                document.getElementById(idClearFromDate)
-            const customClearBtnToDate = document.getElementById(idClearToDate)
+    const { __actionClear: __actionClearEnd } = useDatePickerHook({
+        id: idInputEnd,
+        value: endValue,
+        format,
+        config,
+        minDate: startValue,
+        onChange: (value, event) => _handleChangeValue(endName, value, event),
+    })
 
-            if (!elem) return
+    const _handleChangeStart = (event: ChangeEvent<HTMLInputElement>) => {
+        _handleChangeValue(startName, event.target.value, event)
+    }
 
-            if (!dateRangePickerRef.current) {
-                dateRangePickerRef.current = _configDateRangePicker(
-                    elem,
-                    DateRangePicker,
-                )
-
-                elem.addEventListener('changeDate', (e) => {
-                    _handleChange(e || '')
-                })
-
-                // clear button
-                customClearBtnFromDate?.addEventListener('click', (e) => {
-                    dateRangePickerRef.current.setDates({ clear: true })
-                })
-
-                customClearBtnToDate?.addEventListener('click', (e) => {
-                    dateRangePickerRef.current.setDates(
-                        { clear: false },
-                        { clear: true },
-                    )
-                })
-            }
-        })
-    }, [])
-
-    // Kalender membaca ulang nilai input saat From/To diubah dari kode,
-    // supaya tampilan bulan mengikuti nilai terbaru
-    useEffect(() => {
-        if (!dateRangePickerRef.current) return
-
-        dateRangePickerRef.current.datepickers?.forEach((datepicker) =>
-            datepicker.update(),
-        )
-    }, [dataValue.fromDate, dataValue.toDate])
+    const _handleChangeEnd = (event: ChangeEvent<HTMLInputElement>) => {
+        _handleChangeValue(endName, event.target.value, event)
+    }
 
     return (
         <div className="wp-custom-datepicker">
@@ -157,12 +119,12 @@ const FormInputDateRangePicker: FC<FormInputDateRangePickerProps> = (props) => {
                 )}>
                 <div className="col pe-0">
                     <div className="wp-input-group-append">
+                        {/* Tanpa `name`: Bootstrap mengganti input bernama dengan input hidden ISO */}
                         <input
-                            id={idStartDate || startName}
+                            id={idInputStart}
                             type="text"
-                            value={dataValue.fromDate}
-                            name={startName}
-                            onChange={(e) => _handleChange(e)}
+                            value={startValue}
+                            onChange={_handleChangeStart}
                             className={joinClassNameHelper(
                                 'startDate form-control',
                                 classNameInput,
@@ -176,17 +138,17 @@ const FormInputDateRangePicker: FC<FormInputDateRangePickerProps> = (props) => {
                         />
 
                         <button
-                            id={idClearFromDate}
                             className={joinClassNameHelper(
                                 'custom-clear-btn bg-transparent border-0 text-danger-200 my-0 me-2',
                                 clearButton &&
-                                    dataValue.fromDate &&
+                                    startValue &&
                                     isShowClearBtnStartDate
                                     ? 'd-block'
                                     : 'd-none',
                             )}
                             type="button"
-                            disabled={disabled || disabledStartDate}>
+                            disabled={disabled || disabledStartDate}
+                            onClick={__actionClearStart}>
                             <X size={14} strokeWidth={5} />
                         </button>
                     </div>
@@ -199,11 +161,10 @@ const FormInputDateRangePicker: FC<FormInputDateRangePickerProps> = (props) => {
                 <div className="col ps-0">
                     <div className="wp-input-group-append">
                         <input
-                            id={idEndDate || endName}
+                            id={idInputEnd}
                             type="text"
-                            value={dataValue.toDate}
-                            name={endName}
-                            onChange={(e) => _handleChange(e)}
+                            value={endValue}
+                            onChange={_handleChangeEnd}
                             className={joinClassNameHelper(
                                 'endDate form-control',
                                 classNameInput,
@@ -217,17 +178,15 @@ const FormInputDateRangePicker: FC<FormInputDateRangePickerProps> = (props) => {
                         />
 
                         <button
-                            id={idClearToDate}
                             className={joinClassNameHelper(
                                 'custom-clear-btn bg-transparent border-0 text-danger-200 my-0 me-2',
-                                clearButton &&
-                                    dataValue.toDate &&
-                                    isShowClearBtnEndDate
+                                clearButton && endValue && isShowClearBtnEndDate
                                     ? 'd-block'
                                     : 'd-none',
                             )}
                             type="button"
-                            disabled={disabled || disabledEndDate}>
+                            disabled={disabled || disabledEndDate}
+                            onClick={__actionClearEnd}>
                             <X size={14} strokeWidth={5} />
                         </button>
                     </div>

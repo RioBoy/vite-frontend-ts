@@ -6,10 +6,7 @@ import {
 } from 'react'
 import { PhoneInputProps } from 'react-phone-input-2'
 import flatpickr from 'flatpickr'
-import {
-    DatepickerOptions,
-    DateRangePickerOptions,
-} from './vanillajsDatepicker.type'
+import { DatePickerConfig } from '@/type/datePicker.type'
 
 // Form Checkbox
 export interface FormCheckboxProps
@@ -42,19 +39,6 @@ export type FormCheckboxMultiProps<T> = Omit<FormCheckboxProps, 'value'> & {
 }
 
 // Form Input Date
-type BaseDatePickerOptionKeys =
-    | 'clearButton'
-    | 'buttonClass'
-    | 'format'
-    | 'autohide'
-    | 'prevArrow'
-    | 'nextArrow'
-
-export type BaseDatePickerOption = Pick<
-    DatepickerOptions,
-    BaseDatePickerOptionKeys
->
-
 export interface FormInputDatePickerProps
     extends InputHTMLAttributes<HTMLInputElement> {
     idClearBtn?: string
@@ -65,11 +49,11 @@ export interface FormInputDatePickerProps
     actions?: {
         onChange?: (
             name: string,
-            value: any,
-            e: ChangeEvent<HTMLInputElement>,
+            value: string,
+            e?: Event | ChangeEvent<HTMLInputElement>,
         ) => void
     }
-    config?: Omit<DatepickerOptions, BaseDatePickerOptionKeys>
+    config?: DatePickerConfig
     index?: number | string | any
     other?: object
     isResetValue?: boolean
@@ -106,13 +90,13 @@ export interface FormInputDateRangePickerProps {
     placeholder?: string
     format?: string
     actions?: {
-        onChange: (
+        onChange?: (
             name: string,
-            value: any,
-            e: ChangeEvent<HTMLInputElement>,
+            value: string,
+            e?: Event | ChangeEvent<HTMLInputElement>,
         ) => void
     }
-    config?: Omit<DateRangePickerOptions, BaseDatePickerOptionKeys>
+    config?: DatePickerConfig
     other?: object
 }
 

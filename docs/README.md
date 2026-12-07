@@ -63,6 +63,7 @@ Boilerplate untuk membuat aplikasi baru di platform GX ONE. Branch ini (`mfe`) a
 -   Ant Design 6 (terbatas, mis. `SelectTreeOption`; style di `@layer antd` lewat `StyleProvider layer`, `@ant-design/cssinjs` dipaksa satu versi lewat `overrides`), `rc-image` (preview gambar), `react-select`
 -   Axios, lodash, moment
 -   Icon: `iconsax-react` (utama, lewat `IconBase`), `react-feather`, `bootstrap-icons`
+-   Tanggal: Bootstrap 6 Datepicker (`vanilla-calendar-pro`, lewat `useDatePickerHook`) untuk `FormInputDatePicker` / `FormInputDateRangePicker`; jam tetap `flatpickr` (`FormInputTimePicker`)
 -   Lainnya: Quill (`TextEditor`), `react-phone-input-2`, Chart.js, Google Maps (`@react-google-maps/api`), Swiper
 
 ## Scripts

@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { cloneDeep } from 'lodash'
 import Card from '@/component/card/Card'
+import FormInputDatePicker from '@/component/form/FormInputDatePicker'
+import FormInputDateRangePicker from '@/component/form/FormInputDateRangePicker'
 import FormInputTimePicker from '@/component/form/FormInputTimePicker'
 import InputPhoneNumber from '@/component/form/InputPhoneNumber'
 import SelectOption from '@/component/form/SelectOption'
@@ -26,6 +28,13 @@ const VendorSampleThemePreview = () => {
         value: VendorFormThemePreviewType[K],
     ) => {
         setForm((prev) => ({ ...prev, [key]: value }))
+    }
+
+    const _handleChangeDateRange = (name: string, value: string) => {
+        setForm((prev) => ({
+            ...prev,
+            dateRange: { ...prev.dateRange, [name]: value },
+        }))
     }
 
     return (
@@ -85,6 +94,28 @@ const VendorSampleThemePreview = () => {
                             actions={{
                                 onChange: (value) =>
                                     _handleChange('phone', String(value)),
+                            }}
+                        />
+                    </div>
+                    <div className="md:col-6">
+                        <FormInputDatePicker
+                            name="previewDate"
+                            label="Bootstrap Datepicker"
+                            value={form.date}
+                            actions={{
+                                onChange: (_name, value) =>
+                                    _handleChange('date', value),
+                            }}
+                        />
+                    </div>
+                    <div className="md:col-6">
+                        <FormInputDateRangePicker
+                            label="Bootstrap Datepicker (range)"
+                            value={form.dateRange}
+                            clearButton
+                            actions={{
+                                onChange: (name, value) =>
+                                    _handleChangeDateRange(name, value),
                             }}
                         />
                     </div>
