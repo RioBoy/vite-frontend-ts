@@ -393,8 +393,11 @@ Project lain yang dibuat dari versi lama boilerplate (mis. customer) mungkin mas
 ## TypeScript dan Lint
 
 -   `strict: false`; `any` masih banyak dipakai. Untuk kode baru, definisikan tipe Props, Response, dan Payload di folder `type/`.
+-   ESLint 10 dengan flat config `eslint.config.js` (`@eslint/js`, `typescript-eslint`, `eslint-plugin-react-hooks` 7, `eslint-plugin-react-refresh`). Hanya file `.ts`/`.tsx` yang diberi aturan.
 -   ESLint mematikan `no-unused-vars`, `@typescript-eslint/no-unused-vars`, `no-non-null-assertion`, dan `ban-ts-comment`. `@typescript-eslint/no-explicit-any` aktif sebagai error.
--   `react-hooks/recommended` aktif. Dependency array `useEffect` sering dikosongkan (`[]`) untuk efek sekali jalan.
+-   `@typescript-eslint/no-unused-expressions` mengizinkan `cond && fn()` dan `cond ? fnA() : fnB()` sebagai statement. Ternary dengan cabang `null` (`cond ? fn() : null`) di luar JSX ditulis sebagai `if (cond) { fn() }`. Ternary `: null` tetap dipakai untuk render kondisional di JSX.
+-   Preset `react-hooks` 7 aktif, termasuk aturan React Compiler (`set-state-in-effect`, `static-components`, `refs`, `purity`, `immutability`) sebagai error. Kode lama masih punya temuan aturan ini (dikerjakan bersama pemasangan React Compiler, lihat `docs/roadmap-upgrade.md`). Kode baru tidak boleh menambahnya; jika pola di reference memaksa (mis. reset state di `useEffect`), sebutkan ke user.
+-   Dependency array `useEffect` sering dikosongkan (`[]`) untuk efek sekali jalan.
 -   **Jangan menambahkan** `// eslint-disable-next-line react-hooks/exhaustive-deps` (atau komentar `eslint-disable` lain) untuk menghilangkan warning `useEffect`. Warning `exhaustive-deps` dibiarkan dan tidak dihitung sebagai masalah lint baru.
 -   **Jangan memakai** `useCallback`, `useMemo`, atau `memo` di kode baru maupun kode yang diedit. Project disiapkan untuk React 19, yang optimasi re-render-nya ditangani React Compiler. Pemakaian lama (mis. `component/form/FormUploadFile.tsx`) dibiarkan sampai file itu disentuh.
 -   Loop render (`Maximum update depth exceeded`) dicegah dengan data yang stabil dari sumbernya, bukan dengan memoization:

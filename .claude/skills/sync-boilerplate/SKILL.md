@@ -45,7 +45,7 @@ Project mengambil **isi file** dari boilerplate (`boilerplate/<branch>`; URL rep
     - Masih ada folder `specs/` di root atau `docs/coding-standard.md` → jalankan dulu [migrate-docs-to-claude.md](references/migrate-docs-to-claude.md).
     - Masih ada `.claude/rules/coding-standard.md` atau `.claude/rules/component/` → jalankan dulu [migrate-rules-to-skill.md](references/migrate-rules-to-skill.md).
     - Masih ada `docs/specs/_template/` atau `docs/specs/constitution.md` → jalankan dulu [migrate-specs-to-skill.md](references/migrate-specs-to-skill.md).
-    - `package.json` masih berisi `react` ^18, `react-router-dom`, `bootstrap` ^5, atau `gx-core-theme` → sinkron kategori A dulu, lalu tawarkan [migrate-stack-upgrade.md](references/migrate-stack-upgrade.md) (React 19, React Router 7, Vite 8, Bootstrap 6). Ini perubahan kode `src/`, dikerjakan terpisah dan hanya setelah user setuju.
+    - `package.json` masih berisi `react` ^18, `react-router-dom`, `bootstrap` ^5, atau `gx-core-theme`, atau project masih memakai `.eslintrc.cjs` → sinkron kategori A dulu, lalu tawarkan [migrate-stack-upgrade.md](references/migrate-stack-upgrade.md) (React 19, React Router 7, Vite 8, Bootstrap 6, ESLint 10; project yang hanya tertinggal ESLint cukup langkah 5). Ini perubahan kode `src/`, dikerjakan terpisah dan hanya setelah user setuju.
 
 3. **Tampilkan ke user** daftar file yang berubah per kategori (A–E) beserta ringkasan perubahannya. Jangan menimpa atau merge sebelum disetujui.
 4. Setelah disetujui:

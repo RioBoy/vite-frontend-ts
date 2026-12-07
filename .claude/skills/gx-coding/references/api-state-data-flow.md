@@ -262,7 +262,7 @@ useDataListHook({
 -   `rest` tetap berisi `advancedSearch` dan nilai dari `__actionChange`. Jangan taruh param yang tidak dikenal API di `advancedSearch`.
 -   Response tanpa `pagination` membuat `__pagination` bernilai `{}`. Jangan pasang `Pagination`/`LoadMore` dan jangan pakai `isLoadMore`.
 -   `__actionPagination(1)` dan `__actionSubmit` tetap bisa dipakai untuk memuat ulang data, karena `page` dibuang sebelum request.
--   Lint aman: `@typescript-eslint/no-unused-vars` dimatikan di `.eslintrc.cjs`.
+-   Lint aman: `@typescript-eslint/no-unused-vars` dimatikan di `eslint.config.js`.
 -   Catat di spec bagian 8 (Kontrak API) bahwa endpoint tidak mendukung search/pagination.
 
 ### `useDataDetailHook<T>` — detail satu data

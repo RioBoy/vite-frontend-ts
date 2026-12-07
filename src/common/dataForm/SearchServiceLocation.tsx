@@ -256,9 +256,9 @@ const SearchServiceLocation: FC<SearchServiceLocationProps> = (props) => {
 
     useEffect(() => {
         if (!isEmpty(dataServiceLocation)) {
-            !isEmpty(dataServiceLocation?.locationId) && isEdit
-                ? _handleSearch(dataServiceLocation?.locationId)
-                : null
+            if (!isEmpty(dataServiceLocation?.locationId) && isEdit) {
+                _handleSearch(dataServiceLocation?.locationId)
+            }
         } else {
             _handleSelected({})
         }

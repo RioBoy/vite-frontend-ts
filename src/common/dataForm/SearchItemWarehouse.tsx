@@ -117,7 +117,9 @@ const SearchItemWarehouse: FC<SearchItemWarehouseProps> = (props) => {
     }
 
     const _handleSelected = (newData: SearchItemResponse) => {
-        !isOnlyChoose ? setSelectedData([newData]) : null
+        if (!isOnlyChoose) {
+            setSelectedData([newData])
+        }
         _handleChange(newData?.id || '', newData)
     }
 
@@ -219,9 +221,9 @@ const SearchItemWarehouse: FC<SearchItemWarehouseProps> = (props) => {
 
     useEffect(() => {
         if (!isEmpty(dataItem)) {
-            !isEmpty(dataItem?.name) && isEdit
-                ? _handleSearch(dataItem?.name)
-                : null
+            if (!isEmpty(dataItem?.name) && isEdit) {
+                _handleSearch(dataItem?.name)
+            }
         } else {
             _handleSelected({})
         }
@@ -261,11 +263,9 @@ const SearchItemWarehouse: FC<SearchItemWarehouseProps> = (props) => {
                         : []
                 }
                 onChange={(selected: SearchItemResponse[]) => {
-                    isOnlyChoose && !isEmpty(selected[0])
-                        ? _handleSelected(selected[0])
-                        : !isOnlyChoose
-                        ? _handleSelected(selected[0])
-                        : null
+                    if (!isOnlyChoose || !isEmpty(selected[0])) {
+                        _handleSelected(selected[0])
+                    }
                 }}
                 filterBy={(option, props) => {
                     return _handleFilter(option)

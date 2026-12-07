@@ -66,14 +66,14 @@ Boilerplate untuk membuat aplikasi baru di platform GX ONE. Branch ini (`master`
 
 ## Scripts
 
-| Script                                                             | Fungsi                      |
-| ------------------------------------------------------------------ | --------------------------- |
-| `npm run dev`                                                      | Dev server di port 7000     |
-| `npm run build`                                                    | `tsc -b` lalu `vite build`  |
-| `npm run build:production` / `build:staging` / `build:development` | Build per mode              |
-| `npm run preview`                                                  | Preview hasil build         |
-| `npm run lint`                                                     | ESLint (`--max-warnings 0`) |
-| `npm run format`                                                   | Prettier untuk semua file   |
+| Script                                                             | Fungsi                                             |
+| ------------------------------------------------------------------ | -------------------------------------------------- |
+| `npm run dev`                                                      | Dev server di port 7000                            |
+| `npm run build`                                                    | `tsc -b` lalu `vite build`                         |
+| `npm run build:production` / `build:staging` / `build:development` | Build per mode                                     |
+| `npm run preview`                                                  | Preview hasil build                                |
+| `npm run lint`                                                     | ESLint 10 (`eslint.config.js`, `--max-warnings 0`) |
+| `npm run format`                                                   | Prettier untuk semua file                          |
 
 ## Environment
 

@@ -189,9 +189,9 @@ const SearchNetworkSetting: FC<SearchNetworkSettingProps> = (props) => {
 
     useEffect(() => {
         if (!isEmpty(dataNetworkSetting)) {
-            !isEmpty(dataNetworkSetting?.name) && isEdit
-                ? _handleSearch(dataNetworkSetting?.name)
-                : null
+            if (!isEmpty(dataNetworkSetting?.name) && isEdit) {
+                _handleSearch(dataNetworkSetting?.name)
+            }
         } else {
             _handleSelected({})
         }
@@ -233,11 +233,9 @@ const SearchNetworkSetting: FC<SearchNetworkSettingProps> = (props) => {
                         : []
                 }
                 onChange={(selected: SearchNetworkSettingResponse[]) => {
-                    isOnlyChoose && !isEmpty(selected[0])
-                        ? _handleSelected(selected[0])
-                        : !isOnlyChoose
-                        ? _handleSelected(selected[0])
-                        : null
+                    if (!isOnlyChoose || !isEmpty(selected[0])) {
+                        _handleSelected(selected[0])
+                    }
                 }}
                 filterBy={(option, props) => {
                     return _handleFilter(option)
