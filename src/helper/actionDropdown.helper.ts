@@ -1,27 +1,19 @@
 import loadBootstrapHelper from './base/loadBootstrap.helper'
 
+// Buka/tutup menu Bootstrap 6 dari elemen toggle-nya (`data-bs-toggle="menu"`).
 export default async function actionDropdown(
     id: string = '',
     hidden: boolean = false,
 ): Promise<void> {
     const elm = document.getElementById(id)
+
     if (!elm) return
 
-    const { Dropdown } = await loadBootstrapHelper()
-    elm.setAttribute('data-bs-auto-close', 'false')
+    const { Menu } = await loadBootstrapHelper()
 
     if (hidden) {
-        const bsDropdown = Dropdown.getInstance(elm)
-        bsDropdown?.hide()
+        Menu.getInstance(elm)?.hide()
     } else {
-        const { Dropdown } = await loadBootstrapHelper()
-        const bootstrapModal = new Dropdown(elm)
-
-        bootstrapModal.show()
-        elm.removeAttribute('data-bs-auto-close')
-
-        setTimeout(() => {
-            new Dropdown(elm)
-        }, 10)
+        await Menu.getOrCreateInstance(elm).show()
     }
 }

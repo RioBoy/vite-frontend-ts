@@ -16,7 +16,6 @@ export interface FormCheckboxProps
     extends InputHTMLAttributes<HTMLInputElement> {
     id?: string
     label?: string | ReactNode
-    isDefault?: boolean
     isCircle?: boolean
     classNameInput?: string
     classNameLabel?: string

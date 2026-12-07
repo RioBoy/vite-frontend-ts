@@ -1,0 +1,241 @@
+// =============================================================================
+// GX Core Theme (Bootstrap 6) - Token & Konfigurasi
+// -----------------------------------------------------------------------------
+// File ini hanya berisi variabel dan map Sass (tidak menghasilkan CSS).
+// Sumber nilai: gx-core-theme v1.2.7 `base/_variable.scss` dan `base/_dark-mode.scss`.
+// Dokumentasi: docs/theme-bootstrap6.md
+// =============================================================================
+
+@use 'sass:map';
+
+// Atribut tema. Bootstrap 6 memakai `data-bs-theme` + CSS `color-scheme`.
+$theme-attribute-name: 'data-bs-theme' !default;
+
+// Wrapper tema (gx-core-theme lama: `$theme-main-wrapper`). Aplikasi standalone
+// memakai `null` sehingga style dirender di root. Isi nama class bila suatu saat
+// style perlu dibungkus (mis. micro-frontend).
+$theme-main-wrapper: null !default;
+
+// Layout
+$sidebar-width: 240px;
+$sidebar-width-small: 60px;
+$navbar-height: 65px;
+$footer-submit-height: 60px;
+
+// Radius
+$radius: 0.5rem;
+
+// Font
+$font-family-base:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+
+// -----------------------------------------------------------------------------
+// Palet warna GX
+// Setiap key menjadi CSS variable `--gx-<key>` dan utility class
+// `.text-<key>`, `.bg-<key>`, `.border-<key>`.
+// Nilai `(light, dark)` dirender sebagai `light-dark(light, dark)`.
+// -----------------------------------------------------------------------------
+// prettier-ignore
+$gx-palette: (
+    // Brand
+    'primary-brand': #f9c900,
+    'secondary-brand': #606060,
+
+    // Neutral (100 paling gelap pada light mode)
+    'neutral-100': (#26273b, #dadada),
+    'neutral-200': (#454560, #bdbdbd),
+    'neutral-300': (#6f708b, #8f8f8f),
+    'neutral-400': (#acadc1, #686868),
+    'neutral-500': (#f0f0f5, #2a2a2a),
+    'neutral-600': (#f9f9fc, #272725),
+    'neutral-700': (#f4f6f9, #10100f),
+
+    // Gray
+    'gray-100': (#f9f9f9, #2c2c2e),
+    'gray-200': (#f4f4f4, #404041),
+    'gray-300': (#e1e3ea, #525254),
+    'gray-400': (#b5b5c3, #656566),
+    'gray-500': (#a1a5b7, #787879),
+    'gray-600': (#7e8299, #8a8a8b),
+    'gray-700': (#5e6278, #9e9e9e),
+    'gray-800': (#3f4254, #b0b0b1),
+    'gray-900': (#181c32, #bababa),
+
+    // Tint (kuning brand)
+    'tint-100': (#322800, #fefae6),
+    'tint-200': (#ae8d00, #fde999),
+    'tint-300': (#f9c900, #fbd94d),
+    'tint-400': (#fbd94d, #f9c900),
+    'tint-500': (#fde999, #ae8d00),
+    'tint-600': (#fefae6, #322800),
+
+    // Blue
+    'blue-100': (#18255c, #eceffd),
+    'blue-200': (#2b40a1, #c3ccf7),
+    'blue-300': (#3d5ce6, #a6b4f4),
+    'blue-400': (#647deb, #7d92ee),
+    'blue-500': (#c5cef8, #647deb),
+    'blue-600': (#eceffd, #3d5ce6),
+
+    // Status
+    'success-100': #208e66,
+    'success-200': #2db986,
+    'success-300': #c0f4e1,
+    'danger-100': #a73442,
+    'danger-200': #de5263,
+    'danger-300': #facdd3,
+    'warning-100': #a58d38,
+    'warning-200': #efcf5d,
+    'warning-300': #f8efd1,
+    'info-100': #3461a5,
+    'info-200': #669ae8,
+    'info-300': #dce8fa,
+
+    // Hitam/putih
+    'black-100': #000,
+    'white-100': (#fff, #181819),
+    'white-full': #fff,
+
+    // Warna yang berganti sesuai mode
+    'white-mood-theme': (#ffffff, #181819),
+    'base-border-mood-theme': (#f4f4fa, #262626)
+);
+
+// Token pendukung (bukan palet, tidak dibuatkan utility class)
+// prettier-ignore
+$gx-tokens: (
+    'body-bg': (#ffffff, #181819),
+    'body-color': (#26273b, #f1f1f3),
+    'tbl-border-th-color': (#f0f0f5, #383838),
+    'tbl-bg-hover': (#f9f9ff, #232323),
+    'tab-border-color': (rgba(0, 0, 0, 0.1), #262626),
+    'input-border-color': (#c9c9d8, #454545),
+    'custom-modal': (rgba(69, 69, 96, 0.25), rgba(189, 189, 189, 0.25)),
+    'custom-modal-bg-btn': (rgba(0, 0, 0, 0.5), rgba(187, 187, 187, 0.45)),
+    'navbar-shadow': (#9aa1ab26, rgb(8, 8, 8)),
+    'dropdown-shadow': (#18255c26, rgb(8, 8, 8))
+);
+
+$time-transition: 0.5s;
+
+// -----------------------------------------------------------------------------
+// Konfigurasi Bootstrap 6
+// -----------------------------------------------------------------------------
+
+// Theme colors. Bootstrap 6 menggabungkan map ini secara dangkal, jadi setiap
+// warna wajib mengisi semua key: base, fg, fg-emphasis, bg, bg-subtle, bg-muted,
+// border, focus-ring, contrast.
+$bs-theme-colors: (
+    'primary': (
+        'base': var(--gx-primary-brand),
+        'fg': var(--gx-tint-200),
+        'fg-emphasis': var(--gx-tint-100),
+        'bg': var(--gx-primary-brand),
+        'bg-subtle': var(--gx-tint-600),
+        'bg-muted': var(--gx-tint-500),
+        'border': var(--gx-tint-400),
+        'focus-ring':
+            color-mix(in oklch, var(--gx-primary-brand) 50%, var(--bg-body)),
+        'contrast': var(--gx-black-100),
+    ),
+    'secondary': (
+        'base': var(--gx-neutral-500),
+        'fg': var(--gx-neutral-200),
+        'fg-emphasis': var(--gx-neutral-100),
+        'bg': var(--gx-neutral-500),
+        'bg-subtle': var(--gx-neutral-600),
+        'bg-muted': var(--gx-neutral-500),
+        'border': var(--gx-neutral-400),
+        'focus-ring':
+            color-mix(in oklch, var(--gx-neutral-400) 50%, var(--bg-body)),
+        'contrast': var(--gx-neutral-100),
+    ),
+    'success': (
+        'base': var(--gx-success-200),
+        'fg': var(--gx-success-100),
+        'fg-emphasis': var(--gx-success-100),
+        'bg': var(--gx-success-200),
+        'bg-subtle': var(--gx-success-300),
+        'bg-muted': var(--gx-success-300),
+        'border': var(--gx-success-200),
+        'focus-ring':
+            color-mix(in oklch, var(--gx-success-200) 50%, var(--bg-body)),
+        'contrast': #fff,
+    ),
+    'danger': (
+        'base': var(--gx-danger-200),
+        'fg': var(--gx-danger-100),
+        'fg-emphasis': var(--gx-danger-100),
+        'bg': var(--gx-danger-200),
+        'bg-subtle': var(--gx-danger-300),
+        'bg-muted': var(--gx-danger-300),
+        'border': var(--gx-danger-200),
+        'focus-ring':
+            color-mix(in oklch, var(--gx-danger-200) 50%, var(--bg-body)),
+        'contrast': #fff,
+    ),
+    'warning': (
+        'base': var(--gx-warning-200),
+        'fg': var(--gx-warning-100),
+        'fg-emphasis': var(--gx-warning-100),
+        'bg': var(--gx-warning-200),
+        'bg-subtle': var(--gx-warning-300),
+        'bg-muted': var(--gx-warning-300),
+        'border': var(--gx-warning-200),
+        'focus-ring':
+            color-mix(in oklch, var(--gx-warning-200) 50%, var(--bg-body)),
+        'contrast': #26273b,
+    ),
+    'info': (
+        'base': var(--gx-info-100),
+        'fg': var(--gx-info-100),
+        'fg-emphasis': var(--gx-info-100),
+        'bg': var(--gx-info-100),
+        'bg-subtle': var(--gx-info-300),
+        'bg-muted': var(--gx-info-300),
+        'border': var(--gx-info-200),
+        'focus-ring':
+            color-mix(in oklch, var(--gx-info-200) 50%, var(--bg-body)),
+        'contrast': #fff,
+    ),
+    'blue': (
+        'base': var(--gx-blue-300),
+        'fg': var(--gx-blue-300),
+        'fg-emphasis': var(--gx-blue-100),
+        'bg': var(--gx-blue-300),
+        'bg-subtle': var(--gx-blue-600),
+        'bg-muted': var(--gx-blue-500),
+        'border': var(--gx-blue-400),
+        'focus-ring':
+            color-mix(in oklch, var(--gx-blue-300) 50%, var(--bg-body)),
+        // Dark mode: blue-300 terang, jadi teks memakai warna gelap
+        'contrast': light-dark(#fff, #181819),
+    ),
+);
+
+$bs-theme-bgs: (
+    'body': var(--gx-body-bg),
+);
+
+$bs-theme-fgs: (
+    'body': var(--gx-body-color),
+);
+
+$bs-root-tokens: (
+    --body-font-family: #{$font-family-base},
+    --body-font-size: 0.875rem,
+    --body-line-height: 1.4286,
+    --border-color: var(--gx-neutral-500),
+    --link-color: var(--gx-blue-300),
+    --link-decoration: none,
+    --link-hover-color: var(--gx-blue-200),
+    --control-checked-bg: var(--gx-primary-brand),
+    --control-active-bg: var(--gx-primary-brand),
+);

@@ -1,0 +1,178 @@
+// =============================================================================
+// GX Core Theme - Form
+// Sumber: gx-core-theme `base/_form.scss` dan variabel form di `_variable.scss`.
+// Bootstrap 6: input/select/textarea memakai `.form-control`, checkbox `.check`,
+// radio `.radio`, switch `.switch`.
+// =============================================================================
+
+@use 'variable' as *;
+
+@layer custom {
+    .form-label,
+    .col-form-label {
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 400;
+        color: var(--gx-neutral-200);
+    }
+
+    .form-text {
+        margin-top: 0.25rem;
+        color: var(--gx-neutral-100);
+    }
+
+    .form-control {
+        --control-border-color: var(--gx-input-border-color);
+        --control-border-radius: #{$radius};
+        --control-disabled-bg: var(--gx-input-border-color);
+
+        color: var(--gx-neutral-200);
+        background-color: var(--gx-white-mood-theme);
+
+        &::placeholder {
+            color: var(--gx-neutral-400);
+        }
+
+        // GX: fokus ditandai warna border, tanpa ring/shadow
+        &:focus-visible,
+        &:focus-within {
+            --focus-ring-width: 0px;
+            border-color: var(--gx-tint-400);
+            outline: none;
+            box-shadow: none;
+        }
+    }
+
+    .form-group {
+        position: relative;
+        margin-bottom: 1rem;
+
+        &.fm-with-icon {
+            .form-control {
+                padding-right: 2rem;
+            }
+
+            .icon-input {
+                position: absolute;
+                right: 0;
+                bottom: 0;
+                padding: 8px 10px 10px 0;
+            }
+        }
+    }
+
+    .fm-input-search {
+        position: relative;
+
+        input {
+            padding-left: 2rem;
+        }
+
+        .fm-place-icon {
+            position: absolute;
+            top: 50%;
+            left: 0.5rem;
+            transform: translateY(-50%);
+            color: var(--gx-neutral-400);
+
+            svg {
+                height: 18px;
+                width: 18px;
+            }
+        }
+    }
+
+    // Checkbox / radio / switch: border mengikuti border input GX.
+    // Bootstrap 6 memasang class langsung di <input> (.check, .radio, .switch).
+    .check,
+    .radio,
+    .switch {
+        --check-border-color: var(--gx-input-border-color);
+        --radio-border-color: var(--gx-input-border-color);
+        --switch-border-color: var(--gx-input-border-color);
+        --check-bg: var(--gx-white-mood-theme);
+    }
+
+    .check.checkbox-circle,
+    .checkbox-circle .check {
+        --check-border-radius: 100%;
+    }
+
+    // Area upload file (drag & drop)
+    .form-upload-file-area {
+        position: relative;
+
+        .area-upload {
+            width: 100%;
+            padding: 1.5rem;
+            border-radius: $radius;
+            border: 1px dashed var(--gx-neutral-400);
+            transition:
+                background-color 0.2s,
+                border-color 0.2s;
+
+            &.drop-active {
+                background-color: var(--gx-blue-600);
+                border: 1px solid var(--gx-blue-300);
+            }
+        }
+    }
+
+    // Footer submit menempel di bawah halaman
+    .wp-bottom-footer {
+        position: fixed;
+        bottom: 0;
+        left: $sidebar-width;
+        right: 0;
+        z-index: 999;
+        height: $footer-submit-height;
+        display: flex;
+        align-items: center;
+        background-color: var(--gx-white-mood-theme);
+        box-shadow: 0 -5px 6px 0 #a1a1a11f;
+        transition: left var(--gx-time-transition);
+    }
+
+    .box-search-selected {
+        width: 100%;
+        padding: 0.8rem 0;
+        border: 1px solid var(--gx-input-border-color);
+        border-radius: 10px;
+        background-color: var(--gx-white-mood-theme);
+        box-shadow: 1px 2px 2px 0 #00000014;
+    }
+
+    .list-selected li {
+        padding: 0.625rem 0.5rem;
+
+        &:hover {
+            background-color: var(--gx-neutral-500);
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Port gx-core-theme 1.2.8 (Tahap 6.3): kelas yang dipakai aplikasi
+// -----------------------------------------------------------------------------
+
+@layer custom {
+    // Date Picker Required
+    .input-datepicker-ref {
+        position: absolute;
+        bottom: -2px;
+        height: 0;
+        width: 100%;
+        border: 0;
+        color: transparent;
+        background-color: transparent;
+
+        &:focus,
+        &:focus-visible {
+            outline: none;
+
+            + .focus-required {
+                border: 1px solid var(--gx-neutral-200);
+            }
+        }
+    }
+}

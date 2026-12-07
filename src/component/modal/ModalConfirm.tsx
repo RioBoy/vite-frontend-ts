@@ -28,15 +28,13 @@ const ModalConfirm: FC<ModalConfirmProps> = ({
             id={id}
             width={width}
             isScrollable={isScrollable}
-            isHideClose
-            isCentered
-            isRemoveConfirm>
+            isHideClose>
             <div
                 className={joinClassNameHelper(
                     'row',
                     isMDRemove ? 'mb-2' : 'mb-3',
                 )}>
-                <div className="col-md-12 text-center">
+                <div className="md:col-12 text-center">
                     {dataIcon || ''}
 
                     {isMDRemove ? (
@@ -50,7 +48,7 @@ const ModalConfirm: FC<ModalConfirmProps> = ({
             </div>
 
             <div className="row">
-                <div className="col-md-12 text-center">
+                <div className="md:col-12 text-center">
                     <BtnPrimary
                         isOutline={isOutlineCancel}
                         disabled={isLoading}

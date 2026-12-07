@@ -14,7 +14,7 @@ const FooterSubmit: FC<FooterSubmitProps> = (props) => {
         isHideSubmit = false,
         position = 'right',
         contentColumnLeft = null,
-        classNameColumnRight = 'col-md',
+        classNameColumnRight = 'md:col',
 
         customContentRight = null,
 

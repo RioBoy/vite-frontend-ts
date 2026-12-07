@@ -23,8 +23,8 @@ const CardCoverageDetail: FC<CardCoverageDetailProps> = ({
                 <HorizontalLoopDataLogic
                     isLastMarginBottom
                     config={{
-                        titleColumn: 'col-md-5',
-                        contentColumn: 'col-md-7',
+                        titleColumn: 'md:col-5',
+                        contentColumn: 'md:col-7',
                     }}
                     list={[
                         objectListDetail(

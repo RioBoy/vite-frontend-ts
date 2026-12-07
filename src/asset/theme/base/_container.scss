@@ -1,0 +1,70 @@
+// =============================================================================
+// GX Core Theme - Container halaman
+// Sumber: gx-core-theme `base/_container.scss`
+// Struktur: .page-container > .page-content-wrapper > .content > .container-fluid
+// =============================================================================
+
+@use 'bootstrap/scss/layout/breakpoints' as *;
+@use 'variable' as *;
+
+@layer custom {
+    body {
+        position: relative;
+        min-height: 100vh;
+        width: 100%;
+        overflow-x: hidden;
+        background-color: var(--bg-body);
+        transition: background-color var(--gx-time-transition);
+    }
+
+    .page-container {
+        width: 100%;
+        height: 100%;
+
+        .page-content-wrapper {
+            min-height: 100%;
+            position: relative;
+
+            .content {
+                z-index: 10;
+                min-height: 100vh;
+                padding-top: calc(#{$navbar-height} + 30px);
+                padding-bottom: 69px;
+                padding-left: $sidebar-width;
+                transition: padding-left var(--gx-time-transition);
+            }
+        }
+
+        &.body-wp-small .page-content-wrapper .content {
+            padding-left: $sidebar-width-small;
+        }
+    }
+
+    @include media-breakpoint-up(lg) {
+        .container-fluid {
+            padding-left: 24px;
+            padding-right: 24px;
+            position: relative;
+        }
+    }
+
+    // Tablet: sidebar selalu mode kecil
+    @include media-breakpoint-between(md, xl) {
+        .page-container .page-content-wrapper .content {
+            padding-left: $sidebar-width-small;
+        }
+
+        .container-fluid {
+            padding-left: 30px;
+            padding-right: 30px;
+        }
+    }
+
+    // Mobile: sidebar tersembunyi
+    @include media-breakpoint-down(md) {
+        .page-container .page-content-wrapper .content,
+        .page-container.body-wp-small .page-content-wrapper .content {
+            padding-left: 0;
+        }
+    }
+}

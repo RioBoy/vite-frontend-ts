@@ -41,7 +41,7 @@ export const NotAvailable: FC<NotAvailableProps> = ({
 
     return (
         <div className={joinClassNameHelper('row', className)}>
-            <div className="col-md-12 text-center">
+            <div className="md:col-12 text-center">
                 {isCard ? (
                     <Card>
                         <UIMessage />
@@ -92,7 +92,7 @@ export const TextIconLoading: FC<TextIconLoadingProps> = ({
 }) => {
     return isAction ? (
         <>
-            <div className="spinner-border spinner-border-sm" role="status">
+            <div className="spinner-border spinner-sm" role="status">
                 <span className="visually-hidden">Loading...</span>
             </div>{' '}
             {name}
@@ -122,7 +122,7 @@ export const NotAvailableWithLink: FC<NotAvailableWithLinkProps> = ({
     action = {
         handleAdd: () => {},
     },
-    classNameBtn = 'btn-primary',
+    classNameBtn = 'btn-solid theme-primary',
     isAdd = true,
 }) => (
     <div className="w-100 text-center py-4">

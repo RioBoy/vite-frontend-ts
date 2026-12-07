@@ -35,7 +35,7 @@ export const KALIMANTAN_LEAD_STATUS: string = 'Kalimantan'
 export const leadStatusProbability: Record<number, ObjStatusStyle> = {
     [CANCEL_LEAD_PROBABILITY_LABEL]: objectStatusStyle('status-red-500'),
     [CONVERTED_LEAD_PROBABILITY_LABEL]: objectStatusStyle(
-        'text-white status-green-500',
+        'text-white-full status-green-500',
     ),
     [PENDING_LEAD_PROBABILITY_LABEL]: objectStatusStyle('status-yellow-500'),
 }
@@ -48,7 +48,7 @@ export const leadStatusStyle: Record<number, ObjStatusStyle> = {
     [QUALIFIED_LEAD_STATUS_LABEL]: objectStatusStyle('status-green-600'),
     [NI_LEAD_STATUS_LABEL]: objectStatusStyle('status-orange-800'),
     [OUT_COVER_LEAD_STATUS_LABEL]: objectStatusStyle(
-        'text-white status-red-400',
+        'text-white-full status-red-400',
     ),
     [NOT_RESPONSE_LEAD_STATUS_LABEL]: objectStatusStyle('status-pink-800'),
     [PENDING_LEAD_STATUS_LABEL]: objectStatusStyle('status-yellow-500'),

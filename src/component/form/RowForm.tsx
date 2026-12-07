@@ -8,16 +8,16 @@ const RowForm: FC<RowFormProps> = ({
     children,
     className = '',
     classNameLabel = '',
-    classNameColumnLabel = 'col-md-3 col-lg-2',
-    classNameColumnChild = 'col-md-6 col-lg-5',
+    classNameColumnLabel = 'md:col-3 lg:col-2',
+    classNameColumnChild = 'md:col-6 lg:col-5',
     secondLabel = '',
     isRequired = false,
 }) => {
     return (
-        <div className={joinClassNameHelper('row mb-1 mb-md-3', className)}>
+        <div className={joinClassNameHelper('row mb-1 md:mb-3', className)}>
             <div
                 className={joinClassNameHelper(
-                    'mb-2 mb-md-0',
+                    'mb-2 md:mb-0',
                     classNameColumnLabel,
                 )}>
                 <label

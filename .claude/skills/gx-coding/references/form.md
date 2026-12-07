@@ -41,7 +41,7 @@ return (
             formRequest={formRequest}
             actions={{ change: nestedForm._handleChange }}>
             <div className="row">
-                <div className="col-md-6">
+                <div className="md:col-6">
                     <FormInput
                         label="Name"
                         name="name"
@@ -49,14 +49,14 @@ return (
                         required
                     />
                 </div>
-                <div className="col-md-6">
+                <div className="md:col-6">
                     <SelectOptionBranchOffice
                         label="Branch Office"
                         name="companyOfficeId"
                         isUseHook
                     />
                 </div>
-                <div className="col-md-12">
+                <div className="md:col-12">
                     <FormTextArea label="Description" name="description" />
                 </div>
             </div>

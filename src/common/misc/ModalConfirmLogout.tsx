@@ -50,7 +50,7 @@ const ModalConfirmLogout: FC<ModalConfirmLogoutProps> = ({
     return (
         <ModalMiddle id={MDLogout} width={500} isHideClose>
             <div className="row mb-2">
-                <div className="col-md-12">
+                <div className="md:col-12">
                     <h5 className="text-center fw-400 mb-0">
                         Are you sure to logout? <br />
                         <span className="fs-14 text-neutral-400 d-block mt-2">
@@ -78,7 +78,7 @@ const ModalConfirmLogout: FC<ModalConfirmLogoutProps> = ({
                         Continue
                         {isLoading ? (
                             <div
-                                className="spinner-border spinner-border-sm"
+                                className="spinner-border spinner-sm"
                                 role="status">
                                 <span className="visually-hidden">
                                     Loading...

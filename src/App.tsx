@@ -1,9 +1,5 @@
 import { lazy } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
-
-// Style Theme
-import '@/asset/theme/theme-config.scss'
-
 import Page404Layout from '@/component/layout/Page404.layout'
 import SuspenseLayout from '@/component/layout/Suspense.layout'
 import MainLayoutWrap from '@/component/wrapping/MainLayout.wrap'
@@ -31,6 +27,9 @@ const ExampleOpenStreetMapPage = lazy(
 )
 const ExampleCoverageAreaOsmPage = lazy(
     () => import('@/page/example/coverageAreaOsm/ExampleCoverageAreaOsm.page'),
+)
+const ExampleThemePreviewPage = lazy(
+    () => import('@/page/example/themePreview/ExampleThemePreview.page'),
 )
 
 const App = () => {
@@ -109,6 +108,19 @@ const App = () => {
                                 titleNavbar="Coverage Area (OSM)"
                                 isCheckPermission={false}>
                                 <ExampleCoverageAreaOsmPage />
+                            </SuspenseLayout>
+                        }
+                    />
+
+                    <Route
+                        path={actionRemoveBaseURLHelper(
+                            examplePath.themePreview.main,
+                        )}
+                        element={
+                            <SuspenseLayout
+                                titleNavbar="Theme Preview"
+                                isCheckPermission={false}>
+                                <ExampleThemePreviewPage />
                             </SuspenseLayout>
                         }
                     />

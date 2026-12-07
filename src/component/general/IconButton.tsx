@@ -84,7 +84,7 @@ export const IconBtnCopy: FC<IconButtonBaseProps> = ({
     return (
         <button
             className={joinClassNameHelper(
-                'hover-opacity-75 ms-2 circular avatar-24 d-flex align-items-center justify-content-center bg-neutral-200 text-white border-0',
+                'hover-opacity-75 ms-2 circular avatar-24 d-flex align-items-center justify-content-center bg-neutral-200 text-white-full border-0',
                 className,
             )}
             title="Copy"

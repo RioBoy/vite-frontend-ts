@@ -25,17 +25,22 @@ const SelectOption: FC<SelectOptionProps> = (props) => {
 
     const myId = id || 'select-option-search-' + name
     const colourStyles = {
-        control: (styles, { isFocused }) => {
+        // Warna lewat token --gx-* agar ikut dark mode: style react-select
+        // (emotion) berada di luar cascade layer, jadi tidak bisa ditimpa SCSS.
+        control: (styles, { isFocused, isDisabled }) => {
             return {
                 ...styles,
+                backgroundColor: isDisabled
+                    ? 'var(--gx-gray-100)'
+                    : 'var(--gx-white-mood-theme)',
                 borderColor: !isFocused
                     ? 'var(--gx-input-border-color)'
                     : 'var(--gx-input-border-color)',
                 borderWidth: '1px',
-                boxShadow: !isFocused ? '' : '0 0 0 1px var(--bs-body-color)',
+                boxShadow: !isFocused ? '' : '0 0 0 1px var(--gx-body-color)',
                 ':hover': {
                     borderColor: !isFocused
-                        ? 'var(--bs-tint-300)'
+                        ? 'var(--gx-tint-300)'
                         : 'var(--gx-input-border-color)',
                     borderWidth: '1px',
                 },
@@ -46,31 +51,49 @@ const SelectOption: FC<SelectOptionProps> = (props) => {
             return {
                 ...styles,
                 backgroundColor: isFocused
-                    ? 'var(--bs-tint-300)'
-                    : 'var(--bs-white-mood-theme)',
-                color: isFocused ? 'var(--bs-black)' : 'var(--bs-neutral-100)',
+                    ? 'var(--gx-tint-300)'
+                    : 'var(--gx-white-mood-theme)',
+                color: isFocused
+                    ? 'var(--gx-black-100)'
+                    : 'var(--gx-neutral-100)',
 
                 ':hover': {
-                    backgroundColor: 'var(--bs-tint-300)',
-                    color: 'var(--bs-black)',
+                    backgroundColor: 'var(--gx-tint-300)',
+                    color: 'var(--gx-black-100)',
                 },
             }
         },
         singleValue: (styles, { data }) => {
             return {
                 ...styles,
-                color: 'var(--bs-neutral-200)',
+                color: 'var(--gx-neutral-200)',
             }
         },
         input: (styles) => {
             return {
                 ...styles,
-                color: 'var(--bs-neutral-200)',
+                color: 'var(--gx-neutral-200)',
             }
         },
+        placeholder: (styles) => ({
+            ...styles,
+            color: 'var(--gx-neutral-400)',
+        }),
+        multiValue: (styles) => ({
+            ...styles,
+            backgroundColor: 'var(--gx-base-border-mood-theme)',
+        }),
+        multiValueLabel: (styles) => ({
+            ...styles,
+            color: 'var(--gx-neutral-200)',
+        }),
+        indicatorSeparator: (styles) => ({
+            ...styles,
+            backgroundColor: 'var(--gx-input-border-color)',
+        }),
         menu: (baseStyles, state) => ({
             ...baseStyles,
-            backgroundColor: 'var(--bs-white-mood-theme)',
+            backgroundColor: 'var(--gx-white-mood-theme)',
             borderRadius: '8px',
             zIndex: '1055',
         }),

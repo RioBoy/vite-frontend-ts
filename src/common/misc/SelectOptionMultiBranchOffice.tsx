@@ -50,7 +50,6 @@ const SelectOptionMultiBranchOffice: FC<SelectOptionMultiBranchOfficeProps> = (
                     id="checkedAllBranch"
                     label="Select All Branch"
                     defaultChecked={isCheckedAll}
-                    isDefault
                     change={() => actions.checkedAll(currentList)}
                     className={!isEmpty(branchOffices) ? 'mb-0' : 'mb-3'}
                     classNameLabel="cursor-pointer"
@@ -63,7 +62,7 @@ const SelectOptionMultiBranchOffice: FC<SelectOptionMultiBranchOfficeProps> = (
             {branchOffices.length ? (
                 <div className="row max-h-dropdown-180 my-4">
                     {branchOffices.map((vm, idxBranch) => (
-                        <div className="col-md-12" key={idxBranch}>
+                        <div className="md:col-12" key={idxBranch}>
                             <div className="border-bottom border-dashed b-rad-4 p-2">
                                 <div className="d-flex">
                                     <div className="w-75">

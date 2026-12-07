@@ -86,7 +86,7 @@ const ExampleCoverageAreaOsmPage = () => {
             </div>
 
             <div className="row">
-                <div className="col-lg-4 mb-3 mb-lg-0">
+                <div className="lg:col-4 mb-3 lg:mb-0">
                     <CardCoverageDetail
                         detail={detail}
                         address={location.address}
@@ -95,7 +95,7 @@ const ExampleCoverageAreaOsmPage = () => {
                     />
                 </div>
 
-                <div className="col-lg-8">
+                <div className="lg:col-8">
                     <Card title="Map">
                         <OpenStreetMapLogic
                             lat={location.lat}

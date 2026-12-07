@@ -1,0 +1,29 @@
+// =============================================================================
+// GX Core Theme - Pagination
+// Sumber: gx-core-theme `base/_pagination.scss`
+// =============================================================================
+
+@layer custom {
+    .pagination {
+        .page-link {
+            margin: 3px;
+            padding: 2px 8px;
+            border: 0;
+            border-radius: 6px;
+            background-color: var(--gx-neutral-500);
+            color: var(--gx-neutral-100);
+            cursor: pointer;
+
+            &:hover {
+                background-color: var(--gx-tint-300);
+                color: var(--gx-black-100);
+            }
+        }
+
+        .page-item.active .page-link,
+        .page-link.active {
+            background-color: var(--gx-primary-brand);
+            color: var(--gx-black-100);
+        }
+    }
+}

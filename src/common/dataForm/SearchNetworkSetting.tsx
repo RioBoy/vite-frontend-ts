@@ -1,7 +1,6 @@
 import { useState, useEffect, useId, FC } from 'react'
 import { isEmpty } from 'lodash'
 import { AsyncTypeahead } from 'react-bootstrap-typeahead'
-import 'react-bootstrap-typeahead/css/Typeahead.css'
 import { useHookContextForm } from '@/context/Form.context'
 import { listNetworkSetting } from '@/service/api/network/network.api'
 import { checkBooleanFormRequest } from '@/helper/condition.helper'

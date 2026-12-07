@@ -9,19 +9,19 @@ const AuthLayout = (props: any) => {
         <>
             <div className="login-wrapper vh-100">
                 <div className="row h-100">
-                    <div className="col-md-6 col-lg-5 wp-auth flex-wrap d-flex h-100">
+                    <div className="md:col-6 lg:col-5 wp-auth flex-wrap d-flex h-100">
                         {props.children}
 
                         <FooterBranding />
                     </div>
 
-                    <div className="col-md-6 col-lg-7 position-relative p-3 ps-0">
+                    <div className="md:col-6 lg:col-7 position-relative p-3 ps-0">
                         <div
                             className={joinClassNameHelper(
-                                'w-100 h-100 b-rad-12 d-md-flex align-items-end d-none',
+                                'w-100 h-100 b-rad-12 md:d-flex align-items-end d-none',
                                 classBackground,
                             )}>
-                            <div className="w-100 text-white">
+                            <div className="w-100 text-white-full">
                                 <h3 className="fw-400 mb-5">
                                     "Without hard work, nothing grows but
                                     weeds."

@@ -1,209 +1,120 @@
-// Function to determine if a color is light or dark
-@function is-color-dark($passColor) {
-   //  // Convert color to HSL
-   //  $conditionHsl: hsl($passColor);
-   //
-   //    // Calculate luminance
-   //  $resultLuminance: nth($conditionHsl, 3);
-   //
-   //  // Determine if the color is dark
-   //@return $resultLuminance < 50%;
+// =============================================================================
+// Warna status semantic (badge/status dari API)
+// -----------------------------------------------------------------------------
+// Menghasilkan `.status-<warna>-<n>` (background + teks kontras),
+// `.color-status-<warna>-<n>` (teks) dan `.bg-status-<warna>-<n>` (background).
+// =============================================================================
 
-   // Extract RGB values
-   $red: red($passColor);
-   $green: green($passColor);
-   $blue: blue($passColor);
+@use 'sass:color';
 
-   // Calculate relative luminance
-   $luminance: 0.299 * $red + 0.587 * $green + 0.114 * $blue;
-
-   // Determine if the color is dark
-   @return $luminance < 128; // Adjust this threshold as needed
+// Terang/gelap berdasarkan luminance relatif (ambang 128).
+@function is-color-dark($value) {
+    $red: color.channel($value, 'red', $space: rgb);
+    $green: color.channel($value, 'green', $space: rgb);
+    $blue: color.channel($value, 'blue', $space: rgb);
+    @return 0.299 * $red + 0.587 * $green + 0.114 * $blue < 128;
 }
 
+$semantic-colors: (
+    'green': (
+        100: #d3fcd1,
+        200: #a4faa7,
+        300: #74f085,
+        400: #50e172,
+        500: #1dce58,
+        600: #15b158,
+        700: #0e9455,
+        800: #09774e,
+        900: #056249,
+    ),
+    'blue': (
+        100: #d2e8ff,
+        200: #a5ceff,
+        300: #78b0ff,
+        400: #5797ff,
+        500: #1f6dff,
+        600: #1654db,
+        700: #0f3eb7,
+        800: #092b93,
+        900: #051d7a,
+    ),
+    'yellow': (
+        100: #fcfbca,
+        200: #fef8a7,
+        300: #fdf37b,
+        400: #fbed5a,
+        500: #f9e425,
+        600: #d6c11b,
+        700: #b3a012,
+        800: #907f0b,
+        900: #776707,
+    ),
+    'red': (
+        100: #fde0d0,
+        200: #fcbaa2,
+        300: #f78a73,
+        400: #f05e50,
+        500: #e71a1a,
+        600: #c61322,
+        700: #a60d27,
+        800: #850828,
+        900: #6e0429,
+    ),
+    'purple': (
+        100: #fed2f7,
+        200: #fea6f5,
+        300: #fc79fa,
+        400: #f058fa,
+        500: #d922f7,
+        600: #ab18d4,
+        700: #8211b1,
+        800: #5d0a8f,
+        900: #430676,
+    ),
+    'pink': (
+        100: #fed2db,
+        200: #fea6c1,
+        300: #fc79ae,
+        400: #fa58a9,
+        500: #f722a2,
+        600: #d4189c,
+        700: #b11191,
+        800: #8f0a81,
+        900: #760676,
+    ),
+    'orange': (
+        100: #fef0d2,
+        200: #fedea6,
+        300: #fcc679,
+        400: #faae58,
+        500: #f78822,
+        600: #d46818,
+        700: #b14d11,
+        800: #8f350a,
+        900: #762406,
+    ),
+);
+
 @mixin semanticColor {
-   // SEMANTIC GREEN
-   $semantic-greens: (
-      100: #d3fcd1,
-      200: #a4faa7,
-      300: #74f085,
-      400: #50e172,
-      500: #1dce58,
-      600: #15b158,
-      700: #0e9455,
-      800: #09774e,
-      900: #056249,
-   );
+    @each $name, $shades in $semantic-colors {
+        @each $key, $value in $shades {
+            $text: #000;
+            @if is-color-dark($value) {
+                $text: #fff;
+            }
 
-   // SEMANTIC BLUE
-   $semantic-blues: (
-      100: #d2e8ff,
-      200: #a5ceff,
-      300: #78b0ff,
-      400: #5797ff,
-      500: #1f6dff,
-      600: #1654db,
-      700: #0f3eb7,
-      800: #092b93,
-      900: #051d7a,
-   );
+            .status-#{$name}-#{$key} {
+                background-color: $value;
+                color: $text;
+            }
 
-   // SEMANTIC WARNING
-   $semantic-yellows: (
-      100: #fcfbca,
-      200: #fef8a7,
-      300: #fdf37b,
-      400: #fbed5a,
-      500: #f9e425,
-      600: #d6c11b,
-      700: #b3a012,
-      800: #907f0b,
-      900: #776707,
-   );
+            .color-status-#{$name}-#{$key} {
+                color: $value;
+            }
 
-   // SEMANTIC DANGER
-   $semantic-reds: (
-      100: #fde0d0,
-      200: #fcbaa2,
-      300: #f78a73,
-      400: #f05e50,
-      500: #e71a1a,
-      600: #c61322,
-      700: #a60d27,
-      800: #850828,
-      900: #6e0429,
-   );
-
-   // SEMANTIC PURPLE
-   $semantic-purples: (
-      100: #fed2f7,
-      200: #fea6f5,
-      300: #fc79fa,
-      400: #f058fa,
-      500: #d922f7,
-      600: #ab18d4,
-      700: #8211b1,
-      800: #5d0a8f,
-      900: #430676,
-   );
-
-   // SEMANTIC PINK
-   $semantic-pinks: (
-      100: #fed2db,
-      200: #fea6c1,
-      300: #fc79ae,
-      400: #fa58a9,
-      500: #f722a2,
-      600: #d4189c,
-      700: #b11191,
-      800: #8f0a81,
-      900: #760676,
-   );
-
-   // SEMANTIC ORANGE
-   $semantic-oranges: (
-      100: #fef0d2,
-      200: #fedea6,
-      300: #fcc679,
-      400: #faae58,
-      500: #f78822,
-      600: #d46818,
-      700: #b14d11,
-      800: #8f350a,
-      900: #762406,
-   );
-
-   // =========================================================
-   // GENERATE COLORS STATUS
-
-   @each $key, $value in $semantic-greens {
-      .status-green-#{$key} {
-         background-color: $value;
-         color: if(is-color-dark($value), #fff, #000);
-      }
-      .color-status-green-#{$key} {
-         color: $value;
-      }
-      .bg-status-green-#{$key} {
-         background-color: $value;
-      }
-   }
-
-   @each $key, $value in $semantic-blues {
-      .status-blue-#{$key} {
-         background-color: $value;
-         color: if(is-color-dark($value), #fff, #000);
-      }
-      .color-status-blue-#{$key} {
-         color: $value;
-      }
-      .bg-status-blue-#{$key} {
-         background-color: $value;
-      }
-   }
-
-   @each $key, $value in $semantic-yellows {
-      .status-yellow-#{$key} {
-         background-color: $value;
-         color: if(is-color-dark($value), #fff, #000);
-      }
-      .color-status-yellow-#{$key} {
-         color: $value;
-      }
-      .bg-status-yellow-#{$key} {
-         background-color: $value;
-      }
-   }
-
-   @each $key, $value in $semantic-reds {
-      .status-red-#{$key} {
-         background-color: $value;
-         color: if(is-color-dark($value), #fff, #000);
-      }
-      .color-status-red-#{$key} {
-         color: $value;
-      }
-      .bg-status-red-#{$key} {
-         background-color: $value;
-      }
-   }
-
-   @each $key, $value in $semantic-purples {
-      .status-purple-#{$key} {
-         background-color: $value;
-         color: if(is-color-dark($value), #fff, #000);
-      }
-      .color-status-purple-#{$key} {
-         color: $value;
-      }
-      .bg-status-purple-#{$key} {
-         background-color: $value;
-      }
-   }
-
-   @each $key, $value in $semantic-pinks {
-      .status-pink-#{$key} {
-         background-color: $value;
-         color: if(is-color-dark($value), #fff, #000);
-      }
-      .color-status-pink-#{$key} {
-         color: $value;
-      }
-      .bg-status-pink-#{$key} {
-         background-color: $value;
-      }
-   }
-
-   @each $key, $value in $semantic-oranges {
-      .status-orange-#{$key} {
-         background-color: $value;
-         color: if(is-color-dark($value), #fff, #000);
-      }
-      .color-status-orange-#{$key} {
-         color: $value;
-      }
-      .bg-status-orange-#{$key} {
-         background-color: $value;
-      }
-   }
+            .bg-status-#{$name}-#{$key} {
+                background-color: $value;
+            }
+        }
+    }
 }

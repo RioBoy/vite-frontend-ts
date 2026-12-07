@@ -28,7 +28,7 @@ const CardListData: FC<CardListDataProps> = ({
                 <div
                     className={joinClassNameHelper(
                         'row',
-                        isUseDefaultMarginElAction ? 'mb-4 mb-md-0' : '',
+                        isUseDefaultMarginElAction ? 'mb-4 md:mb-0' : '',
                         classNameElementAction,
                     )}>
                     {title ? (

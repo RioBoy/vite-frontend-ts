@@ -52,14 +52,11 @@ const FormRadioButton: FC<FormRadioButtonProps> = (props) => {
     return (
         <div
             className={joinClassNameHelper(
-                'form-check form-check-input-tint-300',
+                'd-flex align-items-center gap-2',
                 className,
             )}>
             <input
-                className={joinClassNameHelper(
-                    'form-check-input',
-                    classNameRadio,
-                )}
+                className={joinClassNameHelper('radio', classNameRadio)}
                 type="radio"
                 name={props.aliasName || props.name}
                 value={props.defaultValue}
@@ -70,9 +67,7 @@ const FormRadioButton: FC<FormRadioButtonProps> = (props) => {
                 disabled={disabled}
                 readOnly={readOnly}
             />
-            <label className="form-check-label" htmlFor={dataId}>
-                {label}
-            </label>
+            <label htmlFor={dataId}>{label}</label>
         </div>
     )
 }

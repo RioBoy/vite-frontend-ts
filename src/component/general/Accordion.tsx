@@ -41,7 +41,7 @@ export const AccordionItem: FC<AccordionItemProps> = ({
                 )}
                 data-bs-toggle="collapse"
                 data-bs-target={`#${idItem}`}>
-                <div className="col-md">
+                <div className="md:col">
                     {customTitle ? (
                         customTitle
                     ) : (
@@ -49,7 +49,7 @@ export const AccordionItem: FC<AccordionItemProps> = ({
                     )}
                 </div>
 
-                <div className="col-md-auto">
+                <div className="md:col-auto">
                     {icon ? (
                         icon
                     ) : (
@@ -64,10 +64,7 @@ export const AccordionItem: FC<AccordionItemProps> = ({
             <div
                 id={idItem}
                 data-bs-parent={idParent && `#${idParent}`}
-                className={joinClassNameHelper(
-                    'accordion-collapse collapse',
-                    `${show && 'show'}`,
-                )}>
+                className={joinClassNameHelper('collapse', { show })}>
                 <div
                     className={joinClassNameHelper(
                         'accordion-body',

@@ -97,7 +97,7 @@ Kategori sinkron dijelaskan di skill `sync-boilerplate` (A = ambil dari boilerpl
 
 ### `sync-boilerplate`
 
-[`SKILL.md`](../.claude/skills/sync-boilerplate/SKILL.md) berisi kategori file A–E dan langkah sinkron. `references/migrate-*.md` dipakai sekali untuk project dengan struktur lama (aturan di `docs/`, rule di `.claude/rules/`, atau template di `docs/specs/_template/`).
+[`SKILL.md`](../.claude/skills/sync-boilerplate/SKILL.md) berisi kategori file A–E dan langkah sinkron. `references/migrate-*.md` dipakai sekali untuk project dengan struktur lama (aturan di `docs/`, rule di `.claude/rules/`, atau template di `docs/specs/_template/`). `references/migrate-stack-upgrade.md` memandu migrasi kode project yang masih React 18 / `react-router-dom` / Vite 5 / Bootstrap 5 ke stack boilerplate sekarang; ditawarkan di langkah 2, dikerjakan terpisah setelah user setuju.
 
 ### `adopt-existing`
 
@@ -143,7 +143,7 @@ Setujui dialog hanya untuk perbaikan yang diminta langsung atau placeholder; sel
 
 ## Checker Standar
 
-[`check-standard.mjs`](../check-standard.mjs) di root project memindai `src/` untuk pelanggaran aturan `core.md` dan `gx-coding` yang **bisa dideteksi mekanis**, mirip `make structure` di BE. Tanpa dependency (Node sesuai `.nvmrc`).
+[`check-standard.mjs`](../check-standard.mjs) di root project memindai `src/` (kode `.ts`/`.tsx`; stylesheet `.scss`/`.css` hanya untuk GX18) untuk pelanggaran aturan `core.md` dan `gx-coding` yang **bisa dideteksi mekanis**, mirip `make structure` di BE. Tanpa dependency (Node sesuai `.nvmrc`).
 
 Aturan yang butuh penilaian tetap diaudit lewat skill `gx-coding`: pemilihan wadah dan komponen, susunan halaman, komponen di dalam komponen, dan mutasi data store.
 
@@ -168,25 +168,26 @@ Total: 1 error, 1 warning, 1 dikecualikan (GX10: 1) · 120 file dipindai
 
 ### Aturan
 
-| Kode | Aturan                                                                                                                                                                     | Sumber                                                    | Tingkat |
-| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------- |
-| GX01 | Tanpa `useCallback`, `useMemo`, `memo`                                                                                                                                     | `core.md` Larangan                                        | error   |
-| GX02 | Tanpa `eslint-disable` untuk `react-hooks/exhaustive-deps`, atau tanpa nama rule                                                                                           | `core.md` Larangan                                        | error   |
-| GX03 | Tanpa inline style objek (`style={{`, `otherStyle={{`); `otherStyle={backgroundColorAndColor<Nama>(...)}` boleh                                                            | `core.md` Larangan                                        | error   |
-| GX04 | `import.meta.env` hanya di `config/env.config.ts` (dan `helper/base/pathFile.helper.ts`)                                                                                   | `core.md` Larangan                                        | error   |
-| GX05 | Import lokal (`./`, `../`, `@/`) tanpa ekstensi `.ts`/`.tsx`/`.js`                                                                                                         | `coding-standard.md` Import                               | error   |
-| GX06 | lodash diimpor per fungsi, bukan `import _ from 'lodash'`                                                                                                                  | `coding-standard.md` Import                               | error   |
-| GX07 | Maksimal 2 `useEffect` per komponen/hook tingkat atas                                                                                                                      | `coding-standard.md` useEffect                            | error   |
-| GX08 | File di `page/<fitur>/` tidak mengimpor dari `page/<fitur-lain>/`                                                                                                          | `core.md` Larangan                                        | error   |
-| GX09 | Tidak memakai `isEmpty(actions.x)` untuk mengecek function (`actions.other` adalah objek, boleh)                                                                           | `coding-standard.md` Komponen                             | error   |
-| GX10 | Penamaan file: `*.type.ts`, `*.param.ts`, `*.path.ts`, `*.context.tsx`, `use*.hook.ts`, `use*.store.ts`, komponen `*Page` di `*.page.tsx`; folder `param/` bukan `params/` | `coding-standard.md` Penamaan File                        | error   |
-| GX11 | Prop class berawalan `className` (kecuali prop library `buttonClass`, `inputClass`, `popupClassName`)                                                                      | `coding-standard.md` Props                                | warning |
-| GX12 | Nama lama dari `docs/legacy-names.md` (identifier dan nama file)                                                                                                           | `docs/legacy-names.md`                                    | error   |
-| GX13 | Komponen di `page/`/`common/` dengan `useState` + `useEffect` + impor `service/api` (fetch manual)                                                                         | `core.md`, `composition.md` §5                            | warning |
-| GX14 | Render kondisional `{cond && <Jsx />}`; pakai ternary `: null`                                                                                                             | `core.md` Pola penulisan                                  | warning |
-| GX15 | `<button>` atau `<p onClick>` mentah di `page/`                                                                                                                            | `composition.md` §5                                       | warning |
-| GX16 | File di `common/`, `component/`, `config/`, `context/`, `helper/`, `hook/`, `param/`, `service/`, `store/`, `type/` tidak mengimpor dari `page/`                           | `core.md` Larangan, `folder-structure.md` Arah dependensi | warning |
-| GX17 | Ikon `iconsax-react` dirender lewat `<IconBase icon={Nama} />`, bukan `<Nama />` langsung (React 19)                                                                       | `coding-standard.md` Icon                                 | error   |
+| Kode | Aturan                                                                                                                                                                                                       | Sumber                                                      | Tingkat |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- | ------- |
+| GX01 | Tanpa `useCallback`, `useMemo`, `memo`                                                                                                                                                                       | `core.md` Larangan                                          | error   |
+| GX02 | Tanpa `eslint-disable` untuk `react-hooks/exhaustive-deps`, atau tanpa nama rule                                                                                                                             | `core.md` Larangan                                          | error   |
+| GX03 | Tanpa inline style objek (`style={{`, `otherStyle={{`); `otherStyle={backgroundColorAndColor<Nama>(...)}` boleh                                                                                              | `core.md` Larangan                                          | error   |
+| GX04 | `import.meta.env` hanya di `config/env.config.ts` (dan `helper/base/pathFile.helper.ts`)                                                                                                                     | `core.md` Larangan                                          | error   |
+| GX05 | Import lokal (`./`, `../`, `@/`) tanpa ekstensi `.ts`/`.tsx`/`.js`                                                                                                                                           | `coding-standard.md` Import                                 | error   |
+| GX06 | lodash diimpor per fungsi, bukan `import _ from 'lodash'`                                                                                                                                                    | `coding-standard.md` Import                                 | error   |
+| GX07 | Maksimal 2 `useEffect` per komponen/hook tingkat atas                                                                                                                                                        | `coding-standard.md` useEffect                              | error   |
+| GX08 | File di `page/<fitur>/` tidak mengimpor dari `page/<fitur-lain>/`                                                                                                                                            | `core.md` Larangan                                          | error   |
+| GX09 | Tidak memakai `isEmpty(actions.x)` untuk mengecek function (`actions.other` adalah objek, boleh)                                                                                                             | `coding-standard.md` Komponen                               | error   |
+| GX10 | Penamaan file: `*.type.ts`, `*.param.ts`, `*.path.ts`, `*.context.tsx`, `use*.hook.ts`, `use*.store.ts`, komponen `*Page` di `*.page.tsx`; folder `param/` bukan `params/`                                   | `coding-standard.md` Penamaan File                          | error   |
+| GX11 | Prop class berawalan `className` (kecuali prop library `buttonClass`, `inputClass`, `popupClassName`)                                                                                                        | `coding-standard.md` Props                                  | warning |
+| GX12 | Nama lama dari `docs/legacy-names.md` (identifier dan nama file)                                                                                                                                             | `docs/legacy-names.md`                                      | error   |
+| GX13 | Komponen di `page/`/`common/` dengan `useState` + `useEffect` + impor `service/api` (fetch manual)                                                                                                           | `core.md`, `composition.md` §5                              | warning |
+| GX14 | Render kondisional `{cond && <Jsx />}`; pakai ternary `: null`                                                                                                                                               | `core.md` Pola penulisan                                    | warning |
+| GX15 | `<button>` atau `<p onClick>` mentah di `page/`                                                                                                                                                              | `composition.md` §5                                         | warning |
+| GX16 | File di `common/`, `component/`, `config/`, `context/`, `helper/`, `hook/`, `param/`, `service/`, `store/`, `type/` tidak mengimpor dari `page/`                                                             | `core.md` Larangan, `folder-structure.md` Arah dependensi   | warning |
+| GX17 | Ikon `iconsax-react` dirender lewat `<IconBase icon={Nama} />`, bukan `<Nama />` langsung (React 19)                                                                                                         | `coding-standard.md` Icon                                   | error   |
+| GX18 | Class Bootstrap 5 di string literal (breakpoint sufiks `col-md-6`, `btn-<warna>`, `text-primary`, `modal-*`, `offcanvas-*`, `dropdown-*`, `form-check*`, event `*.bs.modal`) dan `--bs-*` di kode/stylesheet | `docs/theme-bootstrap6.md` §4, `coding-standard.md` Styling | error   |
 
 `warning` dipakai untuk aturan heuristik yang bisa salah deteksi: dilaporkan, tetapi tidak menggagalkan.
 

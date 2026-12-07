@@ -1,15 +1,17 @@
+// Ikon SVG mengikuti `currentColor` (warna teks induknya).
 @mixin svgStyle {
-   svg {
-      &[fill='none'] {
-         fill: currentColor;
-      }
-      &[stroke='currentColor'] {
-         fill: transparent;
-      }
+    svg {
+        &[fill='none'] {
+            fill: currentColor;
+        }
 
-      path[stroke-width] {
-         stroke: currentColor;
-         fill: transparent;
-      }
-   }
+        &[stroke='currentColor'] {
+            fill: transparent;
+        }
+
+        path[stroke-width] {
+            stroke: currentColor;
+            fill: transparent;
+        }
+    }
 }

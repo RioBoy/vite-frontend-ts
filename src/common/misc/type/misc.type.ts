@@ -253,7 +253,6 @@ export interface ModalWithActionFormCRUDLogicProps {
     isNeedAction?: boolean
     isUseDefaultInput?: boolean
     defaultInputNumberOnly?: boolean
-    isCentered?: boolean
     isScrollable?: boolean
     isUseDefaultTitle?: boolean
     defaultInputOtherConfig?: object
@@ -402,7 +401,6 @@ export interface SelectOptionMultiBranchOfficeProps {
 // Modal Preview File Props
 export type ModalPreviewFileProps = {
     id?: string
-    zIndex?: number
     url?: string
     classNameModalDialog?: string
     isImage?: boolean

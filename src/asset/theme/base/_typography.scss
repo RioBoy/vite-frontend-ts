@@ -1,0 +1,139 @@
+// =============================================================================
+// GX Core Theme - Tipografi
+// Sumber: gx-core-theme `base/_typography.scss`
+// =============================================================================
+
+@mixin config-typography(
+    $size,
+    $letter-spacing,
+    $line-height,
+    $font-weight: normal
+) {
+    font-size: $size;
+    letter-spacing: $letter-spacing;
+    line-height: $line-height;
+    font-weight: $font-weight;
+}
+
+@layer custom {
+    body,
+    p,
+    .p {
+        @include config-typography(0.875rem, normal, 1.25rem);
+    }
+
+    .body-16,
+    .paragraph-16 {
+        @include config-typography(1rem, normal, 1.5rem);
+    }
+
+    .leading {
+        @include config-typography(1rem, normal, 1.5rem);
+    }
+
+    .leading-18 {
+        @include config-typography(1.125rem, normal, 1.5rem);
+    }
+
+    .caption {
+        @include config-typography(0.75rem, normal, 0.9375rem);
+    }
+
+    .small-text {
+        @include config-typography(0.75rem, normal, 1.125rem);
+    }
+
+    label,
+    .label {
+        @include config-typography(0.875rem, normal, 1.09375rem);
+    }
+
+    .label-12 {
+        @include config-typography(0.75rem, normal, 1.09375rem);
+    }
+
+    a,
+    .link {
+        @include config-typography(0.875rem, normal, 1.213rem);
+    }
+
+    .a-16,
+    .link-16 {
+        @include config-typography(1rem, normal, 1.213rem);
+    }
+
+    // Heading
+    h6,
+    .h6 {
+        @include config-typography(1rem, 0, 1.25rem, 600);
+    }
+
+    h5,
+    .h5 {
+        @include config-typography(1.25rem, -0.12px, 1.5625rem, 600);
+    }
+
+    h4,
+    .h4 {
+        @include config-typography(1.625rem, -0.2px, 2.03rem, 600);
+    }
+
+    h3,
+    .h3 {
+        @include config-typography(2.125rem, -0.32px, 2.656rem, 600);
+    }
+
+    h2,
+    .h2 {
+        @include config-typography(2.625rem, -0.37px, 3.281rem, 600);
+    }
+
+    h1,
+    .h1 {
+        @include config-typography(3.1875rem, -0.45px, 4.219rem, 600);
+    }
+
+    // Baris teks dua tingkat (judul + keterangan)
+    .text-line-first {
+        font-size: 0.875rem;
+        font-weight: 400;
+        color: var(--gx-neutral-100);
+        padding-bottom: 0.5rem;
+        margin-bottom: 0;
+    }
+
+    .text-line-second {
+        font-size: 0.75rem;
+        font-weight: 400;
+        color: var(--gx-neutral-300);
+        padding-bottom: 0.5rem;
+        margin-bottom: 0;
+    }
+
+    .page-title-head-big {
+        font-size: 2.125rem;
+        margin-bottom: 1.875rem;
+        color: var(--gx-neutral-100);
+    }
+
+    .title-form {
+        margin-bottom: 1.25rem;
+        color: var(--fg-body);
+        font-weight: 500;
+        font-size: 1.25rem;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Port gx-core-theme 1.2.8 (Tahap 6.3): kelas yang dipakai aplikasi
+// -----------------------------------------------------------------------------
+
+@layer custom {
+    .btn-small {
+        @include config-typography(12px, normal, 20px);
+    }
+
+    .normal {
+        font-weight: normal !important;
+    }
+}

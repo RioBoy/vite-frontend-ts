@@ -9,7 +9,7 @@ const PageComingSoonLayout: FC<PageComingSoonProps> = ({
     return (
         <div className={joinClassNameHelper('card border-0 p-4', className)}>
             <div className="row d-flex justify-content-center align-items-center w-100">
-                <div className="col-md-12">
+                <div className="md:col-12">
                     <div
                         className={joinClassNameHelper(
                             'text-center',

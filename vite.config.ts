@@ -18,10 +18,13 @@ export default defineConfig(() => {
                 '~bootstrap-icons': _resolvePath(
                     './node_modules/bootstrap-icons',
                 ),
-                '~gx-core-theme': _resolvePath('./node_modules/gx-core-theme'),
                 '@': _resolvePath('./src'),
             },
             extensions: ['.js', '.ts', '.tsx', '.jsx'],
+            // Satu salinan React untuk semua library (dev pre-bundle dan build).
+            // Library yang memasang React sendiri (mis. react-nestable dengan
+            // React 18) memicu React #525 tanpa ini.
+            dedupe: ['react', 'react-dom'],
         },
         define: {
             __APP_VERSION__: JSON.stringify(process.env.npm_package_version),
@@ -42,15 +45,8 @@ export default defineConfig(() => {
             },
         },
         css: {
-            // Sementara (sampai theme diport ke Bootstrap 6): gx-core-theme berisi
-            // selector tidak valid (`::before.checkbox-primary-brand`) yang ditolak
-            // minifier lightningcss. Rule itu dibuang, sama seperti di browser.
-            lightningcss: {
-                errorRecovery: true,
-            },
             preprocessorOptions: {
                 scss: {
-                    additionalData: '@use "sass:math";',
                     quietDeps: true,
                 },
             },

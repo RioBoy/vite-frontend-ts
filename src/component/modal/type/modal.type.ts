@@ -114,19 +114,14 @@ export type ModalMiddleProps = ModalUIContentProps & {
     isSlideUp?: boolean
     id: string
     isCloseAnywhere?: boolean
-    zIndex?: number | string
-    isCentered?: boolean
     isScrollable?: boolean
     classNameModalDialog?: string
-    styleDialog?: CSSProperties
     width?: number | string
-    isRemoveConfirm?: boolean
 }
 
 // Modal Preview Image
 export interface ModalPreviewImageProps {
     id?: string
-    zIndex?: number | string
     src: string
     children?: ReactNode
     isWithButton?: boolean

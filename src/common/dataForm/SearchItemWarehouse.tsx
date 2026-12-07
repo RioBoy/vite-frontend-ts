@@ -1,7 +1,6 @@
 import { useState, useEffect, useId, FC } from 'react'
 import { isEmpty } from 'lodash'
 import { AsyncTypeahead, Token } from 'react-bootstrap-typeahead'
-import 'react-bootstrap-typeahead/css/Typeahead.css'
 import { useHookContextForm } from '@/context/Form.context'
 import { SearchItemResponse } from '@/type/itemWarehouse.type'
 import { getItemWarehouse } from '@/service/api/inventory/itemWarehouse.api'
@@ -293,7 +292,7 @@ const SearchItemWarehouse: FC<SearchItemWarehouseProps> = (props) => {
                                                     {option?.quantity
                                                         ?.available || '-'}
                                                 </p>
-                                                <p className="fs-12 text-blue-300 mb-2 mb-md-0">
+                                                <p className="fs-12 text-blue-300 mb-2 md:mb-0">
                                                     {option.sellingPriceFormat}
                                                     {option?.unit?.name
                                                         ? ' / ' +

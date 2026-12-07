@@ -35,7 +35,7 @@ const TextMoreLess: FC<TextMoreLessProps> = ({
             {isLong ? (
                 <span
                     onClick={_handleToggle}
-                    className="text-primary cursor-pointer ms-1">
+                    className="fg-primary cursor-pointer ms-1">
                     {expanded ? 'Show less' : 'Show more'}
                 </span>
             ) : null}

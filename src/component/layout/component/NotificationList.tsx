@@ -5,28 +5,24 @@ import IconBase from '@/component/general/IconBase'
 const NotificationList = () => {
     return (
         <>
-            <li
-                className="dropdown me-3 d-sm-block d-none"
-                id="read-notification">
-                <a
-                    href="#"
-                    className="btn btn-link px-0 text-tint-100 dropdown-toggle hide-arrow"
-                    role="button"
+            <li className="me-3 d-none sm:d-block" id="read-notification">
+                <button
+                    type="button"
+                    className="btn-link px-0 text-tint-100 position-relative"
                     id="dropdownMenuNotification"
-                    data-bs-toggle="dropdown"
+                    data-bs-toggle="menu"
+                    data-bs-placement="bottom-end"
                     data-bs-auto-close="outside"
-                    aria-haspopup="true"
-                    aria-expanded="false"
-                    onClick={() => {}}>
+                    aria-expanded="false">
                     <IconBase
                         icon={NotificationIconSax}
                         variant="Bulk"
                         size={24}
                     />
                     <div className="badge header-bell-badge badge-tint-300 badge-new-notification"></div>
-                </a>
+                </button>
                 <div
-                    className="dropdown-menu topbar-dropdown-menu notification-dropdown-menu pt-3 pb-1"
+                    className="menu topbar-dropdown-menu notification-dropdown-menu pt-3 pb-1"
                     id="global-notification"
                     aria-labelledby="dropdownMenuNotification">
                     <h6 className="fw-500 d-flex justify-content-between align-items-center mb-3 px-3">

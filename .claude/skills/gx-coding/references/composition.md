@@ -356,8 +356,8 @@ page/<fitur>/
 ├── FormWrap (handleSubmit = buka review atau submit)
 │   ├── WrapFormContext
 │   │   └── .row
-│   │       ├── .col-md-5  section pendukung (sticky)
-│   │       └── .col-md-7 .wrap-card-space  section utama (Card)
+│   │       ├── .md:col-5  section pendukung (sticky)
+│   │       └── .md:col-7 .wrap-card-space  section utama (Card)
 │   └── FooterSubmit (contentColumnLeft = total, customContentRight = Cancel / Draft / Submit)
 └── CreatePortalLayout
     └── OffCanvasGeneral ringkasan sebelum submit (isUseFooter)
@@ -365,7 +365,7 @@ page/<fitur>/
 
 -   Add dan edit memakai satu `MainForm`; draft memakai flag yang sama (`isEditDraft`), bukan form baru.
 -   Halaman edit baru merender form setelah detail tersedia (lihat [form.md](form.md) bagian Form edit).
--   Pembagian kolom (`col-md-5` / `col-md-7`) hanya jika ada section pendukung; form satu kolom cukup `.wrap-card-space` berisi `Card`.
+-   Pembagian kolom (`md:col-5` / `md:col-7`) hanya jika ada section pendukung; form satu kolom cukup `.wrap-card-space` berisi `Card`.
 
 **Form sederhana (satu card).** Acuan: customer `page/batch-invoice-generator/BatchInvoiceGenerator.page.tsx`.
 
@@ -387,8 +387,8 @@ Dipakai jika detail punya beberapa tab atau aksi sendiri (bagian 1a); detail bia
 <Fitur>Detail.page
 ├── NavBreadcrumb (List → Detail, state pencarian list dibawa)
 ├── .row.align-items-center.justify-content-between.mb-4
-│   ├── .col-md          PageTitle "<Fitur> Detail"
-│   └── .col-12.col-md-auto  [aksi khusus] · Edit · Back
+│   ├── .md:col          PageTitle "<Fitur> Detail"
+│   └── .col-12.md:col-auto  [aksi khusus] · Edit · Back
 ├── LoadingNotAvailable (saat loading / detail kosong)  |  .wrap-card-space
 │                                                          ├── Card  info utama (judul, badge, HorizontalLoopDataLogic + objectListDetail)
 │                                                          └── CardNavTab (opsional, tidak dibungkus card lain)
@@ -415,16 +415,16 @@ const _handleToEdit = () =>
     />
 
     <div className="row align-items-center justify-content-between mb-4">
-        <div className="col-md mb-3 mb-md-0">
+        <div className="md:col mb-3 md:mb-0">
             <PageTitle title="Product Marketing Detail" />
         </div>
-        <div className="col-12 col-md-auto d-md-flex align-items-md-center">
+        <div className="col-12 md:col-auto md:d-flex md:align-items-center">
             {!isEmpty(__detail) && permissionUpdate ? (
-                <BtnInfo className="me-3 mb-3 mb-lg-0" isOutline disabled={__isLoading} handle={_handleToEdit}>
+                <BtnInfo className="me-3 mb-3 lg:mb-0" isOutline disabled={__isLoading} handle={_handleToEdit}>
                     Edit
                 </BtnInfo>
             ) : null}
-            <BtnInfo className="mb-3 mb-lg-0" isOutline disabled={__isLoading} handle={_handleBackToHome}>
+            <BtnInfo className="mb-3 lg:mb-0" isOutline disabled={__isLoading} handle={_handleBackToHome}>
                 Back
             </BtnInfo>
         </div>

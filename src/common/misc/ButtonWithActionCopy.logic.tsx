@@ -78,7 +78,7 @@ const ButtonWithActionCopyLogic: FC<ButtonWithActionCopyLogicProps> = ({
                     <Copy
                         size={18}
                         className={
-                            !isBgDarken ? 'text-neutral-100' : 'text-white'
+                            !isBgDarken ? 'text-neutral-100' : 'text-white-full'
                         }
                     />
                 </button>
@@ -86,7 +86,7 @@ const ButtonWithActionCopyLogic: FC<ButtonWithActionCopyLogicProps> = ({
                 <button
                     className={joinClassNameHelper(
                         'btn',
-                        className || 'btn-primary btn-sm',
+                        className || 'btn-solid theme-primary btn-sm',
                     )}
                     type="button"
                     disabled={isLoading}

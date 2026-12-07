@@ -1,0 +1,224 @@
+// =============================================================================
+// GX Core Theme - Notifikasi (toast)
+// Sumber: gx-core-theme `base/_notifyMessage.scss` (hanya wrapper posisi dan
+// varian `pgn-simple`; bar/circle/flip diport di Tahap 6.3).
+// Markup: .pgn-wrapper[data-position] > .pgn.pgn-simple > .alert.alert-<status>
+// =============================================================================
+
+@layer custom {
+    .pgn-wrapper {
+        position: fixed;
+        z-index: 4000;
+
+        &[data-position$='-left'] {
+            left: 30px;
+        }
+
+        &[data-position$='-right'] {
+            right: 20px;
+        }
+
+        &[data-position^='top-'] {
+            top: 20px;
+        }
+
+        &[data-position^='bottom-'] {
+            bottom: 20px;
+        }
+    }
+
+    .pgn {
+        position: relative;
+        margin: 10px;
+
+        .alert {
+            margin: 0;
+        }
+    }
+
+    .pgn-simple .alert {
+        max-width: 500px;
+        max-height: 250px;
+        padding-top: 13px;
+        padding-bottom: 13px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+        animation: gx-fade-in 0.3s cubic-bezier(0.05, 0.74, 0.27, 0.99) forwards;
+    }
+
+    @keyframes gx-fade-in {
+        0% {
+            opacity: 0;
+        }
+
+        100% {
+            opacity: 1;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Port gx-core-theme 1.2.8 (Tahap 6.3): kelas yang dipakai aplikasi
+// -----------------------------------------------------------------------------
+
+@layer custom {
+    .pgn-bar {
+        overflow: hidden;
+        margin: 0;
+    }
+
+    .pgn-bar .alert {
+        border-radius: 0;
+        padding-top: 13px;
+        padding-bottom: 13px;
+        max-height: 91px;
+    }
+
+    .pgn-wrapper[data-position='top'] .pgn-bar .alert {
+        animation: slideInFromTop 0.5s cubic-bezier(0.05, 0.74, 0.27, 0.99)
+            forwards;
+        -webkit-animation: slideInFromTop 0.5s
+            cubic-bezier(0.05, 0.74, 0.27, 0.99) forwards;
+        transform-origin: top left;
+        -webkit-transform-origin: top left;
+    }
+
+    .pgn-wrapper[data-position='bottom'] .pgn-bar .alert {
+        animation: slideInFromBottom 0.5s cubic-bezier(0.05, 0.74, 0.27, 0.99)
+            forwards;
+        -webkit-animation: slideInFromBottom 0.5s
+            cubic-bezier(0.05, 0.74, 0.27, 0.99) forwards;
+        transform-origin: bottom left;
+        -webkit-transform-origin: bottom left;
+    }
+
+    .pgn-bar .alert span {
+        opacity: 0;
+        animation: fadeIn 0.3s cubic-bezier(0.05, 0.74, 0.27, 0.99) forwards;
+        -webkit-animation: fadeIn 0.3s cubic-bezier(0.05, 0.74, 0.27, 0.99)
+            forwards;
+    }
+
+    .pgn-circle .alert {
+        border-radius: 300px;
+        animation:
+            fadeInCircle 0.3s ease forwards,
+            resizeCircle 0.3s 0.4s cubic-bezier(0.25, 0.25, 0.4, 1.6) forwards;
+        -webkit-animation:
+            fadeInCircle 0.3s ease forwards,
+            resizeCircle 0.3s 0.4s cubic-bezier(0.25, 0.25, 0.4, 1.6) forwards;
+        height: 60px;
+        overflow: hidden;
+        padding: 6px 55px 6px 6px;
+        -webkit-transform: translateZ(0);
+        position: relative;
+    }
+
+    .pgn-wrapper[data-position$='-right'] .pgn-circle .alert {
+        float: right;
+    }
+
+    .pgn-wrapper[data-position$='-left'] .pgn-circle .alert {
+        float: left;
+    }
+
+    .pgn-wrapper[data-position^='bottom-'] .pgn-circle .alert {
+        margin-bottom: 20px;
+    }
+
+    .pgn-circle .alert > div > div.pgn-thumbnail > div {
+        border-radius: 50%;
+        overflow: hidden;
+        width: 48px;
+        height: 48px;
+    }
+
+    .pgn-circle .alert > div > div.pgn-thumbnail > div > img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .pgn-circle .alert > div > div.pgn-message > div {
+        opacity: 0;
+        height: 47px;
+        padding-left: 9px;
+        animation: fadeIn 0.3s 0.5s ease forwards;
+        -webkit-animation: fadeIn 0.3s 0.5s ease forwards;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        word-break: break-all;
+        word-wrap: break-word;
+    }
+
+    .pgn-circle .alert > div > div.pgn-message > div p:only-child {
+        padding: 12px 0;
+    }
+
+    .pgn-circle .alert .close {
+        margin-top: -12px;
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        opacity: 0;
+        animation: fadeIn 0.3s 0.5s ease forwards;
+        -webkit-animation: fadeIn 0.3s 0.5s ease forwards;
+    }
+
+    .pgn-circle .alert p {
+        margin-bottom: 0;
+    }
+
+    .pgn-circle .alert > div {
+        display: table;
+        height: 100%;
+    }
+
+    .pgn-circle .alert > div > div {
+        display: table-cell;
+        vertical-align: middle;
+    }
+
+    .pgn-wrapper[data-position^='bottom-'] .pgn-flip .alert {
+        -webkit-transform-origin: 50% 100%;
+        transform-origin: 50% 100%;
+    }
+
+    .pgn-flip .alert {
+        -webkit-transform-origin: 50% 0%;
+        transform-origin: 50% 0%;
+        box-shadow: 0 6px 4px -3px rgba(0, 0, 0, 0.2);
+        -webkit-animation-name: flipInX;
+        animation-name: flipInX;
+        -webkit-animation-duration: 0.8s;
+        animation-duration: 0.8s;
+        border-radius: 0;
+        padding: 25px 35px;
+        max-width: 500px;
+        max-height: 250px;
+        overflow: hidden;
+    }
+
+    .pgn-circle .alert .close {
+        margin-top: -4px;
+    }
+
+    .alert-asa-success {
+        --alert-bg: var(--gx-gray-200);
+        --alert-border-color: var(--gx-gray-300);
+        --alert-color: var(--gx-neutral-100);
+
+        min-width: 250px;
+
+        .title {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .description {
+            display: block;
+            color: var(--gx-neutral-200);
+        }
+    }
+}

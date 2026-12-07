@@ -29,7 +29,6 @@ export interface OffCanvasGeneralProps {
     className?: string
     classNameHeader?: string
     classNameBody?: string
-    zIndex?: number | string
     width?: number | string
     isCloseAnywhere?: boolean
     isScrollable?: boolean

@@ -1,7 +1,6 @@
 import { useEffect, useId, FC, ChangeEvent } from 'react'
 import { isEmpty, isFunction } from 'lodash'
 import flatpickr from 'flatpickr'
-import 'flatpickr/dist/flatpickr.min.css'
 import { useHookContextForm } from '@/context/Form.context'
 import { eventChange } from '@/helper/actionEvent.helper'
 import joinClassNameHelper from '@/helper/base/joinClassName.helper'
@@ -80,7 +79,7 @@ const FormInputTimePicker: FC<FormInputTimePickerProps> = (props) => {
                 'btn-flatpickr-clear',
                 'btn',
                 'btn-sm',
-                'btn-gray-400',
+                'bg-gray-400',
                 'd-block',
                 'm-2',
             )
@@ -95,8 +94,11 @@ const FormInputTimePicker: FC<FormInputTimePickerProps> = (props) => {
         }
     }
 
+    // Input asli ditulis `type="hidden"`: flatpickr (altInput) menampilkan input
+    // sendiri, dan React 19 menulis ulang `type` setiap render, sehingga input
+    // `type="text"` akan muncul lagi sebagai input kedua.
     useEffect(() => {
-        const modals = document.querySelectorAll('.modal')
+        const modals = document.querySelectorAll('dialog.dialog')
         const elem = document.getElementById(idInput)
         const timePicker = _configTimePicker(elem)
 
@@ -110,11 +112,11 @@ const FormInputTimePicker: FC<FormInputTimePickerProps> = (props) => {
         // Handle in modal
         if (modals.length && isResetValue) {
             modals?.forEach((modal) => {
-                modal?.addEventListener('shown.bs.modal', () => {
+                modal?.addEventListener('shown.bs.dialog', () => {
                     timePicker.setDate(timePicker.input.value || '', true)
                 })
 
-                modal?.addEventListener('hidden.bs.modal', () => {
+                modal?.addEventListener('hidden.bs.dialog', () => {
                     timePicker.clear()
                 })
             })
@@ -141,7 +143,7 @@ const FormInputTimePicker: FC<FormInputTimePickerProps> = (props) => {
 
                         <input
                             id={idInput}
-                            type="text"
+                            type="hidden"
                             value={dataValue}
                             name={props.name}
                             onChange={(e) => _handleChange(e)}
@@ -161,7 +163,7 @@ const FormInputTimePicker: FC<FormInputTimePickerProps> = (props) => {
             ) : (
                 <input
                     id={idInput}
-                    type="text"
+                    type="hidden"
                     value={dataValue}
                     name={props.name}
                     onChange={(e) => _handleChange(e)}

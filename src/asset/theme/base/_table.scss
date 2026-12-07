@@ -1,0 +1,108 @@
+// =============================================================================
+// GX Core Theme - Tabel
+// Sumber: gx-core-theme `base/_table.scss` dan variabel tabel di `_variable.scss`.
+// =============================================================================
+
+@layer custom {
+    .table {
+        --table-cell-padding-y: 0.75rem;
+        --table-cell-padding-x: 0.75rem;
+        --table-border-color: var(--gx-tbl-border-th-color);
+        --table-bg: transparent;
+
+        th {
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--gx-neutral-100);
+            white-space: nowrap;
+        }
+
+        td {
+            font-size: 0.875rem;
+            color: var(--gx-neutral-200);
+        }
+    }
+
+    .table-hover > tbody > tr:hover > * {
+        background-color: var(--gx-tbl-bg-hover);
+    }
+
+    .table-custom {
+        th {
+            border-top: 0;
+            border-bottom: 1px solid var(--gx-tbl-border-th-color);
+        }
+
+        td {
+            border-top: 0;
+            border-bottom: 1px solid var(--gx-tbl-border-th-color);
+        }
+    }
+
+    .table-custom-dashed {
+        th {
+            font-weight: 500;
+            color: var(--gx-neutral-200);
+            border-top: 0;
+            border-bottom: 1px dashed var(--gx-tbl-border-th-color);
+        }
+
+        td,
+        .td {
+            color: var(--gx-neutral-100);
+            border-top: 0;
+            border-bottom: 1px dashed var(--gx-tbl-border-th-color);
+        }
+    }
+
+    .table-box {
+        border: 1px solid var(--gx-tbl-border-th-color);
+    }
+
+    .wp-tr-nowrap {
+        th,
+        td {
+            white-space: nowrap;
+        }
+    }
+
+    .tbl-last-no-border tbody > tr:last-child > td {
+        border-bottom: 0;
+    }
+
+    .tbl-head-bg-neutral-500 thead tr th {
+        background-color: var(--gx-neutral-500);
+    }
+
+    .table-sticky thead tr th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+
+    table td.wp-border-status {
+        position: relative;
+
+        .border-status {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Port gx-core-theme 1.2.8 (Tahap 6.3): kelas yang dipakai aplikasi
+// -----------------------------------------------------------------------------
+
+@layer custom {
+    .tbl-spinner-load {
+        height: 1rem;
+        width: 1rem;
+        border-width: 0.2rem;
+        margin-left: 0.5rem;
+    }
+}

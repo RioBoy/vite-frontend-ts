@@ -85,13 +85,13 @@ const PreviewFileModalWithActionButtonLogic: FC<
                               return (
                                   <div className="rc-image-preview-operations">
                                       <button
-                                          className="bg-transparent border-0 text-reset rc-image-preview-operations-operation rc-image-preview-operations-operation-zoomIn"
+                                          className="bg-transparent border-0 fg-reset rc-image-preview-operations-operation rc-image-preview-operations-operation-zoomIn"
                                           onClick={onZoomOut}>
                                           <MinusCircle size={26} />
                                       </button>
 
                                       <button
-                                          className="bg-transparent border-0 text-reset rc-image-preview-operations-operation rc-image-preview-operations-operation-zoomOut"
+                                          className="bg-transparent border-0 fg-reset rc-image-preview-operations-operation rc-image-preview-operations-operation-zoomOut"
                                           onClick={onZoomIn}>
                                           <PlusCircle size={26} />
                                       </button>
@@ -133,7 +133,7 @@ const PreviewFileModalWithActionButtonLogic: FC<
                                       />
 
                                       <a
-                                          className="btn btn-gray-700 text-white-full mt-3 mb-0"
+                                          className="btn bg-gray-700 text-white-full mt-3 mb-0"
                                           target="_blank"
                                           rel="noopener noreferrer"
                                           onClick={(e) => {

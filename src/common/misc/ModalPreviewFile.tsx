@@ -16,7 +16,6 @@ import { ModalPreviewFileProps } from './type/misc.type'
 
 const ModalPreviewFile = ({
     id = MDGeneralPreviewFile,
-    zIndex = 1055,
     url = '',
     classNameModalDialog = '',
     isImage = false,
@@ -77,7 +76,7 @@ const ModalPreviewFile = ({
 
     useEffect(() => {
         const dataModal = document?.getElementById(id)
-        const bsModal = 'hidden.bs.modal'
+        const bsModal = 'hidden.bs.dialog'
 
         const _handleOnModalClosed = () => {
             setZoomValue(defaultZoom)
@@ -93,48 +92,40 @@ const ModalPreviewFile = ({
     }, [])
 
     return (
-        <div
-            className="modal modal-preview-file fade overflow-auto"
+        <dialog
             id={id}
-            style={{ zIndex: zIndex }}
+            className={joinClassNameHelper(
+                'dialog dialog-transparent modal-preview-file',
+                classNameModalDialog,
+            )}
             data-bs-keyboard="true"
-            data-bs-backdrop="true"
-            role="dialog"
-            aria-hidden="true">
-            <div
-                className={joinClassNameHelper(
-                    'modal-dialog modal-dialog-centered',
-                    classNameModalDialog,
-                )}>
-                <div className="modal-content bg-transparent">
-                    {isImage ? (
-                        <div
-                            className="w-100 px-md-3 py-3 text-center h-75 d-flex flex-column justify-content-center align-items-center"
-                            ref={modalRef}>
-                            <img
-                                src={url}
-                                alt="image preview"
-                                title="Click to zoom in/out"
-                                className="preview-image"
-                                style={{
-                                    transform: `scale(${zoomValue}) rotate(${rotateValue}deg)`,
-                                    cursor:
-                                        zoomValue >= zoonOnImageClick
-                                            ? 'zoom-out'
-                                            : 'zoom-in',
-                                    width: '100%',
-                                    maxHeight: '550px',
-                                    objectFit: 'contain',
-                                    objectPosition: 'center',
-                                }}
-                                onClick={_handleClickImage}
-                            />
-                        </div>
-                    ) : isPDF ? (
-                        <iframe src={url} className="w-100 preview-pdf-frame" />
-                    ) : null}
+            data-bs-backdrop="true">
+            {isImage ? (
+                <div
+                    className="w-100 md:px-3 py-3 text-center h-75 d-flex flex-column justify-content-center align-items-center"
+                    ref={modalRef}>
+                    <img
+                        src={url}
+                        alt="image preview"
+                        title="Click to zoom in/out"
+                        className="preview-image"
+                        style={{
+                            transform: `scale(${zoomValue}) rotate(${rotateValue}deg)`,
+                            cursor:
+                                zoomValue >= zoonOnImageClick
+                                    ? 'zoom-out'
+                                    : 'zoom-in',
+                            width: '100%',
+                            maxHeight: '550px',
+                            objectFit: 'contain',
+                            objectPosition: 'center',
+                        }}
+                        onClick={_handleClickImage}
+                    />
                 </div>
-            </div>
+            ) : isPDF ? (
+                <iframe src={url} className="w-100 preview-pdf-frame" />
+            ) : null}
             {isImage ? (
                 <div className="toolbar-wrapper">
                     <div className="toolbar-section">
@@ -200,7 +191,7 @@ const ModalPreviewFile = ({
                                 disabled={isLoadingPreviewOriginalFile}>
                                 {isLoadingPreviewOriginalFile ? (
                                     <span
-                                        className="spinner-border spinner-border-sm"
+                                        className="spinner-border spinner-sm"
                                         role="status"></span>
                                 ) : isPreviewOriginalFile ? (
                                     <Lock size={18} />
@@ -221,7 +212,7 @@ const ModalPreviewFile = ({
                     </div>
                 </div>
             ) : null}
-        </div>
+        </dialog>
     )
 }
 

@@ -1,31 +1,19 @@
 import loadBootstrapHelper from './base/loadBootstrap.helper'
 
+// Buka/tutup drawer Bootstrap 6 berdasarkan ID (`<dialog class="drawer" id="OC...">`).
 export default async function actionOffCanvas(
     idCanvas: string,
     hidden: boolean = false,
-    zIndex: number = 1005,
-) {
-    const dataCanvas: HTMLElement | null = document.getElementById(idCanvas)
+): Promise<void> {
+    const dataCanvas = document.getElementById(idCanvas)
 
-    if (!dataCanvas) {
-        return
+    if (!(dataCanvas instanceof HTMLDialogElement)) return
+
+    const { Drawer } = await loadBootstrapHelper()
+
+    if (hidden) {
+        await Drawer.getInstance(dataCanvas)?.hide()
     } else {
-        const { Offcanvas } = await loadBootstrapHelper()
-
-        if (hidden) {
-            const bootstrapCanvasClose = Offcanvas.getInstance(dataCanvas)
-            bootstrapCanvasClose.hide()
-        } else {
-            const bootstrapCanvas = new Offcanvas(dataCanvas)
-            bootstrapCanvas.show()
-
-            const canvasBackdrop = document.querySelector(
-                '.offcanvas-backdrop.show',
-            )
-
-            if (canvasBackdrop) {
-                canvasBackdrop['style'].zIndex = zIndex
-            }
-        }
+        await Drawer.getOrCreateInstance(dataCanvas).show()
     }
 }

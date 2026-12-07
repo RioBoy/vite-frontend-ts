@@ -39,8 +39,8 @@ const AdvanceSearch: FC<AdvanceSearchProps> = (props) => {
         width = '',
         classNameForm = '',
         classNameModalDialog = '',
-        colMDInputSearch = 'col-md-6',
-        colMDDateRange = 'col-md-6',
+        colMDInputSearch = 'md:col-6',
+        colMDDateRange = 'md:col-6',
 
         formRequest = {},
         formAdvanceSearch = {},
@@ -81,11 +81,11 @@ const AdvanceSearch: FC<AdvanceSearchProps> = (props) => {
         isMDUseDefaultBtnMargin = true,
 
         placeholderSearch = 'e.g i nyoman arbi',
-        columnDefaultInputText = 'col-md-6 col-lg-3',
-        columnDefaultDateRange = 'col-md-6 col-lg-3',
-        columnDefaultBranchOffice = 'col-md-4 col-lg-2',
-        columnDefaultStatus = 'col-md-4 col-lg-2',
-        columnBtnSearch = 'col-md-4 col-lg-2',
+        columnDefaultInputText = 'md:col-6 lg:col-3',
+        columnDefaultDateRange = 'md:col-6 lg:col-3',
+        columnDefaultBranchOffice = 'md:col-4 lg:col-2',
+        columnDefaultStatus = 'md:col-4 lg:col-2',
+        columnBtnSearch = 'md:col-4 lg:col-2',
 
         isSecondSidebar = false,
 
@@ -176,7 +176,7 @@ const AdvanceSearch: FC<AdvanceSearchProps> = (props) => {
                         {isUseDefaultInputText ? (
                             <div
                                 className={joinClassNameHelper(
-                                    'mb-lg-0 mb-2',
+                                    'lg:mb-0 mb-2',
                                     columnDefaultInputText,
                                 )}>
                                 <FormInput
@@ -197,7 +197,7 @@ const AdvanceSearch: FC<AdvanceSearchProps> = (props) => {
                         {isUseDefaultDateRange ? (
                             <div
                                 className={joinClassNameHelper(
-                                    'mb-lg-0 mb-2',
+                                    'lg:mb-0 mb-2',
                                     columnDefaultDateRange,
                                 )}>
                                 <FormInputDateRangePicker
@@ -221,7 +221,7 @@ const AdvanceSearch: FC<AdvanceSearchProps> = (props) => {
                         {isBranchOffice ? (
                             <div
                                 className={joinClassNameHelper(
-                                    'mb-lg-0 mb-2',
+                                    'lg:mb-0 mb-2',
                                     columnDefaultBranchOffice,
                                 )}>
                                 <SelectTreeOptionBranchOffice
@@ -236,7 +236,7 @@ const AdvanceSearch: FC<AdvanceSearchProps> = (props) => {
                         {isStatus && !isEmpty(statusList) ? (
                             <div
                                 className={joinClassNameHelper(
-                                    'mb-lg-0 mb-2',
+                                    'lg:mb-0 mb-2',
                                     columnDefaultStatus,
                                 )}>
                                 <SelectTreeOption
@@ -262,7 +262,7 @@ const AdvanceSearch: FC<AdvanceSearchProps> = (props) => {
 
                         <div
                             className={joinClassNameHelper(
-                                'mb-lg-0 mb-2 d-flex align-items-end',
+                                'lg:mb-0 mb-2 d-flex align-items-end',
                                 columnBtnSearch,
                             )}>
                             {!isSecondSidebar ? (

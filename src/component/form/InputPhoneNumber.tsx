@@ -1,12 +1,14 @@
 import { FC, useEffect, useState } from 'react'
-import PhoneInput from 'react-phone-input-2'
-import 'react-phone-input-2/lib/bootstrap.css'
+import PhoneInputModule from 'react-phone-input-2'
+import cjsDefaultHelper from '@/helper/base/cjsDefault.helper'
 import joinClassNameHelper from '@/helper/base/joinClassName.helper'
 import { useHookContextForm } from '@/context/Form.context'
 import {
     FormInputPhoneNumberProps,
     InputPhoneNumberProps,
 } from './type/componentForm.type'
+
+const PhoneInput = cjsDefaultHelper(PhoneInputModule)
 
 /**
  * See https://github.com/bl00mber/react-phone-input-2 for other props

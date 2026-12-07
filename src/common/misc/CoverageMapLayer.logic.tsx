@@ -51,7 +51,7 @@ const CoverageMarkerPopup: FC<CoverageMarkerPopupProps> = ({ data }) => {
 
     return (
         <>
-            <h5 className="fs-16 fw-600 text-primary mb-2">
+            <h5 className="fs-16 fw-600 fg-primary mb-2">
                 {data.name || 'Detail Pole - FDB'}
             </h5>
 

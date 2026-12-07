@@ -6,6 +6,7 @@ import joinClassNameHelper from '@/helper/base/joinClassName.helper'
 import IconBase from './IconBase'
 import { BtnTooltipProps, PropsBtnBase } from './type/general.type'
 
+// Bootstrap 6: `.btn` (bentuk) + `.btn-<solid|outline|subtle|text>` + `.theme-<warna>`.
 export const BtnBase: FC<PropsBtnBase> = ({
     type,
     className,
@@ -68,8 +69,8 @@ export const BtnPrimary: FC<PropsBtnBase> = ({
     ...rest
 }) => {
     const configBtnClass: string = isOutline
-        ? 'btn-outline-primary'
-        : 'btn-primary'
+        ? 'btn-outline theme-primary'
+        : 'btn-solid theme-primary'
 
     return (
         <BtnBase
@@ -95,8 +96,8 @@ export const BtnInfo: FC<PropsBtnBase> = ({
     ...rest
 }) => {
     const configBtnClass: string = isOutline
-        ? 'btn-outline-neutral-300'
-        : 'btn-neutral-300'
+        ? 'btn-outline theme-secondary'
+        : 'btn-solid theme-secondary'
     return (
         <BtnBase
             type={type}
@@ -121,8 +122,8 @@ export const BtnDanger: FC<PropsBtnBase> = ({
     ...rest
 }) => {
     const configBtnClass: string = isOutline
-        ? 'btn-outline-danger'
-        : 'btn-danger'
+        ? 'btn-outline theme-danger'
+        : 'btn-solid theme-danger'
     return (
         <BtnBase
             type={type}
@@ -144,7 +145,7 @@ export const BtnCircleRemove: FC<PropsBtnBase> = ({
     <BtnBase
         onClick={actions.remove}
         className={joinClassNameHelper(
-            'btn-danger-300 text-danger-100 btn-sm mt-0 btn-circle-icon',
+            'btn-subtle theme-danger btn-sm mt-0 btn-circle-icon',
             className,
         )}
         type="button"
@@ -161,7 +162,7 @@ export const BtnCircleEdit: FC<PropsBtnBase> = ({
     <BtnBase
         onClick={actions.edit}
         className={joinClassNameHelper(
-            'btn-gray-300 text-black btn-sm mt-0 btn-circle-icon',
+            'btn-solid theme-secondary btn-sm mt-0 btn-circle-icon',
             className,
         )}
         type="button"
@@ -178,7 +179,7 @@ export const BtnCirclePrint: FC<PropsBtnBase> = ({
     <BtnBase
         onClick={actions.click}
         className={joinClassNameHelper(
-            'btn-neutral-500 text-black-100 btn-sm mt-0 btn-circle-icon',
+            'btn-solid theme-secondary btn-sm mt-0 btn-circle-icon',
             className,
         )}
         type="button"
@@ -195,7 +196,7 @@ export const BtnCircleSend: FC<PropsBtnBase> = ({
     <BtnBase
         onClick={actions.click}
         className={joinClassNameHelper(
-            'btn-neutral-500 text-black-100 btn-sm mt-0 btn-circle-icon',
+            'btn-solid theme-secondary btn-sm mt-0 btn-circle-icon',
             className,
         )}
         type="button"
@@ -212,7 +213,7 @@ export const BtnCircleDetail: FC<PropsBtnBase> = ({
     <BtnBase
         onClick={actions.click}
         className={joinClassNameHelper(
-            'btn-neutral-500 text-black-100 btn-sm mt-0 btn-circle-icon',
+            'btn-solid theme-secondary btn-sm mt-0 btn-circle-icon',
             className,
         )}
         type="button"
@@ -229,7 +230,7 @@ export const BtnCircleVoid: FC<PropsBtnBase> = ({
     <BtnBase
         onClick={actions.click}
         className={joinClassNameHelper(
-            'btn-danger-300 text-danger-100 btn-sm mt-0 btn-circle-icon',
+            'btn-subtle theme-danger btn-sm mt-0 btn-circle-icon',
             className,
         )}
         type="button"
@@ -246,7 +247,7 @@ export const BtnCircleCancel: FC<PropsBtnBase> = ({
     <BtnBase
         onClick={actions.click}
         className={joinClassNameHelper(
-            'btn-danger-300 text-danger-100 btn-sm mt-0 btn-circle-icon',
+            'btn-subtle theme-danger btn-sm mt-0 btn-circle-icon',
             className,
         )}
         type="button"

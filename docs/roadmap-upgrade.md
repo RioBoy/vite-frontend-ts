@@ -1,6 +1,6 @@
 # Roadmap Upgrade Boilerplate
 
-Catatan kerja pemindahan boilerplate dari `arbimauday/boilerplate-vite-ts` ke repo ini, beserta upgrade stack. Dokumen ini untuk pengelola boilerplate, bukan untuk project turunan.
+Catatan kerja pemindahan boilerplate dari `arbimauday/boilerplate-vite-ts` ke repo ini, beserta upgrade stack. Dokumen ini untuk pengelola boilerplate; project turunan memakai [migrate-stack-upgrade.md](../.claude/skills/sync-boilerplate/references/migrate-stack-upgrade.md).
 
 ## Keputusan
 
@@ -28,7 +28,7 @@ Catatan kerja pemindahan boilerplate dari `arbimauday/boilerplate-vite-ts` ke re
 | 3   | `task/vite-8`      | Vite 8, `@vitejs/plugin-react` 6, Node ≥22.12 (`.nvmrc`, `engines`), rapikan `vite.config.ts`                                                                                                                          | Selesai |
 | 4   | `task/react-19`    | React 19.3, `@types` 19, `zustand` 5, `IconBase` + GX17 untuk `iconsax-react`, hapus `react-tagsinput` dan `memo` (tidak dipakai), `react-leaflet` 5, `antd` 5.29 + patch React 19, typeahead 6.4, `react-chartjs-2` 6 | Selesai |
 | 5   | `task/router-v7`   | `react-router-dom` → `react-router` ^7                                                                                                                                                                                 | Selesai |
-| 6   | `task/bootstrap-6` | `bootstrap@6.0.0-alpha.2` (pin persis), port theme, helper JS, markup `component/` & `common/`, CSS pihak ketiga, theme preview, aturan GX17, panduan migrasi                                                          | -       |
+| 6   | `task/bootstrap-6` | `bootstrap@6.0.0-alpha.2` (pin persis), port theme, helper JS, markup `component/` & `common/`, CSS pihak ketiga, theme preview, aturan GX18, panduan migrasi                                                          | Selesai |
 | 7   | `mfe`              | Dibuat dari `master` final: `@module-federation/vite`, `ShareApp.tsx`, prefix route, `$theme-main-wrapper`                                                                                                             | -       |
 
 ## Next Step (ditunda)

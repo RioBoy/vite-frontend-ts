@@ -14,7 +14,7 @@ const CardNotes: FC<CardNotesProps> = ({
                 'row max-height-notes max-h-150',
                 className,
             )}>
-            <div className="col-md-12">
+            <div className="md:col-12">
                 <div
                     className={joinClassNameHelper(
                         'p-2 bg-neutral-500 b-rad-4',

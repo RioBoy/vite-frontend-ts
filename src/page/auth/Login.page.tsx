@@ -1,5 +1,4 @@
 import { Link } from 'react-router'
-import 'gx-core-theme/src/asset/theme/base/_auth.scss'
 import { LOGO_PAGE_LOGIN } from '@/config/logoPath.config'
 import { BtnPrimary } from '@/component/general/Button'
 import { WrapFormContext } from '@/context/Form.context'
@@ -16,7 +15,7 @@ const LoginPage = () => {
     return (
         <>
             <AuthLayout>
-                <div className="w-100 px-md-3 px-lg-5">
+                <div className="w-100 md:px-3 lg:px-5">
                     <Link to="#" className="">
                         <img
                             src={LOGO_PAGE_LOGIN}
@@ -26,11 +25,13 @@ const LoginPage = () => {
                     </Link>
                 </div>
 
-                <div className="w-100 px-md-3 px-lg-5 d-flex align-items-end flex-column">
+                <div className="w-100 md:px-3 lg:px-5 d-flex align-items-end flex-column">
                     <div className="w-100 mt-autoP mt-5 mb-auto">
                         <h4 className="normal fw-600 text-neutral-100">
                             Welcome to{' '}
-                            <span className="text-black fw-600">GX ONE</span>
+                            <span className="text-black-100 fw-600">
+                                GX ONE
+                            </span>
                         </h4>
                         <p className="fw-400 text-neutral-200 pb-3">
                             Sign in to your account below
@@ -70,7 +71,7 @@ const LoginPage = () => {
                     </div>
                 </div>
 
-                <div className="w-100 px-md-3 px-lg-5 my-auto">
+                <div className="w-100 md:px-3 lg:px-5 my-auto">
                     <p className="fs-13 text-center text-neutral-400 mb-0">
                         Version{' '}
                         <span className="fw-600 text-tint-300">

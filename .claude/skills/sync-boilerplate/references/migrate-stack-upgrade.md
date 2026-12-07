@@ -1,0 +1,92 @@
+# Migrasi Stack: React 19, React Router 7, Vite 8, Bootstrap 6
+
+Panduan untuk project turunan yang masih memakai stack lama boilerplate (`arbimauday/boilerplate-vite-ts`): React 18, `react-router-dom` 6, Vite 5, Bootstrap 5 + paket `gx-core-theme`. Boilerplate baru (`vite-frontend-ts`) sudah melewati semua langkah ini; urutan di sini sama dengan urutan pengerjaannya (`docs/roadmap-upgrade.md` di boilerplate).
+
+Dijalankan dari langkah 2 `SKILL.md` jika `package.json` project masih berisi `react` ^18, `react-router-dom`, `bootstrap` ^5, atau `gx-core-theme`. **Ini perubahan kode `src/` (kategori E)**: jangan dikerjakan tanpa persetujuan user, dan jangan digabung dengan sinkron docs biasa.
+
+## Sebelum Mulai
+
+-   **Varian MFE.** Remote module berbagi React dan Router dengan host (singleton). Project varian `mfe` baru boleh naik ke React 19 / Router 7 setelah host naik dan branch `mfe` boilerplate tersedia (roadmap Tahap 7). Sebelum itu, hentikan dan sampaikan ke user. Langkah di bawah ditulis untuk varian `master` (standalone); bagian khusus MFE ditambahkan saat branch `mfe` selesai.
+-   **Node ≥ 22.12** di lokal dan CI (Vite 8). Cek `node -v`.
+-   Working tree bersih, branch kerja sendiri: `git switch -c task/upgrade-stack`.
+-   **Sinkron kategori A dulu** (langkah 4 `SKILL.md`) supaya `check-standard.mjs` sudah berisi GX17 dan GX18, serta `docs/theme-bootstrap6.md` sudah ada. Keduanya dipakai sebagai daftar kerja.
+-   Catat baseline: `npx tsc -p tsconfig.app.json --noEmit`, `npm run build`, `npm run check:standard -- --json > /tmp/baseline.json` (jumlah error per aturan).
+-   Commit setiap tahap terpisah (mis. `chore(build): vite 8`, `feat: react 19`, `feat(route): react-router 7`, `feat(theme): bootstrap 6`), supaya mudah dibatalkan per tahap.
+
+Acuan file boilerplate dibaca dengan `git show boilerplate/master:<path>`. Daftar file bersama yang berubah sejak boilerplate lama:
+
+```bash
+SNAP=$(git log boilerplate/master --format=%h --grep='initial snapshot' | tail -1)
+git diff --stat $SNAP boilerplate/master -- src ':!src/page/example' ':!src/asset/theme'
+```
+
+File bersama (`component/`, `common/`, `helper/`, `hook/`, `config/`, `root/`, `route/`, `main.tsx`, `App.tsx`) yang **tidak pernah diubah project** cukup diambil utuh dengan `git checkout boilerplate/master -- <file>`. Yang pernah diubah project di-merge per file (`git diff $SNAP boilerplate/master -- <file>`). Tampilkan daftarnya ke user sebelum menimpa.
+
+## 1. Vite 8
+
+1. `package.json`: `vite` ^8, `@vitejs/plugin-react` ^6, `@types/node` ^22, `"engines": { "node": ">=22.12.0" }`; `.nvmrc` berisi `22`.
+2. `vite.config.ts`: merge dari boilerplate. Yang berubah:
+    - `build.rollupOptions` → `build.rolldownOptions`.
+    - `manualChunks` berbentuk objek dihapus (tidak didukung Rolldown).
+    - Alias `@` lewat `fileURLToPath(new URL('./src', import.meta.url))`.
+    - Opsi yang bukan opsi Vite (`force`, `build.assets`, `css.preprocessorOptions.scss.api`) dihapus.
+    - `resolve.dedupe: ['react', 'react-dom']` (lihat langkah 2).
+3. `npm install`, lalu `npm run build`.
+
+## 2. React 19
+
+1. Dependency: `react`, `react-dom` ^19, `@types/react`, `@types/react-dom` ^19, `zustand` ^5, `react-leaflet` ^5, `react-chartjs-2` ^6, `react-bootstrap-typeahead` ^6.4, `antd` ^5.29 + `@ant-design/v5-patch-for-react-19` (diimpor paling atas di `main.tsx`). Hapus `memo` dan `react-tagsinput` jika tidak dipakai; jika `react-tagsinput` dipakai, tanya user penggantinya (paket ini tidak mendukung React 19).
+2. Library yang masih membawa React 18 di `dependencies`-nya (contoh `react-nestable`) dipaksa ke React project lewat `overrides` di `package.json`, ditambah `resolve.dedupe` di `vite.config.ts`. Gejalanya error React #525 atau _Invalid hook call_. Cek dengan `npm ls react`: semua harus `deduped`.
+3. Perbaikan yang ditunjukkan `tsc`:
+    - `JSX.Element` → `ReactElement` (namespace `JSX` global dihapus).
+    - `useRef<T>()` tanpa argumen → `useRef<T>(null)`; callback ref tidak boleh mengembalikan nilai (`ref={(el) => { x = el }}`).
+    - Komponen fungsi dengan `Komponen.defaultProps` → default di destructuring props.
+4. **Ikon `iconsax-react`** dirender lewat `IconBase` (React 19 mengabaikan `defaultProps` library, ikon tanpa props jadi tidak terlihat). Ambil `component/general/IconBase.tsx` beserta tipenya, lalu perbaiki semua temuan **GX17**: `<Trash size="16" />` → `<IconBase icon={Trash} size="16" />`.
+5. **Default import paket CommonJS** yang hasilnya objek `{ default }` (error React #130, _Element type is invalid_): ambil `helper/base/cjsDefault.helper.ts`, lalu `const PhoneInput = cjsDefaultHelper(PhoneInputModule)`. Contoh di boilerplate: `react-phone-input-2`, `react-nestable`.
+6. **zustand 5**: selector yang mengembalikan objek/array baru (`useStore((s) => ({ a: s.a, b: s.b }))`) memicu _Maximum update depth exceeded_. Pakai selector per nilai atau bungkus dengan `useShallow` dari `zustand/react/shallow`.
+7. Uji di browser: form dengan time picker, typeahead, peta Leaflet, chart, `SelectTreeOption` (antd).
+
+## 3. React Router 7
+
+1. Ganti dependency `react-router-dom` dengan `react-router` ^7.
+2. Semua import: `'react-router-dom'` → `'react-router'`. `RouterProvider` diimpor dari `'react-router/dom'` (di `main.tsx`).
+
+    ```bash
+    grep -rl "react-router-dom" src | xargs perl -pi -e "s/'react-router-dom'/'react-router'/g"
+    ```
+
+3. Perilaku splat route berubah (`v7_relativeSplatPath`): `Link`/`navigate` dengan path relatif (`to="detail"`, `to="../"`) di dalam route `/*` perlu dicek. Path absolut (`basenameRoute + ...`, pola boilerplate) tidak terdampak.
+
+## 4. Bootstrap 6 dan Theme
+
+Bagian terbesar. Acuan lengkapnya `docs/theme-bootstrap6.md` (struktur theme, layer, token, padanan class §4, CSS library §5).
+
+1. **Dependency**: `bootstrap` `6.0.0-alpha.2` (pin persis, tanpa `^`), `@floating-ui/dom`, `@ant-design/cssinjs`, `vanilla-calendar-pro`. Hapus `gx-core-theme` dan `@popperjs/core`.
+2. **Theme**: ambil `src/asset/theme/` dari boilerplate utuh. Style khusus project dari `theme-config.scss` / `custom/` lama dipindah ke `custom/_app.custom.scss` (atau `custom/_<nama>.custom.scss` baru) di dalam `@layer custom`, dengan:
+    - `var(--bs-<warna>)` → `var(--gx-<warna>)` (§3.2), juga di TS (mis. `styles` react-select);
+    - mixin/kelas breakpoint ke breakpoint Bootstrap 6 (`lg` 1024px, `xl` 1280px, `xxl` → `2xl`);
+    - wrapper `.customer { ... }` dilepas (standalone merender di root).
+3. **CSS library** tidak lagi diimpor dari file `.ts`/`.tsx` (`import 'flatpickr/...css'`, `'react-bootstrap-typeahead/css/...'`, `'leaflet/dist/leaflet.css'`, `'react-phone-input-2/lib/...'`). Hapus import tersebut; CSS-nya dimuat di `plugin/_vendor.plugin.scss`. Library baru yang membawa CSS ditambahkan ke sana.
+4. **Entry**: `index.html` memuat font Inter; `main.tsx` membungkus `RouterProvider` dengan `<StyleProvider layer>` (antd masuk `@layer antd`). Ambil dari boilerplate.
+5. **Helper dan komponen bersama**: ambil versi boilerplate (daftar dari perintah di _Sebelum Mulai_). API berbasis ID tetap sama (`actionModal(MDxxx)`, `actionOffCanvas(OCxxx)`, `actionTooltip`, `notifyToastHelper`), sehingga page project tidak perlu diubah, kecuali:
+
+    | Lama                                                                                   | Baru                                                           |
+    | -------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+    | Argumen `zIndex` di `actionModal` / `actionOffCanvas`                                  | Dihapus (`<dialog>` selalu di top layer)                       |
+    | Prop `zIndex`, `isCentered`, `styleDialog`, `isRemoveConfirm` di `Modal*`/`OffCanvas*` | Dihapus; lebar lewat prop `width`                              |
+    | Prop `isDefault` di `FormCheckbox`                                                     | Dihapus                                                        |
+    | Event `shown.bs.modal`, `hidden.bs.offcanvas`, `*.bs.dropdown`                         | `shown.bs.dialog`, `hidden.bs.drawer`, `*.bs.menu`             |
+    | `document.querySelector('.modal')`                                                     | `document.querySelectorAll('dialog.dialog')` / `dialog.drawer` |
+    | Atribut dark mode `data-bs-theme-<service>`                                            | `data-bs-theme` di `<html>` (lewat `actionThemeMode`)          |
+
+    Prop yang dihapus ditunjukkan `tsc`; hapus dari pemanggil.
+
+6. **Markup di `page/` dan komponen milik project**: jalankan `npm run check:standard`, lalu perbaiki semua temuan **GX18** dengan tabel `docs/theme-bootstrap6.md` §4. Setiap temuan sudah menyebut padanannya (`col-md-6` → `md:col-6`, `btn-primary` → `btn-solid theme-primary`, `dropdown-item` → `menu-item`, ...). Markup modal/off-canvas/dropdown buatan sendiri sebaiknya diganti komponen `Modal*`, `OffCanvas*`, `DropdownBtnPrimary`, bukan ditulis ulang manual.
+7. **Cek visual**: buka `/example/theme-preview` dan halaman project di mode terang dan gelap. Jika folder `page/example/` sudah dihapus, ambil sementara `page/example/themePreview/` beserta path dan route-nya dari boilerplate, lalu hapus lagi setelah cek. Yang perlu diklik: menu/dropdown, tooltip, toast, modal, off-canvas (tutup lewat tombol, Escape, backdrop), tab, accordion, dan popup library (react-select, TreeSelect, phone input, time picker). Gejala umum dan penyebabnya ada di `docs/theme-bootstrap6.md` §8.
+
+## 5. Verifikasi dan Catat
+
+1. `npx tsc -p tsconfig.app.json --noEmit`, `npm run build`, `npm run check:standard` (GX17 dan GX18 harus 0), lint file yang diubah tidak bertambah masalah.
+2. `npm ls react react-dom`: hanya satu versi.
+3. Perbarui **Versi boilerplate** di `docs/specs/000-project/bootstrap.md` (`git rev-parse --short boilerplate/master`) dan catat stack baru di `docs/specs/000-project/architecture.md` jika ada.
+4. Jangan commit/merge kecuali diminta. Laporkan ke user: tahap yang selesai, temuan yang dikecualikan (lewat `docs/standard-exceptions.md`), dan halaman yang belum dicek visual.

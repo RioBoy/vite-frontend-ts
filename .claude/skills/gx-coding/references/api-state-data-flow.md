@@ -481,7 +481,7 @@ Pemetaan nilai (mis. ID status → className) memakai object `Record<key, value>
 
 ```ts
 export const EXAMPLE_STATUS_CLASS_NAME: Record<number, string> = {
-    [EXAMPLE_STATUS_PENDING_ID]: 'bg-status-yellow-500 text-black',
+    [EXAMPLE_STATUS_PENDING_ID]: 'bg-status-yellow-500 text-black-100',
     [EXAMPLE_STATUS_APPROVED_ID]: 'bg-status-green-500',
 }
 
@@ -509,10 +509,11 @@ Selalu `cloneDeep` saat dipakai sebagai initial state atau saat reset.
 | `helper/base/condition.helper`                                          | `isSuccess`, `isResDataEmpty`, `isDarkMode`                                                        |
 | `helper/condition.helper`                                               | `isShowPagination`, `isShowLoadMore`, `checkBooleanFormRequest`, `checkBooleanToStringFormRequest` |
 | `helper/base/actionModal.helper`                                        | `actionModal(id, hidden)`                                                                          |
-| `helper/actionOffCanvas.helper`                                         | `actionOffCanvas(id, hidden, zIndex?)`                                                             |
+| `helper/actionOffCanvas.helper`                                         | `actionOffCanvas(id, hidden)`                                                                      |
 | `helper/actionTooltip.helper`                                           | `actionTooltip(id, hidden)`                                                                        |
 | `helper/actionDropdown.helper`                                          | `actionDropdown(id, hidden)`                                                                       |
 | `helper/base/joinClassName.helper`                                      | gabung className                                                                                   |
+| `helper/base/cjsDefault.helper`                                         | ambil default export paket CommonJS (komponen dari `react-phone-input-2`, `react-nestable`)        |
 | `helper/base/notifyGeneral.helper`                                      | `notifySuccess`, `notifyError`, `notifyAPIError`                                                   |
 | `helper/notifyToast.helper`                                             | toast Bootstrap (posisi, stack, `classNameHeader`)                                                 |
 | `helper/base/localStorage.helper`                                       | `getLocalStorage`, `setLocalStorage`, `clearLocalStorage`                                          |

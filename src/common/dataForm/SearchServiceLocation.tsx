@@ -1,7 +1,6 @@
 import { FC, useEffect, useId, useRef, useState } from 'react'
 import { isEmpty, isFunction } from 'lodash'
 import { AsyncTypeahead, Hint } from 'react-bootstrap-typeahead'
-import 'react-bootstrap-typeahead/css/Typeahead.css'
 import { useHookContextForm } from '@/context/Form.context'
 import { Loading, NotAvailable } from '@/component/general/TextDefault'
 import { getServiceLocation } from '@/service/api/customer/serviceLocation.api'

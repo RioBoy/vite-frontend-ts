@@ -1,0 +1,27 @@
+// =============================================================================
+// GX Core Theme - Drawer (pengganti offcanvas Bootstrap 5)
+// Sumber: gx-core-theme `base/_offcanvas.scss` + `$offcanvas-backdrop-*`.
+// =============================================================================
+
+@layer custom {
+    .drawer {
+        background-color: var(--gx-white-mood-theme);
+
+        &::backdrop {
+            background-color: color-mix(
+                in srgb,
+                var(--gx-neutral-200) 25%,
+                transparent
+            );
+        }
+
+        .drawer-title,
+        .title {
+            margin-bottom: 0;
+            font-size: 1.125rem;
+            font-weight: 500;
+            line-height: normal;
+            color: var(--gx-neutral-100);
+        }
+    }
+}

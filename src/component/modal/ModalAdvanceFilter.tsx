@@ -19,8 +19,8 @@ const ModalAdvanceFilter: FC<ModalAdvanceFilterProps> = (props) => {
         title = 'Advance Filter',
         width = '',
         classNameModalDialog = '',
-        colMDInputSearch = 'col-md-6',
-        colMDDateRange = 'col-md-6',
+        colMDInputSearch = 'md:col-6',
+        colMDDateRange = 'md:col-6',
 
         formRequest = {},
         actions = {
@@ -62,8 +62,6 @@ const ModalAdvanceFilter: FC<ModalAdvanceFilterProps> = (props) => {
             id={id}
             title={title}
             isHideClose
-            isCentered={false}
-            zIndex={1050}
             width={width}
             classNameModalDialog={classNameModalDialog}>
             <FormWrap
@@ -131,7 +129,7 @@ const ModalAdvanceFilter: FC<ModalAdvanceFilterProps> = (props) => {
                         ) : null}
 
                         {isBranchOffice ? (
-                            <div className="col-md-6">
+                            <div className="md:col-6">
                                 <SelectTreeOptionBranchOffice
                                     label="Branch Office"
                                     placeholder="Select Office"
@@ -142,7 +140,7 @@ const ModalAdvanceFilter: FC<ModalAdvanceFilterProps> = (props) => {
                         ) : null}
 
                         {isStatus && !isEmpty(statusList) ? (
-                            <div className="col-md-6">
+                            <div className="md:col-6">
                                 <SelectTreeOption
                                     label={statusLabel}
                                     placeholder={placeholderStatus}
@@ -166,7 +164,7 @@ const ModalAdvanceFilter: FC<ModalAdvanceFilterProps> = (props) => {
 
                     <div className="row">
                         <div
-                            className={joinClassNameHelper('col-md-6', {
+                            className={joinClassNameHelper('md:col-6', {
                                 'mt-3': isMDUseDefaultBtnMargin,
                             })}>
                             <BtnPrimary
@@ -192,7 +190,7 @@ const ModalAdvanceFilter: FC<ModalAdvanceFilterProps> = (props) => {
 
                         <div
                             className={joinClassNameHelper(
-                                'col-md-6 d-flex justify-content-end',
+                                'md:col-6 d-flex justify-content-end',
                                 {
                                     'mt-3': isMDUseDefaultBtnMargin,
                                 },

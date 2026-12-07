@@ -12,7 +12,7 @@ const LoadingNotAvailable: FC<LoadingNotAvailableProps> = ({
     return (
         <div
             className={joinClassNameHelper('w-100 py-4', className, {
-                'bg-white b-rad-5': isCard,
+                'bg-white-mood-theme b-rad-5': isCard,
             })}>
             <div className="h5 fw-400 text-center mb-0 text-neutral-200">
                 {isLoading ? (

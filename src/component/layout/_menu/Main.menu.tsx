@@ -105,12 +105,9 @@ const MainMenu: FC<mainMenuProps> = ({ idDataBsParent = '#sidebarMenu' }) => {
                 <span className="menu-arrow" />
             </NavLink>
             <ul
-                className={joinClassNameHelper(
-                    'sub-menu accordion-collapse collapse',
-                    {
-                        show: _handleCheckPathInclude(to),
-                    },
-                )}
+                className={joinClassNameHelper('sub-menu collapse', {
+                    show: _handleCheckPathInclude(to),
+                })}
                 id={'group-menu-' + idControl}
                 data-bs-parent={idDataBsParent}>
                 {!isEmpty(subMenus)
@@ -170,6 +167,10 @@ const MainMenu: FC<mainMenuProps> = ({ idDataBsParent = '#sidebarMenu' }) => {
                         _configParamSubMenu(
                             'Coverage Area (OSM)',
                             examplePath.coverageAreaOsm.main,
+                        ),
+                        _configParamSubMenu(
+                            'Theme Preview',
+                            examplePath.themePreview.main,
                         ),
                     ]}
                 />

@@ -5,7 +5,6 @@ import { ModalPreviewImageProps } from './type/modal.type'
 
 const ModalPreviewImage: FC<ModalPreviewImageProps> = ({
     id = '',
-    zIndex = 1055,
     src = '',
     children = null,
     isWithButton = false,
@@ -62,49 +61,38 @@ const ModalPreviewImage: FC<ModalPreviewImageProps> = ({
     }, [])
 
     return (
-        <div
-            className="modal fade overflow-auto"
+        <dialog
             id={id}
-            style={{ zIndex: zIndex }}
+            className="dialog dialog-transparent"
             data-bs-keyboard="true"
-            data-bs-backdrop="true"
-            role="dialog"
-            aria-hidden="true">
-            <div
-                className={joinClassNameHelper(
-                    'modal-dialog',
-                    !isZoom ? 'modal-dialog-centered' : '',
-                )}>
-                <div className="modal-content bg-transparent">
-                    {children ? (
-                        children
-                    ) : (
-                        <div
-                            className="w-100 px-md-3 py-3 text-center h-75 position-relative d-flex flex-column justify-content-center align-items-center"
-                            ref={modalRef}>
-                            <img
-                                src={src}
-                                alt=""
-                                title={isZoom ? 'Zoom In' : 'Zoom Out'}
-                                onClick={() => setIsZoom((prev) => !prev)}
-                                className={joinClassNameHelper(
-                                    'w-100 zoomable-image',
-                                    isZoom ? 'zoomed' : '',
-                                )}
-                            />
+            data-bs-backdrop="true">
+            {children ? (
+                children
+            ) : (
+                <div
+                    className="w-100 md:px-3 py-3 text-center h-75 position-relative d-flex flex-column justify-content-center align-items-center"
+                    ref={modalRef}>
+                    <img
+                        src={src}
+                        alt=""
+                        title={isZoom ? 'Zoom In' : 'Zoom Out'}
+                        onClick={() => setIsZoom((prev) => !prev)}
+                        className={joinClassNameHelper(
+                            'w-100 zoomable-image',
+                            isZoom ? 'zoomed' : '',
+                        )}
+                    />
 
-                            {isWithButton && !isZoom ? (
-                                <button
-                                    className="btn btn-blue-300 text-nowrap position-absolute text-center modal-preview-image-button"
-                                    onClick={actions?.handleButtonClick}>
-                                    {buttonText}
-                                </button>
-                            ) : null}
-                        </div>
-                    )}
+                    {isWithButton && !isZoom ? (
+                        <button
+                            className="btn btn-solid theme-blue text-nowrap position-absolute text-center modal-preview-image-button"
+                            onClick={actions?.handleButtonClick}>
+                            {buttonText}
+                        </button>
+                    ) : null}
                 </div>
-            </div>
-        </div>
+            )}
+        </dialog>
     )
 }
 

@@ -1,0 +1,44 @@
+// =============================================================================
+// GX Core Theme untuk Bootstrap 6 (entry)
+// -----------------------------------------------------------------------------
+// Pengganti paket npm `gx-core-theme` (berbasis Bootstrap 5). Struktur folder
+// mengikuti paket aslinya: theme.scss, config.support.scss, base/, plugin/.
+// Style khusus aplikasi ditulis di custom/ lewat theme-config.scss.
+// Dokumentasi: docs/theme-bootstrap6.md
+//
+// Layer CSS (urutan di base/_layer.scss, mengikuti Bootstrap 6 + `antd`):
+//   colors, config, root, reboot, layout, content, forms, components, antd,
+//   custom, helpers, utilities
+// Style dasar GX ada di layer `custom`, utility GX di layer `utilities`.
+// =============================================================================
+
+@use 'sass:meta';
+@use './base/variable' as gx;
+
+// Urutan layer, harus sebelum Bootstrap
+@use './base/layer';
+
+// Bootstrap 6 + konfigurasi GX
+@use 'bootstrap/scss/bootstrap' with (
+    $enable-gradients: false,
+    $enable-shadows: false,
+    $theme-colors: gx.$bs-theme-colors,
+    $theme-bgs: gx.$bs-theme-bgs,
+    $theme-fgs: gx.$bs-theme-fgs,
+    $root-tokens: gx.$bs-root-tokens
+);
+
+// Token GX (--gx-*) dan utility GX
+@use './base/root';
+@use './base/utilities-custom';
+
+// Style dasar GX. Jika `$theme-main-wrapper` diisi, style dibungkus class tersebut.
+@if gx.$theme-main-wrapper {
+    .#{gx.$theme-main-wrapper} {
+        @include meta.load-css('base/index.base');
+        @include meta.load-css('config.support');
+    }
+} @else {
+    @include meta.load-css('base/index.base');
+    @include meta.load-css('config.support');
+}

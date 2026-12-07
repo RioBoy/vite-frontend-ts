@@ -5,7 +5,7 @@ description: Aturan menulis kode project GX ONE (React + TypeScript + Vite, vari
 
 # GX ONE Coding Rules
 
-Skill ini menjawab **bagaimana menulis kodenya**: penamaan, import, lokasi file, alur data, dan susunan JSX. Komponen dan pola tampilan apa yang dipakai ada di skill `design-system`. Jika keduanya berbeda, **skill ini menang** (inilah "rule projek" yang dimaksud `design-system`), dan perbedaannya disebut ke user. Rujukan `.claude/rules/...` di skill `design-system` (mis. `.claude/rules/component/composition.md`) berarti file dengan nama sama di `references/` skill ini.
+Skill ini menjawab **bagaimana menulis kodenya**: penamaan, import, lokasi file, alur data, dan susunan JSX. Komponen dan pola tampilan apa yang dipakai ada di skill `design-system`. Jika keduanya berbeda, **skill ini menang** (inilah "rule projek" yang dimaksud `design-system`), dan perbedaannya disebut ke user. Contoh markup di `design-system` masih memakai class Bootstrap 5 (`col-md-6`, `btn-primary`, `modal`, `dropdown-item`); tulis padanan Bootstrap 6 sesuai [coding-standard.md](references/coding-standard.md) Styling. Rujukan `.claude/rules/...` di skill `design-system` (mis. `.claude/rules/component/composition.md`) berarti file dengan nama sama di `references/` skill ini.
 
 Aturan inti yang selalu berlaku sudah dimuat dari `.claude/rules/core.md`. Reference di bawah berisi detail dan contoh kodenya.
 
