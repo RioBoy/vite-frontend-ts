@@ -102,7 +102,7 @@ const {
 -   Prop boolean diawali `is` / `with` (`isLoading`, `isHideClose`, `isUseDefaultTitle`, `withSearchPlace`).
 -   **Prop class memakai awalan `className`**: `className`, `classNameHeader`, `classNameBody`, `classNameInput`, `classNameModalDialog`, `classNameThumbnail`, `classNameColumnRight`, dst.
     -   Jangan pakai pola `<prefix>Class` / `<prefix>ClassName` (`extraClass`, `inputClass`, `headerClassName`).
-    -   Pengecualian: prop milik library yang diteruskan apa adanya (`buttonClass` vanillajs-datepicker, `inputClass` react-phone-input-2, `popupClassName` antd) dan variabel lokal (`configBtnClass`, `placementClass`).
+    -   Pengecualian: prop milik library yang diteruskan apa adanya (`inputClass` react-phone-input-2, `popupClassName` antd) dan variabel lokal (`configBtnClass`, `placementClass`).
     -   Flag boolean seperti `isUseDefaultClassName` tetap boleh.
 -   Modal/off-canvas yang bisa ditutup lewat backdrop memakai prop `isCloseAnywhere` (bukan `isCloseAnyWay`).
 

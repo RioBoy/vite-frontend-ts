@@ -1,5 +1,6 @@
 import { ChangeEvent } from 'react'
 import { FormRequest, SetFormRequest } from '@/type/form.type'
+import { DatePickerConfig, DatePickerDateValue } from '@/type/datePicker.type'
 
 // Base Data Config
 interface BaseDataConfig {
@@ -146,4 +147,26 @@ export type SettingMode = {
     page?: string
     feature?: string
     mode: string
+}
+
+// Date Picker (Bootstrap 6 Datepicker)
+export interface UseDatePickerHook {
+    // id elemen input tempat kalender dipasang
+    id: string
+    // nilai form, teks sesuai `format`
+    value?: string
+    format?: string
+    config?: DatePickerConfig
+    // batas tambahan (dipakai date range: To tidak boleh sebelum From)
+    minDate?: DatePickerDateValue
+    maxDate?: DatePickerDateValue
+    // nilai baru membuat ulang kalender
+    index?: number | string
+    // kosongkan saat <dialog> pembungkus ditutup
+    isResetValue?: boolean
+    // buat ulang kalender saat batas / tanggal nonaktif berubah
+    isApplyNewConfig?: boolean
+    // kosongkan nilai setiap kali kalender dibuat ulang karena config berubah
+    isManualClearDate?: boolean
+    onChange?: (value: string, event?: Event) => void
 }

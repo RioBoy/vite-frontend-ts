@@ -1,107 +1,25 @@
-// Override vanillajs-datepicker. CSS library-nya dimuat di plugin/_vendor.plugin.scss.
-// Akan diganti di tahap Datepicker (lihat docs/roadmap-upgrade.md).
+// Gaya GX untuk Bootstrap 6 Datepicker (vanilla-calendar-pro).
+// CSS dasarnya ikut Bootstrap; di sini hanya token `--datepicker-*` diisi warna GX.
+// Popup dipasang di `<body>` atau `<dialog>` terdekat, jadi selektornya tidak
+// diletakkan di bawah `.wp-custom-datepicker`.
 @mixin datepickerStyle {
+    [data-vc='calendar'] {
+        --datepicker-bg: var(--gx-white-mood-theme);
+        --datepicker-color: var(--gx-neutral-100);
+        --datepicker-border-color: var(--gx-neutral-500);
+        --datepicker-box-shadow: none;
+        --datepicker-padding: 0.75rem;
+        --datepicker-font-size: 0.75rem;
+        --datepicker-weekday-color: var(--gx-primary-brand);
+        --datepicker-day-hover-bg: var(--gx-gray-400);
+        --datepicker-day-selected-bg: var(--gx-primary-brand);
+        --datepicker-day-selected-color: var(--gx-black-100);
+        --datepicker-day-today-bg: var(--gx-gray-200);
+        --datepicker-day-today-color: var(--gx-neutral-100);
+        --datepicker-day-disabled-color: var(--gx-gray-300);
+    }
+
     .wp-custom-datepicker {
-        .datepicker-dropdown {
-            .datepicker-picker {
-                box-shadow: none;
-                border: 1px solid var(--gx-neutral-500);
-                background-color: var(--gx-white-mood-theme);
-
-                .datepicker-header {
-                    .datepicker-controls {
-                        padding: 0.5rem 0.5rem 0 0.5rem;
-
-                        button {
-                            margin-top: 0;
-
-                            &.view-switch {
-                                font-size: 0.875rem;
-                                color: var(--gx-neutral-200);
-                                background-color: var(--gx-white-mood-theme);
-                                border-color: var(--gx-base-border-mood-theme);
-                            }
-
-                            &.prev-btn,
-                            &.next-btn {
-                                font-size: 1.25rem;
-                                color: var(--gx-primary-brand);
-                                background-color: var(--gx-white-mood-theme);
-                                border-color: var(--gx-base-border-mood-theme);
-                            }
-
-                            &:hover {
-                                background-color: var(--gx-gray-400);
-                            }
-                        }
-                    }
-                }
-
-                .datepicker-main {
-                    padding: 0.5rem;
-
-                    .datepicker-view {
-                        .days-of-week {
-                            .dow {
-                                color: var(--gx-primary-brand);
-                                font-size: 0.75rem;
-                            }
-                        }
-
-                        .datepicker-cell {
-                            &:not(.day) {
-                                height: 3.5rem;
-                            }
-
-                            &.focused:not(.selected) {
-                                background-color: var(--gx-primary-brand);
-                                color: var(--gx-black-100);
-                            }
-
-                            &.selected {
-                                background-color: var(--gx-primary-brand);
-                            }
-
-                            &.disabled {
-                                color: var(--gx-gray-300);
-                            }
-                        }
-                    }
-
-                    .datepicker-grid {
-                        .day {
-                            color: var(--gx-neutral-100);
-                            font-size: 0.75rem;
-
-                            &.selected {
-                                background-color: var(--gx-primary-brand);
-                                color: var(--gx-black-100);
-                            }
-
-                            &.prev,
-                            &.next {
-                                color: var(--gx-gray-300);
-                            }
-
-                            &:hover {
-                                background-color: var(--gx-gray-400);
-                            }
-                        }
-                    }
-
-                    .datepicker-cell {
-                        &.range {
-                            background-color: var(--gx-gray-200);
-                        }
-
-                        &.range-end:not(.selected) {
-                            background-color: #6c757d;
-                        }
-                    }
-                }
-            }
-        }
-
         .input-daterange {
             .startDate {
                 &.form-control {
@@ -125,26 +43,6 @@
                 height: 38px;
                 display: flex;
                 align-items: center;
-            }
-        }
-
-        .datepicker-footer {
-            background-color: var(--gx-neutral-600);
-            padding: 8px 4px;
-
-            button {
-                margin-top: 0;
-                width: 100%;
-                border: 1px solid var(--gx-base-border-mood-theme);
-
-                &:hover {
-                    border: 1px solid var(--gx-base-border-mood-theme);
-                }
-            }
-
-            .clear-button {
-                background-color: var(--gx-gray-400);
-                color: var(--gx-black-100);
             }
         }
     }
