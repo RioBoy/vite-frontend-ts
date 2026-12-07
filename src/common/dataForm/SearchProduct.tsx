@@ -214,9 +214,9 @@ const SearchProduct: FC<SearchProductProps> = (props) => {
 
     useEffect(() => {
         if (!isEmpty(dataProduct)) {
-            !isEmpty(dataProduct?.[keySelected]) && isEdit
-                ? _handleSearch(dataProduct?.[keySelected])
-                : null
+            if (!isEmpty(dataProduct?.[keySelected]) && isEdit) {
+                _handleSearch(dataProduct?.[keySelected])
+            }
         } else {
             _handleSelected({})
         }
@@ -256,11 +256,9 @@ const SearchProduct: FC<SearchProductProps> = (props) => {
                         : []
                 }
                 onChange={(selected: SearchProductResponse[]) => {
-                    isOnlyChoose && !isEmpty(selected[0])
-                        ? _handleSelected(selected[0])
-                        : !isOnlyChoose
-                        ? _handleSelected(selected[0])
-                        : null
+                    if (!isOnlyChoose || !isEmpty(selected[0])) {
+                        _handleSelected(selected[0])
+                    }
                 }}
                 filterBy={(option, props) => {
                     return _handleFilter(option)

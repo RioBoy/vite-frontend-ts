@@ -114,7 +114,9 @@ const SearchEmployee: FC<SearchEmployeeProps> = (props) => {
     }
 
     const _handleSelected = (newData: SearchEmployeeResponse) => {
-        !isOnlyChoose ? setSelectedData([newData]) : null
+        if (!isOnlyChoose) {
+            setSelectedData([newData])
+        }
         _handleChange(newData?.[keyName] || '', newData)
     }
 
@@ -200,9 +202,9 @@ const SearchEmployee: FC<SearchEmployeeProps> = (props) => {
 
     useEffect(() => {
         if (!isEmpty(dataEmployee)) {
-            !isEmpty(dataEmployee?.fullName) && isEdit
-                ? _handleSearch(dataEmployee?.fullName)
-                : null
+            if (!isEmpty(dataEmployee?.fullName) && isEdit) {
+                _handleSearch(dataEmployee?.fullName)
+            }
         } else {
             _handleSelected({})
         }
@@ -244,11 +246,9 @@ const SearchEmployee: FC<SearchEmployeeProps> = (props) => {
                         : []
                 }
                 onChange={(selected: SearchEmployeeResponse[]) => {
-                    isOnlyChoose && !isEmpty(selected[0])
-                        ? _handleSelected(selected[0])
-                        : !isOnlyChoose
-                        ? _handleSelected(selected[0])
-                        : null
+                    if (!isOnlyChoose || !isEmpty(selected[0])) {
+                        _handleSelected(selected[0])
+                    }
                 }}
                 filterBy={(option, props) => {
                     return _handleFilter(option)

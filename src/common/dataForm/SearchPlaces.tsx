@@ -51,9 +51,9 @@ const SearchPlaces: FC<SearchPlacesProps> = (props) => {
         ) {
             ctx.__handleChange(props.name, value)
         } else {
-            isFunction(actions.onChange)
-                ? actions.onChange(props.name, value)
-                : null
+            if (isFunction(actions.onChange)) {
+                actions.onChange(props.name, value)
+            }
         }
     }
 

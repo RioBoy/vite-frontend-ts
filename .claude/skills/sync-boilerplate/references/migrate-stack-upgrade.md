@@ -1,4 +1,4 @@
-# Migrasi Stack: React 19, React Router 7, Vite 8, Bootstrap 6
+# Migrasi Stack: React 19, React Router 7, Vite 8, Bootstrap 6, ESLint 10
 
 Panduan untuk project turunan yang masih memakai stack lama boilerplate (`arbimauday/boilerplate-vite-ts`): React 18, `react-router-dom` 6, Vite 5, Bootstrap 5 + paket `gx-core-theme`. Boilerplate baru (`vite-frontend-ts`) sudah melewati semua langkah ini; urutan di sini sama dengan urutan pengerjaannya (`docs/roadmap-upgrade.md` di boilerplate).
 
@@ -6,12 +6,12 @@ Dijalankan dari langkah 2 `SKILL.md` jika `package.json` project masih berisi `r
 
 ## Sebelum Mulai
 
--   **Varian MFE.** Remote module berbagi React, Router, dan Bootstrap dengan host (singleton), jadi project varian `mfe` baru boleh dimigrasi setelah **host** (base app GX ONE) naik ke React 19, `react-router` 7, `@module-federation/vite`, dan Bootstrap 6. Tanyakan status host ke user; jika belum, hentikan. Langkah 1–5 berlaku untuk kedua varian, lalu kerjakan bagian _Khusus Varian MFE_ di bawah.
+-   **Varian MFE.** Remote module berbagi React, Router, dan Bootstrap dengan host (singleton), jadi project varian `mfe` baru boleh dimigrasi setelah **host** (base app GX ONE) naik ke React 19, `react-router` 7, `@module-federation/vite`, dan Bootstrap 6. Tanyakan status host ke user; jika belum, hentikan. Langkah 1–6 berlaku untuk kedua varian, lalu kerjakan bagian _Khusus Varian MFE_ di bawah.
 -   **Node ≥ 22.12** di lokal dan CI (Vite 8). Cek `node -v`.
 -   Working tree bersih, branch kerja sendiri: `git switch -c task/upgrade-stack`.
 -   **Sinkron kategori A dulu** (langkah 4 `SKILL.md`) supaya `check-standard.mjs` sudah berisi GX17 dan GX18, serta `docs/theme-bootstrap6.md` sudah ada. Keduanya dipakai sebagai daftar kerja.
 -   Catat baseline: `npx tsc -p tsconfig.app.json --noEmit`, `npm run build`, `npm run check:standard -- --json > /tmp/baseline.json` (jumlah error per aturan).
--   Commit setiap tahap terpisah (mis. `chore(build): vite 8`, `feat: react 19`, `feat(route): react-router 7`, `feat(theme): bootstrap 6`), supaya mudah dibatalkan per tahap.
+-   Commit setiap tahap terpisah (mis. `chore(build): vite 8`, `feat: react 19`, `feat(route): react-router 7`, `feat(theme): bootstrap 6`, `chore(lint): eslint 10`), supaya mudah dibatalkan per tahap.
 
 Acuan file boilerplate dibaca dengan `git show boilerplate/<branch>:<path>` (`<branch>` = `master` atau `mfe`, langkah 1 `SKILL.md`). Daftar file bersama yang berubah sejak boilerplate lama:
 
@@ -85,6 +85,19 @@ Bagian terbesar. Acuan lengkapnya `docs/theme-bootstrap6.md` (struktur theme, la
 6. **Markup di `page/` dan komponen milik project**: jalankan `npm run check:standard`, lalu perbaiki semua temuan **GX18** dengan tabel `docs/theme-bootstrap6.md` §4. Setiap temuan sudah menyebut padanannya (`col-md-6` → `md:col-6`, `btn-primary` → `btn-solid theme-primary`, `dropdown-item` → `menu-item`, ...). Markup modal/off-canvas/dropdown buatan sendiri sebaiknya diganti komponen `Modal*`, `OffCanvas*`, `DropdownBtnPrimary`, bukan ditulis ulang manual.
 7. **Cek visual**: buka `/example/theme-preview` dan halaman project di mode terang dan gelap. Jika folder `page/example/` sudah dihapus, ambil sementara `page/example/themePreview/` beserta path dan route-nya dari boilerplate, lalu hapus lagi setelah cek. Yang perlu diklik: menu/dropdown, tooltip, toast, modal, off-canvas (tutup lewat tombol, Escape, backdrop), tab, accordion, dan popup library (react-select, TreeSelect, phone input, time picker). Gejala umum dan penyebabnya ada di `docs/theme-bootstrap6.md` §8.
 
+## 5. ESLint 10
+
+Bisa dikerjakan terpisah dari langkah 1–4 (juga untuk project yang stack-nya sudah baru tapi masih punya `.eslintrc.cjs`).
+
+1. Catat baseline per aturan: `npx eslint . --ext ts,tsx -f json -o /tmp/lint-before.json`.
+2. Dependency: hapus `@typescript-eslint/eslint-plugin` dan `@typescript-eslint/parser`; pasang `eslint` ^10, `@eslint/js` ^10, `typescript-eslint` ^8, `eslint-plugin-react-hooks` ^7, `eslint-plugin-react-refresh` ^0.5, `globals`. `typescript-eslint` 8 butuh TypeScript `< 6.1`.
+3. Hapus `.eslintrc.cjs`, ambil `eslint.config.js` dari boilerplate (`git checkout boilerplate/<branch> -- eslint.config.js`). Jika `.eslintrc.cjs` project punya aturan tambahan, pindahkan ke blok `rules`.
+4. `package.json` script `lint`: buang `--ext ts,tsx` (opsi ini tidak ada di flat config).
+5. Aturan baru di preset:
+    - `no-useless-assignment` dan `@typescript-eslint/no-unused-expressions`: perbaiki. Statement `cond ? fn() : null` → `if (cond) { fn() }`. Untuk file bersama, ambil versi boilerplate.
+    - Aturan React Compiler dari `react-hooks` 7 (`set-state-in-effect`, `static-components`, `refs`, `purity`, `immutability`): catat jumlahnya sebagai baseline baru, jangan diperbaiki di langkah ini.
+6. Bandingkan dengan baseline: aturan lama (`no-explicit-any`, `exhaustive-deps`, `react-refresh`) tidak boleh bertambah.
+
 ## Khusus Varian MFE
 
 Acuan: branch `mfe` boilerplate dan `README.md` root bagian _Module Federation (host contract)_.
@@ -100,7 +113,7 @@ Acuan: branch `mfe` boilerplate dan `README.md` root bagian _Module Federation (
 5. **Env**: `VITE_ROUTE_APP=/<service>` dan `VITE_DOMAIN_URL` tetap seperti project lama.
 6. **Uji dengan host**: build remote, jalankan `vite preview`, lalu muat dari host yang sudah di-upgrade (atau host lokal minimal dengan konfigurasi dari README). Cek: halaman tampil di `/<service>/*`, tidak ada error React #525 / _Invalid hook call_ (React ganda), CSS remote dimuat dari domain remote, menu dan dialog bekerja, dark mode.
 
-## 5. Verifikasi dan Catat
+## 6. Verifikasi dan Catat
 
 1. `npx tsc -p tsconfig.app.json --noEmit`, `npm run build`, `npm run check:standard` (GX17 dan GX18 harus 0), lint file yang diubah tidak bertambah masalah.
 2. `npm ls react react-dom`: hanya satu versi.

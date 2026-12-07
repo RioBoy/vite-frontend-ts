@@ -17,13 +17,15 @@ const useComponentInputConfigHook = (
     const _handleChange: any = (event: ChangeEvent<HTMLInputElement>) => {
         const { name, value } = eventChange(event)
 
-        isFunction(ctx.__handleChange) &&
-        !isEmpty(ctx.__value) &&
-        isNull(onChange)
-            ? ctx.__handleChange(name, value, event)
-            : !isNull(onChange)
-            ? onChange(name, value, event)
-            : null
+        if (
+            isFunction(ctx.__handleChange) &&
+            !isEmpty(ctx.__value) &&
+            isNull(onChange)
+        ) {
+            ctx.__handleChange(name, value, event)
+        } else if (!isNull(onChange)) {
+            onChange(name, value, event)
+        }
     }
 
     return {

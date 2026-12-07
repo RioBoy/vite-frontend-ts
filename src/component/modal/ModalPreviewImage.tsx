@@ -18,7 +18,9 @@ const ModalPreviewImage: FC<ModalPreviewImageProps> = ({
     const [isZoom, setIsZoom] = useState(false)
 
     useEffect(() => {
-        isZoom ? setIsZoom(false) : null
+        if (isZoom) {
+            setIsZoom(false)
+        }
 
         if (isDisableAction) {
             const modalElement = modalRef.current

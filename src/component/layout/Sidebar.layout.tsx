@@ -17,7 +17,9 @@ const SidebarLayout = () => {
             const isMobileSide = window.matchMedia(
                 '(max-width: 1024px)',
             ).matches
-            isMobileSide ? autoRunSidebarRemoveOverlay() : null
+            if (isMobileSide) {
+                autoRunSidebarRemoveOverlay()
+            }
         }
     }, [])
 
