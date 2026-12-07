@@ -174,9 +174,7 @@ const useUploadFileFormRequestHook = ({
         })
 
         setDataFiles((prevState) => {
-            let newPrevState = [...prevState]
-
-            newPrevState = attachments.map((vm, idxFile) => {
+            const newPrevState = attachments.map((vm, idxFile) => {
                 return {
                     ...vm,
                     ...(withDeleted

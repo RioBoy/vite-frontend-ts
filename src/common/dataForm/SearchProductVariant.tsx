@@ -219,11 +219,11 @@ const SearchProductVariant: FC<SearchProductVariantProps> = (props) => {
 
     useEffect(() => {
         if (!isEmpty(dataProductVariant)) {
-            !isEmpty(dataProductVariant?.[keySelected]) && isEdit
-                ? _handleSearch(dataProductVariant?.[keySelected])
-                : isUsePreviousSelected
-                ? _handleSelected(dataProductVariant)
-                : null
+            if (!isEmpty(dataProductVariant?.[keySelected]) && isEdit) {
+                _handleSearch(dataProductVariant?.[keySelected])
+            } else if (isUsePreviousSelected) {
+                _handleSelected(dataProductVariant)
+            }
         } else {
             _handleSelected({})
         }
@@ -265,11 +265,9 @@ const SearchProductVariant: FC<SearchProductVariantProps> = (props) => {
                         : []
                 }
                 onChange={(selected: SearchProductVariantResponse[]) => {
-                    isOnlyChoose && !isEmpty(selected[0])
-                        ? _handleSelected(selected[0])
-                        : !isOnlyChoose
-                        ? _handleSelected(selected[0])
-                        : null
+                    if (!isOnlyChoose || !isEmpty(selected[0])) {
+                        _handleSelected(selected[0])
+                    }
                 }}
                 filterBy={(option, props) => {
                     return _handleFilter(option)

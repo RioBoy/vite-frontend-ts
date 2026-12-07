@@ -38,7 +38,7 @@ Urutan kerja yang disepakati (2026-12-07). Satu poin satu branch `task/<scope>`,
 | #   | Pekerjaan                                                                                                                                                                                                                                                                              | Status   |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
 | 1   | Uji browser React 19 sisa: typeahead (`AsyncTypeahead` lewat `SearchEmployee` dengan API di-mock, `Typeahead` sync), Leaflet (`/example/open-street-map`, `/example/coverage-area-osm`), Google Maps + `SearchPlaces`, `CustomLineChart` / `CustomPieChart` / `CustomVerticalBarChart` | Selesai  |
-| 2   | **ESLint 10** (flat config `eslint.config.js`) + `typescript-eslint` 8 + `eslint-plugin-react-hooks` 7, ganti `.eslintrc.cjs`. Baseline lint seluruh project tidak boleh bertambah                                                                                                     | -        |
+| 2   | **ESLint 10** (flat config `eslint.config.js`) + `typescript-eslint` 8 + `eslint-plugin-react-hooks` 7, ganti `.eslintrc.cjs`. Baseline lint seluruh project tidak boleh bertambah                                                                                                     | Selesai  |
 | 3   | **React Compiler**: `babel-plugin-react-compiler` + `@rolldown/plugin-babel` (peer opsional `@vitejs/plugin-react` 6). Setelah poin 2 supaya pelanggaran _Rules of React_ terlihat lebih dulu                                                                                          | -        |
 | 4   | **antd 6**: `SelectTreeOption` (`popupClassName`, `showSearch`), CSS variable `_tree-select.custom.scss`, hapus `@ant-design/v5-patch-for-react-19` dari `main.tsx` (dan `ShareApp.tsx` di `mfe`)                                                                                      | -        |
 | 5   | **Datepicker**: `flatpickr` / `vanillajs-datepicker` → `vanilla-calendar-pro`. Props `FormInputDatePicker`, `FormInputDateRangePicker`, `FormInputTimePicker` tetap                                                                                                                    | -        |
@@ -48,6 +48,12 @@ Catatan hasil uji poin 1:
 
 -   Typeahead: menu, pilih opsi, `onChange`, dan navigasi keyboard jalan di React 19 tanpa error/warning. Menu memakai class `dropdown-menu` bawaan library; tampilannya sudah diatur lewat `.rbt-menu` di theme.
 -   Google Maps memberi warning bahwa `google.maps.places.SearchBox` (dipakai `StandaloneSearchBox` di `SearchPlaces`) **tidak tersedia untuk pelanggan baru sejak 1 Maret 2025**. Key yang ada masih jalan; project dengan key baru perlu pindah ke Places API baru (`PlaceAutocompleteElement`).
+
+Catatan hasil poin 2:
+
+-   Lint seluruh project: aturan lama tetap 318 (`no-explicit-any` 263, `exhaustive-deps` 49, `react-refresh` 6). Ditambah 44 temuan aturan React Compiler dari `react-hooks` 7: `set-state-in-effect` 30, `refs` 6, `static-components` 4, `purity` 3, `immutability` 1. Temuan ini dikerjakan di poin 3, karena butuh uji perilaku di browser dan menyangkut hook inti (`useDataList`, `useDataDetail`) serta `Main.menu.tsx` (komponen menu didefinisikan di dalam komponen).
+-   Aturan baru non-compiler sudah diperbaiki: `no-useless-assignment` (3) dan `@typescript-eslint/no-unused-expressions` (28; opsi `allowShortCircuit` + `allowTernary`, sisanya `cond ? fn() : null` diubah jadi `if`).
+-   Lint seluruh project ±6 detik (sebelumnya memakai `parserOptions.project`, padahal tidak ada aturan bertipe).
 
 Diputuskan tidak dikerjakan:
 

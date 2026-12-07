@@ -56,13 +56,7 @@ export const copyClipboard = (
     isCopyMap: boolean = false,
 ) => {
     if (data) {
-        let clipBoardText = ''
-
-        if (isCopyMap) {
-            clipBoardText = dataCoordinate(data)
-        } else {
-            clipBoardText = data
-        }
+        const clipBoardText = isCopyMap ? dataCoordinate(data) : data
 
         copyTextToClipboard(clipBoardText)
         notifySuccess('Copied to clipboard!')

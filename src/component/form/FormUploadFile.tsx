@@ -421,17 +421,14 @@ const FormUploadFile: FC<FormUploadFileProps> = (props) => {
     const _handleRemove = (index: number = -1) => {
         const newPreviewFiles = [...previewFiles]
 
-        let removeDataValue = []
-
         if (index > -1) {
             newPreviewFiles.splice(index, 1)
             setPreviewFiles(newPreviewFiles)
 
+            const removeDataValue = isArray(dataValue) ? [...dataValue] : ['']
+
             if (isArray(dataValue)) {
-                removeDataValue = [...dataValue]
                 removeDataValue.splice(index, 1)
-            } else {
-                removeDataValue = ['']
             }
 
             _handleChange(removeDataValue)
