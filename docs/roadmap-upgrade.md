@@ -87,6 +87,7 @@ Catatan hasil poin 5:
 -   Lint seluruh project: 307 (`no-explicit-any` 255, `exhaustive-deps` 46, `react-refresh` 6); tipe vanillajs dan `any` di komponen datepicker hilang.
 -   Uji browser (API di-mock): pilih/hapus tanggal, nilai `dd/mm/yyyy` sampai ke form, batas From–To, _Clear All_ di `/example/test` menyinkronkan input dan kalender, kalender di dalam dialog `ModalAdvanceFilter` (terpasang di dialog, di atas backdrop), terang dan gelap. Contoh baru di `/example/theme-preview` (Library pihak ketiga).
 -   Input range di `ModalAdvanceFilter` terpotong (`07/11/`, masalah lama, sudah ada di `master` sebelum poin 5), diperbaiki di `task/advance-filter-daterange`: `width=''` dari `AdvanceSearch` menimpa default 650px `ModalMiddle` sehingga dialog jatuh ke 500px (sekarang `''` kembali ke default), dan `.row` range memakai `gx-0` karena gutter Bootstrap 6 berupa `gap` sehingga `pe-0`/`ps-0` tidak merapatkan input dengan kotak _to_.
+-   `ConfirmAuthExpired` memakai `width="300"` (string tanpa `px`), sehingga `--dialog-width` tidak sah dan modal tampil 500px. Diperbaiki di `task/auth-expired-width`: pemanggil memakai `width={300}`, dan `ModalMiddle` memberi `px` pada string angka.
 
 Diputuskan tidak dikerjakan:
 
