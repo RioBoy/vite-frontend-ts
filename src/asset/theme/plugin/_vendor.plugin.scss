@@ -30,4 +30,8 @@
     @include meta.load-css('react-bootstrap-typeahead/css/Typeahead');
     @include meta.load-css('react-phone-input-2/lib/bootstrap');
     @include meta.load-css('react-nestable/dist/styles/index');
+    // Swiper (`CardSlider`): inti + modul Pagination dan Navigation
+    @include meta.load-css('swiper/scss');
+    @include meta.load-css('swiper/scss/pagination');
+    @include meta.load-css('swiper/scss/navigation');
 }

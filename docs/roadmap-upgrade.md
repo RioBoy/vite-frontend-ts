@@ -42,7 +42,8 @@ Urutan kerja yang disepakati (2026-12-07). Satu poin satu branch `task/<scope>`,
 | 3   | **React Compiler**: `babel-plugin-react-compiler` + `@rolldown/plugin-babel` (peer opsional `@vitejs/plugin-react` 6). Setelah poin 2 supaya pelanggaran _Rules of React_ terlihat lebih dulu                                                                                          | Selesai  |
 | 4   | **antd 6**: `SelectTreeOption` (`popupClassName`, `showSearch`), CSS variable `_tree-select.custom.scss`, hapus `@ant-design/v5-patch-for-react-19` dari `main.tsx` (dan `ShareApp.tsx` di `mfe`)                                                                                      | Selesai  |
 | 5   | **Datepicker**: `vanillajs-datepicker` → Bootstrap 6 Datepicker (`vanilla-calendar-pro`) lewat `useDatePickerHook`. Date range = dua kalender terhubung. `FormInputTimePicker` tetap `flatpickr` (keputusan 2026-12-07). Props tetap                                                   | Selesai  |
-| 6   | **TypeScript 7**: menunggu `typescript-eslint` mendukung TS ≥ 7 (8.74 baru `< 6.1`)                                                                                                                                                                                                    | Tertahan |
+| 6   | **TypeScript 6.0** (`~6.0.3`, versi jembatan ke TS 7; keputusan 2026-12-07). Import CSS Swiper dari `CardSlider.tsx` dipindah ke `plugin/_vendor.plugin.scss`                                                                                                                          | Selesai  |
+| 7   | **TypeScript 7**: menunggu `typescript-eslint` stable mendukung TS 7 (8.74 baru `< 6.1`; canary memakai alias `@typescript/native` → TS ≥ 7.1 beta). TS 7.0 tidak punya API compiler JS lama yang dipakai parser ESLint                                                                | Tertahan |
 
 Catatan hasil uji poin 1:
 
@@ -88,6 +89,13 @@ Catatan hasil poin 5:
 -   Uji browser (API di-mock): pilih/hapus tanggal, nilai `dd/mm/yyyy` sampai ke form, batas From–To, _Clear All_ di `/example/test` menyinkronkan input dan kalender, kalender di dalam dialog `ModalAdvanceFilter` (terpasang di dialog, di atas backdrop), terang dan gelap. Contoh baru di `/example/theme-preview` (Library pihak ketiga).
 -   Input range di `ModalAdvanceFilter` terpotong (`07/11/`, masalah lama, sudah ada di `master` sebelum poin 5), diperbaiki di `task/advance-filter-daterange`: `width=''` dari `AdvanceSearch` menimpa default 650px `ModalMiddle` sehingga dialog jatuh ke 500px (sekarang `''` kembali ke default), dan `.row` range memakai `gx-0` karena gutter Bootstrap 6 berupa `gap` sehingga `pe-0`/`ps-0` tidak merapatkan input dengan kotak _to_.
 -   `ConfirmAuthExpired` memakai `width="300"` (string tanpa `px`), sehingga `--dialog-width` tidak sah dan modal tampil 500px. Diperbaiki di `task/auth-expired-width`: pemanggil memakai `width={300}`, dan `ModalMiddle` memberi `px` pada string angka.
+
+Catatan hasil poin 6:
+
+-   `typescript` 5.9.3 → 6.0.3 (`~6.0.3`, karena `typescript-eslint` 8.74 butuh `< 6.1`). tsconfig tidak perlu diubah: tidak ada opsi yang deprecated di TS 6, dan `strict: false` / `types: ["node"]` sudah ditulis eksplisit.
+-   Satu-satunya error baru: TS 6 memeriksa import efek samping (`noUncheckedSideEffectImports` aktif default), sehingga `import 'swiper/scss'` di `CardSlider.tsx` gagal. Import itu juga melanggar aturan theme (CSS library tidak diimpor dari TS), jadi CSS Swiper dipindah ke `plugin/_vendor.plugin.scss` (layer `components`, CSS +4,5 KB).
+-   Uji coba TS 7.0.2 lewat `npx`: hasil sama (hanya error Swiper), `tsc` sekitar 2x lebih cepat. Belum dipasang karena ESLint (poin 7).
+-   Lint 307 (tidak berubah), build, `check:standard`, React Compiler (233 fungsi, 0 dilewati) lolos.
 
 Diputuskan tidak dikerjakan:
 

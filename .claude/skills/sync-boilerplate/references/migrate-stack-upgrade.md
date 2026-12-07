@@ -1,4 +1,4 @@
-# Migrasi Stack: React 19, React Router 7, Vite 8, Bootstrap 6, ESLint 10, React Compiler, antd 6, Datepicker
+# Migrasi Stack: React 19, React Router 7, Vite 8, Bootstrap 6, ESLint 10, React Compiler, antd 6, Datepicker, TypeScript 6
 
 Panduan untuk project turunan yang masih memakai stack lama boilerplate (`arbimauday/boilerplate-vite-ts`): React 18, `react-router-dom` 6, Vite 5, Bootstrap 5 + paket `gx-core-theme`. Boilerplate baru (`vite-frontend-ts`) sudah melewati semua langkah ini; urutan di sini sama dengan urutan pengerjaannya (`docs/roadmap-upgrade.md` di boilerplate).
 
@@ -11,7 +11,7 @@ Dijalankan dari langkah 2 `SKILL.md` jika `package.json` project masih berisi `r
 -   Working tree bersih, branch kerja sendiri: `git switch -c task/upgrade-stack`.
 -   **Sinkron kategori A dulu** (langkah 4 `SKILL.md`) supaya `check-standard.mjs` sudah berisi GX17 dan GX18, serta `docs/theme-bootstrap6.md` sudah ada. Keduanya dipakai sebagai daftar kerja.
 -   Catat baseline: `npx tsc -p tsconfig.app.json --noEmit`, `npm run build`, `npm run check:standard -- --json > /tmp/baseline.json` (jumlah error per aturan).
--   Commit setiap tahap terpisah (mis. `chore(build): vite 8`, `feat: react 19`, `feat(route): react-router 7`, `feat(theme): bootstrap 6`, `chore(lint): eslint 10`, `feat: react compiler`, `feat: antd 6`, `feat(form): bootstrap datepicker`), supaya mudah dibatalkan per tahap.
+-   Commit setiap tahap terpisah (mis. `chore(build): vite 8`, `feat: react 19`, `feat(route): react-router 7`, `feat(theme): bootstrap 6`, `chore(lint): eslint 10`, `feat: react compiler`, `feat: antd 6`, `feat(form): bootstrap datepicker`, `chore: typescript 6`), supaya mudah dibatalkan per tahap.
 
 Acuan file boilerplate dibaca dengan `git show boilerplate/<branch>:<path>` (`<branch>` = `master` atau `mfe`, langkah 1 `SKILL.md`). Daftar file bersama yang berubah sejak boilerplate lama:
 
@@ -147,7 +147,18 @@ Setelah langkah 4 (Bootstrap 6) dan 6 (React Compiler). `vanillajs-datepicker` d
     - Gaya lama `.datepicker-dropdown`, `.datepicker-cell` di theme project dipindah ke token `--datepicker-*` pada `[data-vc='calendar']`.
 5. Uji: pilih dan hapus tanggal, nilai masuk ke form, reset form dari luar (mis. _Clear All_ `AdvanceSearch`), batas From–To, kalender di dalam modal, terang dan gelap.
 
-## 9. Verifikasi dan Catat
+## 9. TypeScript 6
+
+Setelah langkah 5 (ESLint 10). TS 7 belum dipakai karena `typescript-eslint` stable baru mendukung `< 6.1`.
+
+1. `npm install -D typescript@~6.0.3` (tilde: jangan sampai naik ke 6.1 sebelum `typescript-eslint` mendukungnya).
+2. `npx tsc -p tsconfig.app.json --noEmit`. Yang biasa muncul:
+    - `TS2882` pada import efek samping (`import 'paket/style.css'`): TS 6 memeriksanya secara default. Pindahkan CSS ke `plugin/_vendor.plugin.scss` (langkah 4.3); contoh boilerplate: `swiper/scss` dari `CardSlider.tsx`.
+    - `TS5101` opsi deprecated (`baseUrl`, `moduleResolution: "node"`, `target: "ES5"`, `downlevelIteration`, ...): ikuti `tsconfig.app.json` boilerplate.
+    - Default TS 6 berubah (`strict` aktif, `types` kosong): pastikan `strict` dan `types` ditulis eksplisit di tsconfig project.
+3. `npm run lint`: tidak boleh muncul peringatan versi TypeScript tidak didukung.
+
+## 10. Verifikasi dan Catat
 
 1. `npx tsc -p tsconfig.app.json --noEmit`, `npm run build`, `npm run check:standard` (GX17 dan GX18 harus 0), lint file yang diubah tidak bertambah masalah.
 2. `npm ls react react-dom`: hanya satu versi.

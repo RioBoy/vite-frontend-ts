@@ -55,7 +55,7 @@ Boilerplate untuk membuat aplikasi baru di platform GX ONE. Branch ini (`mfe`) a
 
 ## Tech Stack
 
--   React 19 + TypeScript (`strict: false`), React Compiler (`babel-plugin-react-compiler` lewat `@rolldown/plugin-babel`)
+-   React 19 + TypeScript 6.0 (`strict: false`; TS 7 menunggu dukungan `typescript-eslint`), React Compiler (`babel-plugin-react-compiler` lewat `@rolldown/plugin-babel`)
 -   Vite 8 (Rolldown, minify CSS lightningcss), Node ≥22.12. Module Federation lewat `@module-federation/vite` (remote `gxone-fe-<service>`, `vite.config.ts`)
 -   React Router v7 (paket `react-router`; `RouterProvider` dari `react-router/dom`). Jangan impor dari `react-router-dom`
 -   Zustand 5 (store data referensi)
