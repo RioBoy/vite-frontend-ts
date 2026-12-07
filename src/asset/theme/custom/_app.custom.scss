@@ -6,185 +6,189 @@
 // `--gx-*`, bukan `--bs-*`.
 // =============================================================================
 
+@use '../base/variable' as gx;
 @use './config-svg.custom' as configSvg;
 @use './color-status.custom' as colorStatus;
 @use './tree-select.custom' as treeSelect;
 @use './datepicker-dev.custom' as datepicker;
 
+// Varian mfe: dibungkus wrapper tema (`.customer`) agar tidak bocor ke host.
 @layer custom {
-    @include configSvg.svgStyle;
-    @include colorStatus.semanticColor;
-    @include treeSelect.treeSelectStyle;
-    @include datepicker.datepickerStyle;
+    @include gx.theme-wrapper {
+        @include configSvg.svgStyle;
+        @include colorStatus.semanticColor;
+        @include treeSelect.treeSelectStyle;
+        @include datepicker.datepickerStyle;
 
-    // Style aplikasi
-    // Kolom aksi tabel: tombol bertumpuk di mobile, sejajar rata kanan di desktop
-    .table-col-action {
-        display: flex;
-        flex-direction: column;
-        row-gap: 0.5rem;
-        align-items: flex-start;
+        // Style aplikasi
+        // Kolom aksi tabel: tombol bertumpuk di mobile, sejajar rata kanan di desktop
+        .table-col-action {
+            display: flex;
+            flex-direction: column;
+            row-gap: 0.5rem;
+            align-items: flex-start;
 
-        @media screen and (min-width: 768px) {
-            flex-direction: row;
-            justify-content: flex-end;
-            column-gap: 0.5rem;
-        }
-    }
-
-    // Text Editor
-    .quill-editor {
-        border: 1px solid var(--gx-neutral-400);
-        border-radius: 12px;
-        background-color: var(--gx-body-bg);
-
-        .ql-toolbar {
-            border: none;
-            border-bottom: 1px solid var(--gx-neutral-400);
-            border-radius: 12px 12px 0 0;
-            background: var(--gx-body-bg);
+            @media screen and (min-width: 768px) {
+                flex-direction: row;
+                justify-content: flex-end;
+                column-gap: 0.5rem;
+            }
         }
 
-        .ql-container {
-            border: none;
-            border-radius: 0 0 12px 12px;
-            min-height: 200px;
-        }
+        // Text Editor
+        .quill-editor {
+            border: 1px solid var(--gx-neutral-400);
+            border-radius: 12px;
+            background-color: var(--gx-body-bg);
 
-        .ql-editor {
-            font-size: 16px;
-            color: var(--gx-neutral-200);
-
-            &.ql-blank::before {
-                font-size: 16px;
-                color: var(--gx-neutral-400);
-                content: attr(data-placeholder);
+            .ql-toolbar {
+                border: none;
+                border-bottom: 1px solid var(--gx-neutral-400);
+                border-radius: 12px 12px 0 0;
+                background: var(--gx-body-bg);
             }
 
-            p {
+            .ql-container {
+                border: none;
+                border-radius: 0 0 12px 12px;
+                min-height: 200px;
+            }
+
+            .ql-editor {
                 font-size: 16px;
                 color: var(--gx-neutral-200);
-            }
-        }
-    }
 
-    // Open Street Map
-    .custom-open-street-map {
-        // Leaflet pane memakai z-index 400+, dikunci agar overlay tetap di atas peta
-        .leaflet-container {
-            z-index: 0;
-        }
+                &.ql-blank::before {
+                    font-size: 16px;
+                    color: var(--gx-neutral-400);
+                    content: attr(data-placeholder);
+                }
 
-        .over-map-search-result {
-            position: absolute;
-            top: 50px;
-            right: 0;
-            z-index: 99;
-            width: 350px;
-            max-height: 240px;
-            margin-right: 10px;
-            overflow-y: auto;
-            background: var(--gx-white-100);
-            border-radius: 12px;
-            box-shadow: 0px 5px 19px -4px rgba(0, 0, 0, 0.4);
-        }
-
-        .over-map-search-result-item {
-            display: block;
-            width: 100%;
-            padding: 0.5rem 0.75rem;
-            font-size: 12px;
-            text-align: left;
-            color: var(--gx-neutral-200);
-            background: transparent;
-            border: 0;
-            border-bottom: 1px solid var(--gx-neutral-500);
-
-            &:last-child {
-                border-bottom: 0;
-            }
-
-            &:hover {
-                background: var(--gx-neutral-500);
+                p {
+                    font-size: 16px;
+                    color: var(--gx-neutral-200);
+                }
             }
         }
 
-        .over-map-fullscreen {
-            position: absolute;
-            right: 10px;
-            bottom: 30px;
-            z-index: 99;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 34px;
-            height: 34px;
-            color: var(--gx-neutral-100);
-            background: var(--gx-white-100);
-            border: 0;
-            border-radius: 4px;
-            box-shadow: 0px 5px 19px -4px rgba(0, 0, 0, 0.4);
-        }
-
-        .leaflet-popup-content {
-            min-width: 220px;
-        }
-    }
-
-    .open-street-map-wrapper:fullscreen {
-        background: var(--gx-white-100);
-
+        // Open Street Map
         .custom-open-street-map {
-            height: 100vh;
+            // Leaflet pane memakai z-index 400+, dikunci agar overlay tetap di atas peta
+            .leaflet-container {
+                z-index: 0;
+            }
+
+            .over-map-search-result {
+                position: absolute;
+                top: 50px;
+                right: 0;
+                z-index: 99;
+                width: 350px;
+                max-height: 240px;
+                margin-right: 10px;
+                overflow-y: auto;
+                background: var(--gx-white-100);
+                border-radius: 12px;
+                box-shadow: 0px 5px 19px -4px rgba(0, 0, 0, 0.4);
+            }
+
+            .over-map-search-result-item {
+                display: block;
+                width: 100%;
+                padding: 0.5rem 0.75rem;
+                font-size: 12px;
+                text-align: left;
+                color: var(--gx-neutral-200);
+                background: transparent;
+                border: 0;
+                border-bottom: 1px solid var(--gx-neutral-500);
+
+                &:last-child {
+                    border-bottom: 0;
+                }
+
+                &:hover {
+                    background: var(--gx-neutral-500);
+                }
+            }
+
+            .over-map-fullscreen {
+                position: absolute;
+                right: 10px;
+                bottom: 30px;
+                z-index: 99;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 34px;
+                height: 34px;
+                color: var(--gx-neutral-100);
+                background: var(--gx-white-100);
+                border: 0;
+                border-radius: 4px;
+                box-shadow: 0px 5px 19px -4px rgba(0, 0, 0, 0.4);
+            }
+
+            .leaflet-popup-content {
+                min-width: 220px;
+            }
         }
-    }
 
-    // Ukuran dan posisi tetap komponen dasar (pengganti inline style statis)
-    .preview-file-frame {
-        height: 80vh;
-        width: 50vw;
-    }
+        .open-street-map-wrapper:fullscreen {
+            background: var(--gx-white-100);
 
-    .preview-pdf-frame {
-        height: 90vh;
-    }
+            .custom-open-street-map {
+                height: 100vh;
+            }
+        }
 
-    .spinner-border.spinner-size-15 {
-        width: 15px;
-        height: 15px;
-    }
+        // Ukuran dan posisi tetap komponen dasar (pengganti inline style statis)
+        .preview-file-frame {
+            height: 80vh;
+            width: 50vw;
+        }
 
-    .wp-btn-filter .btn-count-filter.nav-tab-count-badge {
-        top: -10px;
-        right: -16px;
-        min-width: 22px;
-        height: 22px;
-    }
+        .preview-pdf-frame {
+            height: 90vh;
+        }
 
-    .notification-dropdown-menu {
-        width: 300px;
-    }
+        .spinner-border.spinner-size-15 {
+            width: 15px;
+            height: 15px;
+        }
 
-    .modal-preview-image-button {
-        bottom: -40px;
-    }
+        .wp-btn-filter .btn-count-filter.nav-tab-count-badge {
+            top: -10px;
+            right: -16px;
+            min-width: 22px;
+            height: 22px;
+        }
 
-    .modal-preview-pdf-overlay {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        z-index: 5;
-        background: transparent;
-        pointer-events: none;
-    }
+        .notification-dropdown-menu {
+            width: 300px;
+        }
 
-    .table-col-width-250 {
-        width: 250px;
-    }
+        .modal-preview-image-button {
+            bottom: -40px;
+        }
 
-    .table-col-width-80 {
-        width: 80px;
+        .modal-preview-pdf-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            background: transparent;
+            pointer-events: none;
+        }
+
+        .table-col-width-250 {
+            width: 250px;
+        }
+
+        .table-col-width-80 {
+            width: 80px;
+        }
     }
 }

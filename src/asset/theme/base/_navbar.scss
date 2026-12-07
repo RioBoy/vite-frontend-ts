@@ -73,10 +73,6 @@
         }
     }
 
-    [data-bs-theme='dark'] .navbar-main {
-        border-bottom: 1px solid var(--gx-base-border-mood-theme);
-    }
-
     @include media-breakpoint-between(md, xl) {
         .navbar-main,
         .wp-bottom-footer,

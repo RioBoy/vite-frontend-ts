@@ -1,6 +1,7 @@
 // =============================================================================
 // GX Core Theme - Daftar style dasar
-// Urutan sama dengan gx-core-theme `base/_index.base.scss`.
+// Urutan sama dengan gx-core-theme `base/_index.base.scss`. `dark-mode` dimuat
+// terpisah di theme.scss (di luar wrapper tema).
 // Status port per file: docs/theme-bootstrap6.md.
 // =============================================================================
 
@@ -23,4 +24,3 @@
 @use 'button';
 @use 'notifyMessage';
 @use 'responsive-custom';
-@use 'dark-mode';
