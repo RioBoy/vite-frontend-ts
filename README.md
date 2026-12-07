@@ -90,82 +90,43 @@ VITE_STYLE_THEME_MODE=customer
 VITE_ROUTE_APP=
 ```
 
-**2. SCSS file — theme attribute & wrapper name** (`src/asset/theme/theme-config.scss`)
+`VITE_STYLE_THEME_MODE` becomes the `localStorage` prefix (`ls_customer_*`) and the Ant Design CSS variable key (`customer-antd`, `src/config/treeSelect.config.ts`).
+
+**2. SCSS file — Ant Design CSS variable override** (`src/asset/theme/custom/_tree-select.custom.scss`)
 
 ```scss
-$theme-attribute-name: 'data-bs-theme-customer';
-$theme-main-wrapper: 'customer';
-```
-
-**3. SCSS file — class wrapper style** (`src/asset/theme/theme-config.scss`)
-
-```scss
-.customer {
-    // Config Svg
-    @include configSvg.svgStyle;
-
-    // Config Color Status
-    @include colorStatus.semanticColor;
-
-    // Custom Style Here
-    .nested-menu {
-        .nestable-item-name {
-            .label-menu::before {
-                content: url('../image/icon/drag.svg');
-            }
-        }
-    }
-
-    // Config Date Picker
-    @import './custom/datepicker-dev.custom';
-}
-```
-
-**4. SCSS file — Ant Design CSS variable override** (`src/asset/theme/custom/_tree-select.custom.scss`)
-
-```scss
-// customer is the name of the service
-// if used in another service, replace it with
-// example -> [service_name]-antd.ant-tree-select-css-var
-// also, change the dark-mode config -> :root[data-bs-theme-[service_name]='dark']
-
 .customer-antd.ant-tree-select-css-var {
-    --ant-tree-select-node-hover-bg: var(--bs-gray-100);
+    --ant-tree-select-node-hover-bg: var(--gx-gray-100);
     --ant-select-internal_fixed_item_margin: 5px;
 }
-
-:root[data-bs-theme-customer='dark'] {
-    .customer-antd.ant-tree-select-css-var {
-        --ant-tree-select-node-hover-bg: var(--bs-gray-100);
-        --ant-tree-select-node-hover-color: #fff;
-    }
-}
 ```
 
-**5. `.env.development` & `.env.staging`** — service domain
+Replace `customer-antd` in both rules of this file (light and dark).
+
+**3. `.env.development` & `.env.staging`** — service domain
 
 ```dotenv
 DOMAIN=https://customer.gxone.globalxtreme-dev.net
 ```
 
-**6. `package.json`** — package name (and dev port if your service uses a different one)
+**4. `package.json`** — package name (and dev port if your service uses a different one)
 
 ```json
 "name": "gxone-fe-customer",
 "dev": "vite --port 7000",
 ```
 
-**7. `index.html`** — page title
+**5. `index.html`** — page title
 
 ```html
 <title>GX ONE - Customer Management</title>
 ```
 
-**8. `README.md`** — replace the title `# BOILERPLATE VITE + TYPESCRIPT` with the service name
+**6. `README.md`** — replace the title `# BOILERPLATE VITE + TYPESCRIPT` with the service name
 
-**9. `CLAUDE.md`** — opening description and dev port in _Commands_
+**7. `CLAUDE.md`** — opening description and dev port in _Commands_
 
-**10. `docs/general-specs/customer-general-spec.md`** — rename the file to `<service>-general-spec.md` and fill the title with the display name
+**8. `docs/general-specs/customer-general-spec.md`** — rename the file to `<service>-general-spec.md` and fill the title with the display name
 
 > 💡 **Tip**: Use your editor's _Find & Replace_ feature (e.g. `Ctrl/Cmd + Shift + F` in VS Code) to search for every occurrence of the word `customer`, but **replace it per location listed above**, not all at once. Some occurrences are domain data, not the service name (e.g. `customerUUID` and `VITE_LINK_REDIRECT_CUSTOMER` in `src/page/example/`), and the docs in `.claude/` and `docs/` mention `customer` as the example name.
 
