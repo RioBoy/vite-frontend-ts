@@ -36,7 +36,7 @@ const AdvanceSearch: FC<AdvanceSearchProps> = (props) => {
     const {
         id = MDGeneralAdvanceFilter,
         title = 'Advance Filter',
-        width = '',
+        width = 650,
         classNameForm = '',
         classNameModalDialog = '',
         colMDInputSearch = 'md:col-6',

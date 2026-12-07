@@ -17,7 +17,7 @@ const ModalAdvanceFilter: FC<ModalAdvanceFilterProps> = (props) => {
     const {
         id = MDGeneralAdvanceFilter,
         title = 'Advance Filter',
-        width = '',
+        width = 650,
         classNameModalDialog = '',
         colMDInputSearch = 'md:col-6',
         colMDDateRange = 'md:col-6',
