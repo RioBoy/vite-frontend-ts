@@ -1,9 +1,6 @@
 import { FC, Children } from 'react'
 import { Pagination, Navigation } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import 'swiper/scss'
-import 'swiper/scss/pagination'
-import 'swiper/scss/navigation'
 import joinClassNameHelper from '@/helper/base/joinClassName.helper'
 import {
     CardSliderDefaultProps,
