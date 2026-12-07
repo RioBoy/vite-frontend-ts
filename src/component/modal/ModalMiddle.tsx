@@ -9,6 +9,18 @@ const UITitle: FC<ModalUITitleProps> = ({ title = '', titleSecond = '' }) => (
     </div>
 )
 
+const DEFAULT_WIDTH = 650
+
+// Lebar kosong ('') kembali ke default. Tanpa ini `--dialog-width` kosong dan
+// dialog memakai lebar bawaan Bootstrap (500px).
+const _widthDialog = (width: string | number) => {
+    if (width === '' || width === null || width === undefined) {
+        return `${DEFAULT_WIDTH}px`
+    }
+
+    return typeof width === 'number' ? `${width}px` : width
+}
+
 // Bootstrap 6: <dialog class="dialog">. Dibuka/ditutup dengan actionModal(id).
 // Dialog native ada di top layer, jadi tidak perlu z-index untuk modal bertumpuk.
 const ModalMiddle: FC<ModalMiddleProps> = ({
@@ -23,7 +35,7 @@ const ModalMiddle: FC<ModalMiddleProps> = ({
     isScrollable = true,
     isSlideUp = false,
     classNameModalDialog = '',
-    width = 650,
+    width = DEFAULT_WIDTH,
     isHideClose = false,
     footerContent = null,
     classNameFooter = '',
@@ -31,7 +43,7 @@ const ModalMiddle: FC<ModalMiddleProps> = ({
     children,
 }) => {
     const styleWidth = {
-        '--dialog-width': typeof width === 'number' ? `${width}px` : width,
+        '--dialog-width': _widthDialog(width),
     } as CSSProperties
 
     return (

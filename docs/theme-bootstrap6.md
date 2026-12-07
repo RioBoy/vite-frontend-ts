@@ -144,35 +144,36 @@ Font **Inter** (Google Fonts, dimuat di `index.html`). Body 14px/20px. Utility: 
 
 Dipakai saat migrasi markup (Tahap 6.5) dan oleh project turunan (langkah lengkapnya di [migrate-stack-upgrade.md](../.claude/skills/sync-boilerplate/references/migrate-stack-upgrade.md)). Class di kolom kiri **tidak lagi distyle** Bootstrap 6. Sebagian besar dideteksi checker GX18 (`npm run check:standard`), termasuk `var(--bs-*)` di SCSS.
 
-| Bootstrap 5 / gx-core-theme lama                      | Bootstrap 6                                                                    |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `col-md-6`, `d-md-flex`, `mb-lg-0` (infix breakpoint) | `md:col-6`, `md:d-flex`, `lg:mb-0` (prefix breakpoint, lihat 2.4)              |
-| `btn-primary`, `btn-primary-brand`                    | `btn-solid theme-primary`                                                      |
-| `btn-outline-primary`                                 | `btn-outline theme-primary`                                                    |
-| `btn-danger`, `btn-outline-danger`                    | `btn-solid theme-danger`, `btn-outline theme-danger`                           |
-| `btn-neutral-300`, `btn-neutral-500`                  | `btn-solid theme-secondary`                                                    |
-| `btn-outline-neutral-300`                             | `btn-outline theme-secondary`                                                  |
-| `btn-blue-300`                                        | `btn-solid theme-blue`                                                         |
-| `btn-gray-400`, `btn-gray-700` (warna latar saja)     | `bg-gray-400`, `bg-gray-700`                                                   |
-| Tombol hapus/void bulat (`Btn*Circle`)                | `btn-subtle theme-danger`                                                      |
-| `text-primary`, `text-danger`, `text-reset`           | `fg-primary`, `fg-danger`, `fg-reset`                                          |
-| `text-white`, `text-black`                            | `text-white-full`, `text-black-100` (token GX, tetap putih/hitam di dark mode) |
-| `text-bg-neutral-500`                                 | `bg-neutral-500 text-neutral-100`                                              |
-| `.modal > .modal-dialog > .modal-content`             | `<dialog class="dialog">` + `.dialog-header/-body/-footer`                     |
-| `modal-dialog-centered`, `modal-dialog-scrollable`    | default dialog, `.dialog-scrollable`                                           |
-| `modal-content.bg-transparent` (preview gambar/file)  | `.dialog-transparent` (GX, `base/_dialog.scss`)                                |
-| `modal-lg`, `modal-xl`, `zIndex` modal                | prop `width` (`--dialog-width`); `<dialog>` selalu di top layer                |
-| `.offcanvas`, `offcanvas-start/end`                   | `<dialog class="drawer">`, `drawer-start/end`, `--drawer-width`                |
-| `.dropdown-menu > .dropdown-item`                     | `.menu > .menu-item` (`data-bs-toggle="menu"`, `data-bs-placement`)            |
-| `form-check-input` checkbox / radio / switch          | `<input class="check">`, `.radio`, `.switch`; bulat: `check checkbox-circle`   |
-| `form-select`                                         | `form-control` di `<select>`                                                   |
-| `spinner-border-sm`                                   | `spinner-border spinner-sm`                                                    |
-| `card-title`                                          | heading biasa (`h5`, `.title`)                                                 |
-| `accordion-collapse`, `collapse` (sidebar sub-menu)   | `collapse` + `show` (`data-bs-toggle="collapse"` tetap)                        |
-| `clearfix`                                            | `d-flow-root` atau flex                                                        |
-| `data-bs-toggle="modal"`, `"offcanvas"`, `"dropdown"` | `data-bs-toggle="dialog"`, `"drawer"`, `"menu"`                                |
-| `data-bs-dismiss="modal"`, `"offcanvas"`              | `data-bs-dismiss="dialog"`, `"drawer"`                                         |
-| Event `*.bs.modal`, `*.bs.offcanvas`, `*.bs.dropdown` | `*.bs.dialog`, `*.bs.drawer`, `*.bs.menu`                                      |
+| Bootstrap 5 / gx-core-theme lama                                       | Bootstrap 6                                                                    |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `col-md-6`, `d-md-flex`, `mb-lg-0` (infix breakpoint)                  | `md:col-6`, `md:d-flex`, `lg:mb-0` (prefix breakpoint, lihat 2.4)              |
+| `.row` dengan `pe-0` / `ps-0` / `px-0` di kolom untuk merapatkan kolom | `.row gx-0` (gutter Bootstrap 6 berupa `gap` di `.row`, bukan padding kolom)   |
+| `btn-primary`, `btn-primary-brand`                                     | `btn-solid theme-primary`                                                      |
+| `btn-outline-primary`                                                  | `btn-outline theme-primary`                                                    |
+| `btn-danger`, `btn-outline-danger`                                     | `btn-solid theme-danger`, `btn-outline theme-danger`                           |
+| `btn-neutral-300`, `btn-neutral-500`                                   | `btn-solid theme-secondary`                                                    |
+| `btn-outline-neutral-300`                                              | `btn-outline theme-secondary`                                                  |
+| `btn-blue-300`                                                         | `btn-solid theme-blue`                                                         |
+| `btn-gray-400`, `btn-gray-700` (warna latar saja)                      | `bg-gray-400`, `bg-gray-700`                                                   |
+| Tombol hapus/void bulat (`Btn*Circle`)                                 | `btn-subtle theme-danger`                                                      |
+| `text-primary`, `text-danger`, `text-reset`                            | `fg-primary`, `fg-danger`, `fg-reset`                                          |
+| `text-white`, `text-black`                                             | `text-white-full`, `text-black-100` (token GX, tetap putih/hitam di dark mode) |
+| `text-bg-neutral-500`                                                  | `bg-neutral-500 text-neutral-100`                                              |
+| `.modal > .modal-dialog > .modal-content`                              | `<dialog class="dialog">` + `.dialog-header/-body/-footer`                     |
+| `modal-dialog-centered`, `modal-dialog-scrollable`                     | default dialog, `.dialog-scrollable`                                           |
+| `modal-content.bg-transparent` (preview gambar/file)                   | `.dialog-transparent` (GX, `base/_dialog.scss`)                                |
+| `modal-lg`, `modal-xl`, `zIndex` modal                                 | prop `width` (`--dialog-width`); `<dialog>` selalu di top layer                |
+| `.offcanvas`, `offcanvas-start/end`                                    | `<dialog class="drawer">`, `drawer-start/end`, `--drawer-width`                |
+| `.dropdown-menu > .dropdown-item`                                      | `.menu > .menu-item` (`data-bs-toggle="menu"`, `data-bs-placement`)            |
+| `form-check-input` checkbox / radio / switch                           | `<input class="check">`, `.radio`, `.switch`; bulat: `check checkbox-circle`   |
+| `form-select`                                                          | `form-control` di `<select>`                                                   |
+| `spinner-border-sm`                                                    | `spinner-border spinner-sm`                                                    |
+| `card-title`                                                           | heading biasa (`h5`, `.title`)                                                 |
+| `accordion-collapse`, `collapse` (sidebar sub-menu)                    | `collapse` + `show` (`data-bs-toggle="collapse"` tetap)                        |
+| `clearfix`                                                             | `d-flow-root` atau flex                                                        |
+| `data-bs-toggle="modal"`, `"offcanvas"`, `"dropdown"`                  | `data-bs-toggle="dialog"`, `"drawer"`, `"menu"`                                |
+| `data-bs-dismiss="modal"`, `"offcanvas"`                               | `data-bs-dismiss="dialog"`, `"drawer"`                                         |
+| Event `*.bs.modal`, `*.bs.offcanvas`, `*.bs.dropdown`                  | `*.bs.dialog`, `*.bs.drawer`, `*.bs.menu`                                      |
 
 Library yang masih merender markup Bootstrap 5 diberi style GX sendiri, bukan lapisan kompatibilitas: `react-bootstrap-typeahead` (`.rbt-menu.dropdown-menu > .dropdown-item`, di `base/_partial.scss`).
 
