@@ -339,7 +339,22 @@ useEffect(() => {
 
 ### Styling
 
--   Pakai utility class Bootstrap dan `gx-core-theme` (`row`, `md:col-6`, `mb-2`, `fs-14`, `fw-500`, `text-neutral-100`, `bg-neutral-500`, ...). Tombol memakai komponen `Btn*`; pemetaan class Bootstrap 5 → 6 ada di `docs/theme-bootstrap6.md`.
+-   Pakai utility class Bootstrap 6 dan `gx-core-theme` (`row`, `md:col-6`, `mb-2`, `fs-14`, `fw-500`, `text-neutral-100`, `bg-neutral-500`, ...). Tombol memakai komponen `Btn*`.
+-   **Class Bootstrap 5 tidak lagi distyle.** Contoh lama, kode service lain, dan skill `design-system` masih memakainya; ganti sesuai tabel padanan di `docs/theme-bootstrap6.md` §4. Yang paling sering:
+
+    | Bootstrap 5                                 | Bootstrap 6                                                      |
+    | ------------------------------------------- | ---------------------------------------------------------------- |
+    | `col-md-6`, `d-lg-none`, `mb-md-0` (sufiks) | `md:col-6`, `lg:d-none`, `md:mb-0` (prefix; `xxl` → `2xl`)       |
+    | `btn-primary`, `btn-outline-danger`         | `btn-solid theme-primary`, `btn-outline theme-danger`            |
+    | `text-primary`, `text-white`                | `fg-primary`, `text-white-full` (atau token GX `text-<warna>`)   |
+    | `modal`, `modal-dialog`, `offcanvas`        | komponen `Modal*` / `OffCanvas*` (`<dialog class="dialog">`)     |
+    | `dropdown-menu > dropdown-item`             | `menu > menu-item`, `data-bs-toggle="menu"`                      |
+    | `form-check-input`, `form-select`           | `FormCheckbox` / `FormRadioButton`, `form-control` di `<select>` |
+    | `*.bs.modal`, `*.bs.offcanvas`              | `*.bs.dialog`, `*.bs.drawer`                                     |
+    | `var(--bs-<warna>)` (TS dan SCSS)           | `var(--gx-<warna>)`                                              |
+
+    Dicek checker GX18 di `.ts`/`.tsx` (string literal) dan `.scss`/`.css` (`--bs-*`).
+
 -   Style custom baru ditaruh di dalam class wrapper di `asset/theme/theme-config.scss` atau file `asset/theme/custom/_<nama>.custom.scss`.
 -   **Jangan menulis inline style** (`style={{ ... }}`, prop `otherStyle`, dll.) jika tidak diminta user. Jika inline style terasa perlu (termasuk untuk nilai dinamis), tanyakan ke user dulu sebelum menuliskannya.
 -   Pengecualian yang sudah disetujui: `otherStyle` di `BadgeStatusGeneral` untuk warna dari response API, lewat helper `backgroundColorAndColor<Nama>`. Detail: [composition.md](composition.md) bagian 2d.

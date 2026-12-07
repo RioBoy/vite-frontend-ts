@@ -55,7 +55,7 @@ Project mengambil **isi file** dari boilerplate (`boilerplate/<branch>`; URL rep
 6. Jangan commit kecuali diminta. Saran: `docs: sync docs dan specs dari boilerplate <hash>`.
 7. **Audit kepatuhan kode** (tawarkan setelah sinkron, sebaiknya setelah di-commit):
     - Dari diff langkah 2, daftar aturan yang baru atau berubah.
-    - Jalankan `npm run check:standard` (aturan GX01–GX17, menghormati `docs/standard-exceptions.md`), lalu cari pelanggaran aturan baru lain yang tidak bisa dicek mekanis (grep pola terkait, baca file relevan).
+    - Jalankan `npm run check:standard` (aturan GX01–GX18, menghormati `docs/standard-exceptions.md`), lalu cari pelanggaran aturan baru lain yang tidak bisa dicek mekanis (grep pola terkait, baca file relevan).
     - Tampilkan tabel **File → Aturan yang dilanggar → Usulan perbaikan → Spec terkait** (`docs/specs/NNN-<scope>` pemilik file, atau "tanpa spec").
     - **Jangan mengubah kode sebelum disetujui.** Fitur `Done` → tawarkan `change/YYYY-MM-DD-sync-standar.md` lewat skill `sdd`. Fitur `In Progress` → tawarkan memperbarui `plan.md` dan `tasks.md`.
     - Kerjakan hanya task yang disetujui, lalu verifikasi (`tsc`, `build`, `check:standard -- --changed`, lint file yang diubah).

@@ -62,6 +62,11 @@ const RULES = {
         'core.md Larangan, folder-structure.md Arah dependensi',
     ],
     GX17: ['iconsax-via-iconbase', 'error', 'coding-standard.md Icon'],
+    GX18: [
+        'no-bootstrap5-class',
+        'error',
+        'docs/theme-bootstrap6.md §4, coding-standard.md Styling',
+    ],
 }
 
 // Pengecualian bawaan aturan (bukan pengecualian project)
@@ -70,6 +75,94 @@ const ENV_ALLOWED_FILES = [
     'src/helper/base/pathFile.helper.ts',
 ]
 const LIBRARY_CLASS_PROPS = ['buttonClass', 'inputClass', 'popupClassName']
+
+// GX18: class Bootstrap 5 yang tidak lagi distyle Bootstrap 6 (padanan: docs/theme-bootstrap6.md §4).
+// Diperiksa per token di string literal; class GX yang mirip (dropdown-action, modal-preview-*,
+// text-lg, btn-small, border-sm-0) tidak cocok dengan pola di bawah.
+const BS_BREAKPOINT = '(sm|md|lg|xl|xxl)'
+const _bpPrefix = (breakpoint) => (breakpoint === 'xxl' ? '2xl' : breakpoint)
+const BS5_CLASS_RULES = [
+    [
+        new RegExp(`^(col|row-cols)-${BS_BREAKPOINT}(?:-(\\w+))?$`),
+        (m) =>
+            `${_bpPrefix(m[2])}:${m[1]}${
+                m[3] ? `-${m[3]}` : ''
+            } (prefix breakpoint)`,
+    ],
+    [
+        new RegExp(
+            `^(offset|order|d|flex|justify-content|align-items|align-self|align-content|float|text|m[tbsexy]?|p[tbsexy]?|g[xy]?|gap|row-gap|column-gap)-${BS_BREAKPOINT}-([\\w-]+)$`,
+        ),
+        (m) => `${_bpPrefix(m[2])}:${m[1]}-${m[3]} (prefix breakpoint)`,
+    ],
+    [
+        /^btn-(outline-)?(primary|secondary|success|danger|warning|info|light|dark|white|black|primary-brand|secondary-brand|(?:neutral|blue|gray|tint|success|danger|warning|info)-\d+)$/,
+        (m) =>
+            `btn-${
+                m[1] ? 'outline' : 'solid'
+            } theme-<warna> (mis. theme-primary, theme-danger, theme-secondary)`,
+    ],
+    [
+        /^text-(primary|secondary|success|danger|warning|info|light|dark|muted|body|reset|white|black)$/,
+        (m) =>
+            m[1] === 'white' || m[1] === 'black'
+                ? `text-${m[1] === 'white' ? 'white-full' : 'black-100'}`
+                : `fg-${m[1]} atau token GX (text-neutral-500, text-primary-brand)`,
+    ],
+    [/^text-bg-[\w-]+$/, () => 'bg-<warna> text-<warna>'],
+    [
+        /^modal-(dialog|content|header|body|footer|title|backdrop|fullscreen|sm|lg|xl)(-[\w-]+)?$/,
+        () =>
+            '<dialog class="dialog"> + dialog-header/-body/-footer (lewat komponen Modal*)',
+    ],
+    [
+        /^offcanvas-(start|end|top|bottom|header|body|title|backdrop)$/,
+        () => '<dialog class="drawer"> + drawer-start/end (lewat OffCanvas*)',
+    ],
+    [
+        /^dropdown-(menu|item|divider|header|toggle)(-[\w-]+)?$/,
+        () => 'menu > menu-item (data-bs-toggle="menu")',
+    ],
+    [/^form-select$/, () => 'form-control di <select>'],
+    [
+        /^form-(check|check-input|check-label|switch)$/,
+        () => 'check / radio / switch (lewat FormCheckbox, FormRadioButton)',
+    ],
+    [/^spinner-border-sm$/, () => 'spinner-border spinner-sm'],
+    [/^card-title$/, () => 'heading biasa (h5, .title)'],
+    [/^clearfix$/, () => 'd-flow-root atau flex'],
+    [
+        /^\w+\.bs\.(modal|offcanvas|dropdown)$/,
+        () => '*.bs.dialog, *.bs.drawer, *.bs.menu',
+    ],
+]
+// Nama komponen tunggal dianggap class hanya di atribut class/data-bs-* atau string berisi banyak class
+const BS5_COMPONENT_CLASS =
+    /^(modal|offcanvas|dropdown|dropup|dropend|dropstart)$/
+const BS5_COMPONENT_HINT = {
+    modal: 'dialog (data-bs-toggle/dismiss="dialog")',
+    offcanvas: 'drawer (data-bs-toggle/dismiss="drawer")',
+}
+const BS5_DROPDOWN_HINT =
+    'menu (data-bs-toggle="menu"; wrapper .dropdown tidak diperlukan)'
+// --bs-menu-* diset oleh JS Bootstrap 6 sendiri
+const BS5_CSS_VAR = /--bs-(?!menu-)[\w-]+/g
+const STRING_LITERAL =
+    /'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`/g
+const STYLE_EXTENSIONS = ['.scss', '.css']
+
+const _bootstrap5Hint = (token, isClassContext) => {
+    for (const [pattern, hint] of BS5_CLASS_RULES) {
+        const match = token.match(pattern)
+        if (match) return hint(match)
+    }
+    if (isClassContext && BS5_COMPONENT_CLASS.test(token))
+        return BS5_COMPONENT_HINT[token] ?? BS5_DROPDOWN_HINT
+    return null
+}
+
+const _cssVarHint = (name) =>
+    `${name} tidak dipakai Bootstrap 6; pakai --gx-* (palet GX) atau variabel komponen tanpa prefix (mis. --spinner-width)`
 
 // Argumen
 const _parseArgs = (argv) => {
@@ -491,7 +584,49 @@ const _checkFile = (file, legacyNames) => {
         }
     }
 
+    // GX18
+    for (const literal of code.matchAll(STRING_LITERAL)) {
+        const text = literal[0].slice(1, -1)
+        const before = code.slice(
+            Math.max(0, literal.index - 60),
+            literal.index,
+        )
+        const isClassContext =
+            /\b(?:className\w*|class|data-bs-(?:toggle|dismiss))\s*=\s*\{?\s*$/.test(
+                before,
+            ) ||
+            /\bjoinClassNameHelper\s*\(\s*$/.test(before) ||
+            /\S\s+\S/.test(text)
+        // Kutip dan tanda kurung ikut jadi pemisah: string di dalam template literal tetap terbaca
+        for (const token of text.matchAll(/[^\s{}$'"`(),?]+/g)) {
+            if (token[0].includes('--bs-')) continue
+            const hint = _bootstrap5Hint(token[0], isClassContext)
+            if (hint)
+                add(
+                    'GX18',
+                    literal.index + 1 + token.index,
+                    `'${token[0]}' milik Bootstrap 5 dan tidak distyle Bootstrap 6; pakai ${hint}`,
+                )
+        }
+    }
+    each('GX18', new RegExp(BS5_CSS_VAR.source, 'g'), (m) => _cssVarHint(m[0]))
+
     return findings
+}
+
+// Variabel --bs-* di stylesheet (GX18)
+const _checkStyle = (file) => {
+    const source = readFileSync(join(ROOT, file), 'utf8')
+    // Komentar diganti spasi supaya posisi baris tetap
+    const code = source
+        .replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '))
+        .replace(/\/\/[^\n]*/g, (c) => ' '.repeat(c.length))
+    return [...code.matchAll(new RegExp(BS5_CSS_VAR.source, 'g'))].map((m) => ({
+        rule: 'GX18',
+        file,
+        line: _lineAt(source, m.index),
+        message: _cssVarHint(m[0]),
+    }))
 }
 
 // Aturan penamaan file dan folder (GX10)
@@ -625,8 +760,13 @@ const codeFiles = files.filter((file) =>
 const legacyNames = _readLegacyNames()
 const exceptions = _readExceptions()
 
+const styleFiles = files.filter((file) =>
+    STYLE_EXTENSIONS.includes(extname(file)),
+)
+
 const all = [
     ...codeFiles.flatMap((file) => _checkFile(file, legacyNames)),
+    ...styleFiles.flatMap(_checkStyle),
     ..._checkNaming(files, legacyNames),
 ]
 const isExcepted = (finding) =>
@@ -636,5 +776,10 @@ const isExcepted = (finding) =>
 const findings = all.filter((finding) => !isExcepted(finding))
 const excepted = all.filter(isExcepted)
 
-const errorCount = _report(findings, excepted, codeFiles.length, args.json)
+const errorCount = _report(
+    findings,
+    excepted,
+    codeFiles.length + styleFiles.length,
+    args.json,
+)
 process.exit(errorCount ? 1 : 0)

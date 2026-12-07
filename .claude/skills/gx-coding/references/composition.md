@@ -356,8 +356,8 @@ page/<fitur>/
 ├── FormWrap (handleSubmit = buka review atau submit)
 │   ├── WrapFormContext
 │   │   └── .row
-│   │       ├── .col-md-5  section pendukung (sticky)
-│   │       └── .col-md-7 .wrap-card-space  section utama (Card)
+│   │       ├── .md:col-5  section pendukung (sticky)
+│   │       └── .md:col-7 .wrap-card-space  section utama (Card)
 │   └── FooterSubmit (contentColumnLeft = total, customContentRight = Cancel / Draft / Submit)
 └── CreatePortalLayout
     └── OffCanvasGeneral ringkasan sebelum submit (isUseFooter)
@@ -387,8 +387,8 @@ Dipakai jika detail punya beberapa tab atau aksi sendiri (bagian 1a); detail bia
 <Fitur>Detail.page
 ├── NavBreadcrumb (List → Detail, state pencarian list dibawa)
 ├── .row.align-items-center.justify-content-between.mb-4
-│   ├── .col-md          PageTitle "<Fitur> Detail"
-│   └── .col-12.col-md-auto  [aksi khusus] · Edit · Back
+│   ├── .md:col          PageTitle "<Fitur> Detail"
+│   └── .col-12.md:col-auto  [aksi khusus] · Edit · Back
 ├── LoadingNotAvailable (saat loading / detail kosong)  |  .wrap-card-space
 │                                                          ├── Card  info utama (judul, badge, HorizontalLoopDataLogic + objectListDetail)
 │                                                          └── CardNavTab (opsional, tidak dibungkus card lain)

@@ -34,6 +34,7 @@ Path di aturan ini dan di skill relatif terhadap `src/` (mis. `page/example/...`
 -   Update state dari nilai sebelumnya dengan bentuk fungsi (`setList((prev) => ...)`).
 -   Gabung class dengan `joinClassNameHelper(...)`, bukan konkatenasi string.
 -   Ikon `iconsax-react` dirender lewat `<IconBase icon={Nama} />`, bukan `<Nama />` langsung (React 19 mengabaikan `defaultProps` library).
+-   Class Bootstrap 6, bukan 5: breakpoint prefix (`md:col-6`), tombol `btn-solid|btn-outline theme-<warna>`, `fg-<warna>`, `menu`/`menu-item`, `var(--gx-*)`; class BS5 ditolak checker GX18 (padanan: `docs/theme-bootstrap6.md` §4).
 -   Pakai komponen di `component/` dan `common/` sebelum membuat yang baru (cek skill `design-system`).
 
 ## Penamaan singkat

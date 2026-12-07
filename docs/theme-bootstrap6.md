@@ -126,6 +126,8 @@ Bootstrap 6 sudah memakai nama seperti `--gray-100` dengan skala berbeda, jadi p
 | `var(--bs-body)`      | `var(--gx-body-bg)`                                      |
 | `var(--bs-<key>-rgb)` | `var(--gx-<key>)` (pakai `color-mix()` bila butuh alpha) |
 
+Variabel komponen Bootstrap 6 juga **tanpa prefix** (`--spinner-width`, `--btn-bg`, `--menu-min-width`), jadi override `--bs-spinner-width` dan sejenisnya tidak berpengaruh. Satu-satunya `--bs-*` yang masih ada adalah `--bs-menu-*`, diset JS Bootstrap untuk posisi menu. Checker GX18 menandai `--bs-*` lain di kode dan stylesheet.
+
 ### 3.3 Warna tema Bootstrap (`.theme-<warna>`)
 
 Dipakai button, badge, alert, dan komponen Bootstrap 6 lain: `primary` (`primary-brand`, teks hitam), `secondary` (`neutral-500`), `success`, `danger`, `warning`, `info`, `blue`.
@@ -136,7 +138,7 @@ Font **Inter** (Google Fonts, dimuat di `index.html`). Body 14px/20px. Utility: 
 
 ## 4. Padanan Class Bootstrap 5 → 6
 
-Dipakai saat migrasi markup (Tahap 6.5) dan oleh project turunan. Class di kolom kiri **tidak lagi distyle** Bootstrap 6.
+Dipakai saat migrasi markup (Tahap 6.5) dan oleh project turunan. Class di kolom kiri **tidak lagi distyle** Bootstrap 6. Sebagian besar dideteksi checker GX18 (`npm run check:standard`), termasuk `var(--bs-*)` di SCSS.
 
 | Bootstrap 5 / gx-core-theme lama                      | Bootstrap 6                                                                    |
 | ----------------------------------------------------- | ------------------------------------------------------------------------------ |

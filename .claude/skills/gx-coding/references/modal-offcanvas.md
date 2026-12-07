@@ -184,7 +184,7 @@ Sama dengan modal, tetapi:
         title="Edit"
         dataManual={vm}
         isManual
-        className="btn-neutral-500 text-black-100"
+        className="btn-solid theme-secondary"
         actions={{
             click: () => _handleToggleEdit(vm),
             toggleTooltip: (passId, passData) =>

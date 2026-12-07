@@ -1,6 +1,6 @@
 # Pengecualian Standar
 
-Daftar kode yang **sengaja** tidak mengikuti standar karena kasus khusus project. Dibaca oleh checker (`npm run check:standard`) dan oleh Claude sebelum audit atau rewrite. Penjelasan aturan GX01–GX16 ada di [ai-assisted.md](ai-assisted.md) bagian Checker Standar.
+Daftar kode yang **sengaja** tidak mengikuti standar karena kasus khusus project. Dibaca oleh checker (`npm run check:standard`) dan oleh Claude sebelum audit atau rewrite. Penjelasan aturan GX01–GX18 ada di [ai-assisted.md](ai-assisted.md) bagian Checker Standar.
 
 ## Aturan
 
