@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Boilerplate **GX ONE** (React 19 + TypeScript + Vite), varian **standalone** (branch `master`): aplikasi React dengan login dan route sendiri. Varian micro-frontend ada di branch `mfe` (lihat `docs/ai-assisted.md` bagian _Sumber Boilerplate_). Dipakai sebagai titik awal service baru. Kata `customer` di beberapa file adalah contoh nama service yang harus diganti (lihat `README.md` root, bagian _Service Naming Convention_).
+Boilerplate **GX ONE** (React 19 + TypeScript + Vite), varian **micro-frontend** (branch `mfe`): di-expose lewat Module Federation (`src/ShareApp.tsx`) dan dimuat base app GX ONE di `VITE_ROUTE_APP/*`; login sendiri hanya saat development. Varian standalone ada di branch `master` (lihat `docs/ai-assisted.md` bagian _Sumber Boilerplate_). Dipakai sebagai titik awal service baru. Kata `customer` di beberapa file adalah contoh nama service yang harus diganti (lihat `README.md` root, bagian _Service Naming Convention_).
 
 ## Langkah 0: Inisialisasi Service
 

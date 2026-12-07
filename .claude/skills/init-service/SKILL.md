@@ -5,7 +5,7 @@ description: Inisialisasi service baru dari boilerplate GX ONE (mengganti nama s
 
 # Inisialisasi Service
 
-Skill ini untuk varian **standalone** (branch `master`). Project varian `mfe` (ada `src/ShareApp.tsx` atau plugin federation di `vite.config.ts`) memakai checklist dari branch `mfe` boilerplate.
+Skill ini untuk varian **micro-frontend** (branch `mfe`): ada `src/ShareApp.tsx` dan plugin federation di `vite.config.ts`. Project varian standalone memakai checklist dari branch `master` boilerplate.
 
 Boilerplate memakai `customer` sebagai **nama service contoh**. Sebelum pekerjaan lain, project diinisialisasi dengan nama service sebenarnya. Status dan checklist disimpan di `docs/specs/000-project/bootstrap.md` (salinan dari [templates/bootstrap.md](templates/bootstrap.md)).
 
@@ -43,13 +43,13 @@ Status: `Belum diinisialisasi` → (`Menunggu instalasi`) → `Sudah diinisialis
 
 Project baru dibuat dengan **history bersih** (README root, _Installation_ Step 0): clone `--depth 1`, versi boilerplate dicatat di `.boilerplate-version`, `.git` dihapus, `git init`, remote `origin` ke repo service dan remote `boilerplate`. Langkah git itu dijalankan developer, bukan Claude. Claude hanya memeriksa dan bertanya:
 
-| Kondisi                                                                                    | Tindakan                                                                                                                                                                                                          |
-| ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `git remote get-url origin` masih mengarah ke repo boilerplate                             | Peringatkan (push bisa terkirim ke boilerplate). Berikan perintah README Step 0; jangan menghapus `.git` atau mengubah remote sendiri tanpa persetujuan eksplisit user                                            |
-| Ada history boilerplate (`git rev-list --count HEAD` > 1 dan commit-nya milik boilerplate) | Tanyakan apakah memang sengaja memakai history boilerplate. Jika tidak, berikan perintah README Step 0                                                                                                            |
-| Remote `boilerplate` belum ada                                                             | Tanya, lalu `git remote add boilerplate <url>` (URL dan `<branch>`: `docs/ai-assisted.md`, _Sumber Boilerplate_)                                                                                                  |
-| `.boilerplate-version` ada                                                                 | Pakai isinya sebagai **Versi boilerplate**, lalu hapus file itu di langkah Penutup                                                                                                                                |
-| `.boilerplate-version` tidak ada                                                           | Versi boilerplate = `git rev-parse --short boilerplate/<branch>` setelah `git fetch boilerplate <branch>` (`<branch>` = `master` untuk standalone), dan sebutkan ke user bahwa versi diambil dari remote saat ini |
+| Kondisi                                                                                    | Tindakan                                                                                                                                                                                                       |
+| ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `git remote get-url origin` masih mengarah ke repo boilerplate                             | Peringatkan (push bisa terkirim ke boilerplate). Berikan perintah README Step 0; jangan menghapus `.git` atau mengubah remote sendiri tanpa persetujuan eksplisit user                                         |
+| Ada history boilerplate (`git rev-list --count HEAD` > 1 dan commit-nya milik boilerplate) | Tanyakan apakah memang sengaja memakai history boilerplate. Jika tidak, berikan perintah README Step 0                                                                                                         |
+| Remote `boilerplate` belum ada                                                             | Tanya, lalu `git remote add boilerplate <url>` (URL dan `<branch>`: `docs/ai-assisted.md`, _Sumber Boilerplate_)                                                                                               |
+| `.boilerplate-version` ada                                                                 | Pakai isinya sebagai **Versi boilerplate**, lalu hapus file itu di langkah Penutup                                                                                                                             |
+| `.boilerplate-version` tidak ada                                                           | Versi boilerplate = `git rev-parse --short boilerplate/<branch>` setelah `git fetch boilerplate <branch>` (`<branch>` = `mfe` untuk varian ini), dan sebutkan ke user bahwa versi diambil dari remote saat ini |
 
 ## Langkah
 
@@ -61,7 +61,7 @@ Ikuti checklist di `docs/specs/000-project/bootstrap.md` (sumber langkah manual:
     - User memilih skip → lanjutkan tahap lain, lalu **tanya lagi sebelum build**.
     - Tetap skip → jangan build; ubah status menjadi `Menunggu instalasi` dan berikan urutan perintah install → build → dev.
 3. **Build**: `npx tsc -p tsconfig.app.json --noEmit` dan `npm run build`. Laporkan hasilnya apa adanya.
-4. **Penutup**: isi meta bootstrap (nama service, tampilan, port, folder contoh, tanggal, **Versi boilerplate** dari bagian Repo dan Remote), hapus `.boilerplate-version` jika ada, ubah status menjadi `Sudah diinisialisasi`, lalu berikan link preview `http://localhost:<port>/dashboard` (jalankan dengan `npm run dev`).
+4. **Penutup**: isi meta bootstrap (nama service, tampilan, port, folder contoh, tanggal, **Versi boilerplate** dari bagian Repo dan Remote), hapus `.boilerplate-version` jika ada, ubah status menjadi `Sudah diinisialisasi`, lalu berikan link preview `http://localhost:<port>/<service>/dashboard` (jalankan dengan `npm run dev`).
 5. Tawarkan langkah berikutnya: isi `000-project` lewat skill `sdd` (`/sdd project`).
 
 Jangan commit kecuali diminta. Saran commit pertama: `chore: initialize <service> from boilerplate <versi>`.

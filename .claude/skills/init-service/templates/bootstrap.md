@@ -15,7 +15,7 @@ Checklist ini dijalankan AI satu kali, setelah user menjawab pertanyaan di skill
 
 Notasi: `<service>` = nama service kebab-case (mis. `customer-support`), `<Nama Tampilan>` = nama tampilan (mis. `Customer Support Management`), `<port>` = port dev (default `7000`), `<branch>` = branch varian boilerplate (`master` untuk standalone, `mfe` untuk micro-frontend; lihat `docs/ai-assisted.md` bagian _Sumber Boilerplate_).
 
-Checklist ini untuk varian **standalone** (`master`): aplikasi berjalan di root `/` dengan login sendiri, tanpa Module Federation. `VITE_ROUTE_APP` tetap kosong.
+Checklist ini untuk varian **micro-frontend** (`mfe`): aplikasi di-expose lewat Module Federation dan dimuat host di `/<service>/*`. Saat development aplikasi berjalan sendiri di `http://localhost:<port>/<service>` dengan halaman login.
 
 **Urutan:** semua edit file dulu (bagian 1–3), baru instalasi dependency setelah **bertanya ke user** (bagian 4), lalu build (bagian 6) dan link preview (bagian 7).
 
@@ -23,27 +23,27 @@ Checklist ini untuk varian **standalone** (`master`): aplikasi berjalan di root 
 
 Ganti `customer` **hanya** di lokasi berikut. Nama service dipakai sebagai namespace tema dan localStorage (`ls_<service>_*`).
 
-| #   | File                                                          | Yang diganti                                                        |
-| --- | ------------------------------------------------------------- | ------------------------------------------------------------------- |
-| 1   | `.env`, `.env.development`, `.env.staging`, `.env.production` | `VITE_STYLE_THEME_MODE=<service>` (`VITE_ROUTE_APP` tetap kosong)   |
-| 2   | `src/asset/theme/custom/_tree-select.custom.scss`             | `.<service>-antd.ant-tree-select-css-var` (aturan terang dan gelap) |
+| #   | File                                                          | Yang diganti                                                             |
+| --- | ------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| 1   | `.env`, `.env.development`, `.env.staging`, `.env.production` | `VITE_STYLE_THEME_MODE=<service>`, `VITE_ROUTE_APP=/<service>`           |
+| 2   | `src/asset/theme/theme-config.scss`                           | `$theme-main-wrapper: '<service>'` (sama dengan `VITE_STYLE_THEME_MODE`) |
+| 3   | `src/asset/theme/custom/_tree-select.custom.scss`             | `.<service>-antd.ant-tree-select-css-var` (aturan terang dan gelap)      |
+| 4   | `vite.config.ts`                                              | `federationName = 'gxone-fe-<service>'` (nama remote yang dirujuk host)  |
 
-Varian standalone tidak memakai wrapper tema (`$theme-main-wrapper` tetap `null`), jadi `theme-config.scss` tidak diubah.
-
--   [ ] Lokasi 1–2 selesai
+-   [ ] Lokasi 1–4 selesai
 
 ## 2. Lokasi Tambahan
 
-| #   | File                                          | Yang diganti                                                                                                                                             |
-| --- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 3   | `.env.development`, `.env.staging`            | `DOMAIN=https://<service>...` (bagian subdomain)                                                                                                         |
-| 4   | `package.json`                                | `"name": "gxone-fe-<service>"`; `"version": "0.0.0"` (project baru mulai dari nol, bukan versi boilerplate); port di script `dev` (`vite --port <port>`) |
-| 5   | `index.html`                                  | `<title>GX ONE - <Nama Tampilan></title>`                                                                                                                |
-| 6   | `README.md` root                              | Judul `# BOILERPLATE VITE + TYPESCRIPT` → `# GX ONE - <NAMA TAMPILAN>`; port di bagian _Domain + Path URL_; isi lain tetap                               |
-| 7   | `CLAUDE.md`                                   | Kalimat pembuka → aplikasi **GX ONE - <Nama Tampilan>** (`gxone-fe-<service>`), varian standalone; port di blok Commands                                 |
-| 8   | `docs/general-specs/customer-general-spec.md` | Rename file (`git mv`) → `<service>-general-spec.md`; judul `<Nama Tampilan>` diisi nama tampilan                                                        |
+| #   | File                                          | Yang diganti                                                                                                                                                                                          |
+| --- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 5   | `.env.development`, `.env.staging`            | `DOMAIN=https://<service>...` (bagian subdomain; `VITE_DOMAIN_URL` ikut, dipakai sebagai URL remote)                                                                                                  |
+| 6   | `package.json`                                | `"name": "gxone-fe-<service>"`; `"version": "0.0.0"` (project baru mulai dari nol, bukan versi boilerplate); port di script `dev` (`vite --port <port>`)                                              |
+| 7   | `index.html`                                  | `<title>GX ONE - <Nama Tampilan></title>`                                                                                                                                                             |
+| 8   | `README.md` root                              | Judul `# BOILERPLATE VITE + TYPESCRIPT` → `# GX ONE - <NAMA TAMPILAN>`; port di bagian _Demo On Development_ dan _Domain + Path URL_, contoh `customer` di bagian _Module Federation_; isi lain tetap |
+| 9   | `CLAUDE.md`                                   | Kalimat pembuka → aplikasi **GX ONE - <Nama Tampilan>** (`gxone-fe-<service>`), varian micro-frontend; port di blok Commands                                                                          |
+| 10  | `docs/general-specs/customer-general-spec.md` | Rename file (`git mv`) → `<service>-general-spec.md`; judul `<Nama Tampilan>` diisi nama tampilan                                                                                                     |
 
--   [ ] Lokasi 3–8 selesai
+-   [ ] Lokasi 5–10 selesai
 
 ## 3. Folder Contoh
 
@@ -103,7 +103,7 @@ Jika gagal, laporkan error apa adanya beserta file yang kemungkinan terkait (bia
 
 ## 7. Penutup dan Preview
 
--   [ ] Isi tabel Meta di atas (Varian `standalone`), ubah Status menjadi `Sudah diinisialisasi`. **Versi boilerplate** diisi dari `.boilerplate-version` (dicatat sebelum `.git` dihapus, README root _Installation_ Step 0), atau `git rev-parse --short boilerplate/<branch>` jika file itu tidak ada; lalu hapus `.boilerplate-version`. Versi ini titik awal saat sinkron (skill `sync-boilerplate`)
+-   [ ] Isi tabel Meta di atas (Varian `mfe`), ubah Status menjadi `Sudah diinisialisasi`. **Versi boilerplate** diisi dari `.boilerplate-version` (dicatat sebelum `.git` dihapus, README root _Installation_ Step 0), atau `git rev-parse --short boilerplate/<branch>` jika file itu tidak ada; lalu hapus `.boilerplate-version`. Versi ini titik awal saat sinkron (skill `sync-boilerplate`)
 -   [ ] Isi bagian 1 `docs/specs/000-project/architecture.md` (Identitas Service)
 -   [ ] Berikan ke user cara preview di browser:
 
@@ -114,9 +114,9 @@ Jika gagal, laporkan error apa adanya beserta file yang kemungkinan terkait (bia
     | Halaman                     | URL                                                 |
     | --------------------------- | --------------------------------------------------- |
     | Awal                        | `http://localhost:<port>/` (diarahkan ke dashboard) |
-    | Login                       | `http://localhost:<port>/login`                     |
-    | Dashboard                   | `http://localhost:<port>/dashboard`                 |
-    | Contoh list (jika disimpan) | `http://localhost:<port>/example/test`              |
+    | Login                       | `http://localhost:<port>/<service>/login`           |
+    | Dashboard                   | `http://localhost:<port>/<service>/dashboard`       |
+    | Contoh list (jika disimpan) | `http://localhost:<port>/<service>/example/test`    |
 
     Login lewat halaman login, atau isi `ls_token` di localStorage dengan token auth (`docs/README.md` bagian Login Saat Development).
 

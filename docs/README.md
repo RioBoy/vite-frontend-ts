@@ -33,29 +33,30 @@ Aturan menulis kode, skill Claude Code (`gx-coding`, `design-system`, `sdd`, `in
 
 ## Gambaran Umum
 
-Boilerplate untuk membuat aplikasi baru di platform GX ONE. Branch ini (`master`) adalah varian **standalone**: aplikasi React dengan halaman login dan route sendiri di root `/`. Varian micro-frontend (Module Federation, dimuat base app GX ONE) ada di branch `mfe`; lihat `docs/ai-assisted.md` bagian _Sumber Boilerplate_.
+Boilerplate untuk membuat aplikasi baru di platform GX ONE. Branch ini (`mfe`) adalah varian **micro-frontend**: di-expose lewat Module Federation dan dimuat base app GX ONE (host) di `VITE_ROUTE_APP/*` (mis. `/customer/*`). Kontrak dengan host ada di `README.md` root bagian _Module Federation_. Varian standalone ada di branch `master`; lihat `docs/ai-assisted.md` bagian _Sumber Boilerplate_.
 
 ### Entry point
 
-| File                       | Peran                                                                                                                                                                      |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/main.tsx`             | Entry aplikasi. Semua URL di bawah `ROUTE_APP` (kosong di standalone) dirender oleh `<App />`                                                                              |
-| `src/App.tsx`              | Daftar route. Page di-load dengan `lazy()` dan dibungkus `SuspenseLayout` (judul + cek permission). Route publik (`AuthRoute`) selalu dipasang; `/` diarahkan ke dashboard |
-| `src/route/Auth.route.tsx` | Route halaman login (`page/auth/Login.page.tsx`)                                                                                                                           |
+| File                       | Peran                                                                                                                                                                                                |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/ShareApp.tsx`         | Entry Module Federation (`./App`): memuat theme dan JS Bootstrap, merender `<App />` dan dialog token kedaluwarsa. Dipakai host                                                                      |
+| `src/main.tsx`             | Entry dev lokal: `ROUTE_APP/*` dirender `<App isDevelopment />` (dengan halaman login), `/` diarahkan ke dashboard                                                                                   |
+| `src/App.tsx`              | Daftar route. Page di-load dengan `lazy()` dan dibungkus `SuspenseLayout` (judul + cek permission). Route publik (`AuthRoute`) hanya saat `isDevelopment`; di host login memakai `/login` milik host |
+| `src/route/Auth.route.tsx` | Route halaman login (`page/auth/Login.page.tsx`)                                                                                                                                                     |
 
 ### Halaman bawaan
 
-| Halaman                                          | Path                | Fungsi                                                                                         |
-| ------------------------------------------------ | ------------------- | ---------------------------------------------------------------------------------------------- |
-| `page/auth/Login.page.tsx`                       | `/login`            | Login: `authLogin` → simpan `ls_token` → ke dashboard                                          |
-| `page/dashboard/Dashboard.page.tsx`              | `/dashboard`        | Halaman awal                                                                                   |
-| `page/example/test/ExampleTest.page.tsx`         | `/example/test`     | **Contoh acuan** page list: `useDataListHook` + `AdvanceSearch` + store + tabel + `Pagination` |
-| `page/example/nestable/ExampleNestable.page.tsx` | `/example/nestable` | Contoh nested list (drag & drop)                                                               |
+| Halaman                                          | Path                         | Fungsi                                                                                         |
+| ------------------------------------------------ | ---------------------------- | ---------------------------------------------------------------------------------------------- |
+| `page/auth/Login.page.tsx`                       | `/customer/login` (dev)      | Login: `authLogin` → simpan `ls_token` → ke dashboard                                          |
+| `page/dashboard/Dashboard.page.tsx`              | `/customer/dashboard`        | Halaman awal                                                                                   |
+| `page/example/test/ExampleTest.page.tsx`         | `/customer/example/test`     | **Contoh acuan** page list: `useDataListHook` + `AdvanceSearch` + store + tabel + `Pagination` |
+| `page/example/nestable/ExampleNestable.page.tsx` | `/customer/example/nestable` | Contoh nested list (drag & drop)                                                               |
 
 ## Tech Stack
 
 -   React 19 + TypeScript (`strict: false`)
--   Vite 8 (Rolldown, minify CSS lightningcss), Node ≥22.12. Standalone; Module Federation hanya di branch `mfe`
+-   Vite 8 (Rolldown, minify CSS lightningcss), Node ≥22.12. Module Federation lewat `@module-federation/vite` (remote `gxone-fe-<service>`, `vite.config.ts`)
 -   React Router v7 (paket `react-router`; `RouterProvider` dari `react-router/dom`). Jangan impor dari `react-router-dom`
 -   Zustand 5 (store data referensi)
 -   Bootstrap 5 (modal, off-canvas, tooltip, dropdown lewat JS Bootstrap), `gx-core-theme`, SCSS
@@ -90,7 +91,7 @@ File: `.env`, `.env.development`, `.env.staging`, `.env.production`. Semua varia
 
 `VITE_GOOGLE_API_KEY` dan nilai rahasia lain **tidak di-commit**: di `.env` dibiarkan kosong, nilainya diisi di `.env.local` atau `.env.<mode>.local` (di-ignore git) atau env CI.
 
-Variabel lain di `.env` yang dipakai di luar `env.config.ts`: `VITE_DOMAIN_PATH_FILE` (`helper/base/pathFile.helper.ts`).
+Variabel lain di `.env` yang dipakai di luar `env.config.ts`: `VITE_DOMAIN_PATH_FILE` (`helper/base/pathFile.helper.ts`) dan `VITE_DOMAIN_URL` (`base` build di `vite.config.ts`: URL publik remote, sehingga chunk dan aset dimuat dari domain remote).
 
 Saat menambah service backend baru:
 

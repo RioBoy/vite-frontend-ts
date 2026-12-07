@@ -7,8 +7,10 @@ import {
 } from '@/config/localStorage.config'
 import loadBootstrapHelper from '@/helper/base/loadBootstrap.helper'
 import authPath from '@/path/auth.path'
+import { LOCAL_DEV_MODE } from '@/config/env.config'
 
-export const manageLoginPath = authPath.login
+// Build mfe memakai halaman login milik host; login sendiri hanya di dev.
+export const manageLoginPath = LOCAL_DEV_MODE ? authPath.login : '/login'
 
 export const manageHandleTokenExpired = async () => {
     const dataModal = document.getElementById(MDTokenExpired)
