@@ -33,17 +33,31 @@ Catatan kerja pemindahan boilerplate dari `arbimauday/boilerplate-vite-ts` ke re
 
 ## Next Step (ditunda)
 
--   **Datepicker**: pindah dari `flatpickr` / `vanillajs-datepicker` ke `vanilla-calendar-pro` bawaan Bootstrap 6. Tahap terpisah setelah tahap 6.
--   **TypeScript 7**: project contoh memakai `typescript ~7.0`. Perlu cek dukungan `typescript-eslint` dan `tsc -b` sebelum naik.
--   **oxlint**: pengganti ESLint di project contoh. Perlu memetakan aturan ESLint yang dipakai (`react-hooks`, `no-explicit-any`, `react-refresh`) dan memastikan `check:standard` tidak bergantung pada ESLint.
--   **ESLint 9 / flat config**: alternatif jika oxlint belum dipakai; ESLint 8 sudah tidak didukung.
--   **React Compiler**: ditunda dari tahap 3 ke setelah React 19 (di React 18 butuh `react-compiler-runtime`). Pasang `babel-plugin-react-compiler` + `@rolldown/plugin-babel` (peer opsional `@vitejs/plugin-react` 6).
--   **antd 6**: tahap 4 memakai antd 5.29 + `@ant-design/v5-patch-for-react-19` (diimpor di `main.tsx`). antd 6 mengubah `TreeSelect` (`popupClassName`, `showSearch`) dan CSS variable yang dipakai `_tree-select.custom.scss`; naikkan bersama port theme (tahap 6) atau sesudahnya, lalu hapus patch.
--   **`eslint-plugin-react-hooks` 7**: ditunda bersama keputusan ESLint 9 / oxlint (v7 menambah aturan React Compiler dan memakai flat config).
--   **Uji browser React 19**: typeahead (`common/dataForm/Search*`, memakai `findDOMNode` hanya untuk class component), `react-nestable` (class component), peta Leaflet, chart, `SelectTreeOption` (antd + patch).
--   **Sass deprecation**: `@import`, `if()`, fungsi global di `src/asset/theme/`; hilang saat theme diport (tahap 6). Opsi `css.lightningcss.errorRecovery` di `vite.config.ts` juga dihapus setelah port.
--   **`package-lock.json` tidak di-commit** (`.gitignore`): versi dependency bisa berbeda antar mesin (mis. Sass 1.80 vs 1.108). Pertimbangkan meng-commit lock file.
--   **React Router v8**: butuh React ≥19.2.7 dan Node ≥22.22 di lokal maupun CI.
+Urutan kerja yang disepakati (2026-12-07). Satu poin satu branch `task/<scope>`, di-merge ke `master`, lalu `master` → `mfe`.
+
+| #   | Pekerjaan                                                                                                                                                                                                                                                                              | Status   |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| 1   | Uji browser React 19 sisa: typeahead (`AsyncTypeahead` lewat `SearchEmployee` dengan API di-mock, `Typeahead` sync), Leaflet (`/example/open-street-map`, `/example/coverage-area-osm`), Google Maps + `SearchPlaces`, `CustomLineChart` / `CustomPieChart` / `CustomVerticalBarChart` | Selesai  |
+| 2   | **ESLint 10** (flat config `eslint.config.js`) + `typescript-eslint` 8 + `eslint-plugin-react-hooks` 7, ganti `.eslintrc.cjs`. Baseline lint seluruh project tidak boleh bertambah                                                                                                     | -        |
+| 3   | **React Compiler**: `babel-plugin-react-compiler` + `@rolldown/plugin-babel` (peer opsional `@vitejs/plugin-react` 6). Setelah poin 2 supaya pelanggaran _Rules of React_ terlihat lebih dulu                                                                                          | -        |
+| 4   | **antd 6**: `SelectTreeOption` (`popupClassName`, `showSearch`), CSS variable `_tree-select.custom.scss`, hapus `@ant-design/v5-patch-for-react-19` dari `main.tsx` (dan `ShareApp.tsx` di `mfe`)                                                                                      | -        |
+| 5   | **Datepicker**: `flatpickr` / `vanillajs-datepicker` → `vanilla-calendar-pro`. Props `FormInputDatePicker`, `FormInputDateRangePicker`, `FormInputTimePicker` tetap                                                                                                                    | -        |
+| 6   | **TypeScript 7**: menunggu `typescript-eslint` mendukung TS ≥ 7 (8.74 baru `< 6.1`)                                                                                                                                                                                                    | Tertahan |
+
+Catatan hasil uji poin 1:
+
+-   Typeahead: menu, pilih opsi, `onChange`, dan navigasi keyboard jalan di React 19 tanpa error/warning. Menu memakai class `dropdown-menu` bawaan library; tampilannya sudah diatur lewat `.rbt-menu` di theme.
+-   Google Maps memberi warning bahwa `google.maps.places.SearchBox` (dipakai `StandaloneSearchBox` di `SearchPlaces`) **tidak tersedia untuk pelanggan baru sejak 1 Maret 2025**. Key yang ada masih jalan; project dengan key baru perlu pindah ke Places API baru (`PlaceAutocompleteElement`).
+
+Diputuskan tidak dikerjakan:
+
+-   **`package-lock.json` tetap tidak di-commit** (`.gitignore`). Akibatnya versi dependency bisa berbeda antar mesin (mis. Sass 1.80 vs 1.108); jika terjadi, hapus `node_modules` lalu `npm install` ulang.
+-   **React Router tetap v7.** v8 (butuh React ≥19.2.7, Node ≥22.22) tidak dipakai supaya `master` dan `mfe` sama dengan kontrak host.
+-   **oxlint**: tidak dipakai; linter memakai ESLint 10.
+
+Sudah selesai di tahap lain:
+
+-   **Sass deprecation**: hilang saat theme diport (tahap 6), build 0 warning. Opsi `css.lightningcss.errorRecovery` sudah dihapus dari `vite.config.ts`.
 
 ## Di Luar Repo
 
