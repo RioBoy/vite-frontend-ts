@@ -6,21 +6,21 @@ Dijalankan dari langkah 2 `SKILL.md` jika `package.json` project masih berisi `r
 
 ## Sebelum Mulai
 
--   **Varian MFE.** Remote module berbagi React dan Router dengan host (singleton). Project varian `mfe` baru boleh naik ke React 19 / Router 7 setelah host naik dan branch `mfe` boilerplate tersedia (roadmap Tahap 7). Sebelum itu, hentikan dan sampaikan ke user. Langkah di bawah ditulis untuk varian `master` (standalone); bagian khusus MFE ditambahkan saat branch `mfe` selesai.
+-   **Varian MFE.** Remote module berbagi React, Router, dan Bootstrap dengan host (singleton), jadi project varian `mfe` baru boleh dimigrasi setelah **host** (base app GX ONE) naik ke React 19, `react-router` 7, `@module-federation/vite`, dan Bootstrap 6. Tanyakan status host ke user; jika belum, hentikan. Langkah 1–5 berlaku untuk kedua varian, lalu kerjakan bagian _Khusus Varian MFE_ di bawah.
 -   **Node ≥ 22.12** di lokal dan CI (Vite 8). Cek `node -v`.
 -   Working tree bersih, branch kerja sendiri: `git switch -c task/upgrade-stack`.
 -   **Sinkron kategori A dulu** (langkah 4 `SKILL.md`) supaya `check-standard.mjs` sudah berisi GX17 dan GX18, serta `docs/theme-bootstrap6.md` sudah ada. Keduanya dipakai sebagai daftar kerja.
 -   Catat baseline: `npx tsc -p tsconfig.app.json --noEmit`, `npm run build`, `npm run check:standard -- --json > /tmp/baseline.json` (jumlah error per aturan).
 -   Commit setiap tahap terpisah (mis. `chore(build): vite 8`, `feat: react 19`, `feat(route): react-router 7`, `feat(theme): bootstrap 6`), supaya mudah dibatalkan per tahap.
 
-Acuan file boilerplate dibaca dengan `git show boilerplate/master:<path>`. Daftar file bersama yang berubah sejak boilerplate lama:
+Acuan file boilerplate dibaca dengan `git show boilerplate/<branch>:<path>` (`<branch>` = `master` atau `mfe`, langkah 1 `SKILL.md`). Daftar file bersama yang berubah sejak boilerplate lama:
 
 ```bash
-SNAP=$(git log boilerplate/master --format=%h --grep='initial snapshot' | tail -1)
-git diff --stat $SNAP boilerplate/master -- src ':!src/page/example' ':!src/asset/theme'
+SNAP=$(git log boilerplate/<branch> --format=%h --grep='initial snapshot' | tail -1)
+git diff --stat $SNAP boilerplate/<branch> -- src ':!src/page/example' ':!src/asset/theme'
 ```
 
-File bersama (`component/`, `common/`, `helper/`, `hook/`, `config/`, `root/`, `route/`, `main.tsx`, `App.tsx`) yang **tidak pernah diubah project** cukup diambil utuh dengan `git checkout boilerplate/master -- <file>`. Yang pernah diubah project di-merge per file (`git diff $SNAP boilerplate/master -- <file>`). Tampilkan daftarnya ke user sebelum menimpa.
+File bersama (`component/`, `common/`, `helper/`, `hook/`, `config/`, `root/`, `route/`, `main.tsx`, `App.tsx`) yang **tidak pernah diubah project** cukup diambil utuh dengan `git checkout boilerplate/<branch> -- <file>`. Yang pernah diubah project di-merge per file (`git diff $SNAP boilerplate/<branch> -- <file>`). Tampilkan daftarnya ke user sebelum menimpa.
 
 ## 1. Vite 8
 
@@ -85,9 +85,24 @@ Bagian terbesar. Acuan lengkapnya `docs/theme-bootstrap6.md` (struktur theme, la
 6. **Markup di `page/` dan komponen milik project**: jalankan `npm run check:standard`, lalu perbaiki semua temuan **GX18** dengan tabel `docs/theme-bootstrap6.md` §4. Setiap temuan sudah menyebut padanannya (`col-md-6` → `md:col-6`, `btn-primary` → `btn-solid theme-primary`, `dropdown-item` → `menu-item`, ...). Markup modal/off-canvas/dropdown buatan sendiri sebaiknya diganti komponen `Modal*`, `OffCanvas*`, `DropdownBtnPrimary`, bukan ditulis ulang manual.
 7. **Cek visual**: buka `/example/theme-preview` dan halaman project di mode terang dan gelap. Jika folder `page/example/` sudah dihapus, ambil sementara `page/example/themePreview/` beserta path dan route-nya dari boilerplate, lalu hapus lagi setelah cek. Yang perlu diklik: menu/dropdown, tooltip, toast, modal, off-canvas (tutup lewat tombol, Escape, backdrop), tab, accordion, dan popup library (react-select, TreeSelect, phone input, time picker). Gejala umum dan penyebabnya ada di `docs/theme-bootstrap6.md` §8.
 
+## Khusus Varian MFE
+
+Acuan: branch `mfe` boilerplate dan `README.md` root bagian _Module Federation (host contract)_.
+
+1. **Plugin federation**: hapus `@originjs/vite-plugin-federation`, pasang `@module-federation/vite`. Ambil blok `federation({...})` dari `vite.config.ts` boilerplate, dengan nama remote project yang sudah ada (`gxone-fe-<service>`, jangan diubah karena dirujuk host):
+    - `exposes: { './App': './src/ShareApp.tsx' }`, `filename: 'remoteEntry.js'`.
+    - `shared` sebagai singleton: `react`, `react-dom`, `react-router` (bukan `react-router-dom` lagi), `zustand`, `bootstrap`. `bootstrap` wajib dibagi: jika host dan remote masing-masing memuat JS Bootstrap, data API terpasang dua kali dan menu langsung tertutup lagi.
+    - `bundleAllCSS: true`. Tanpa ini CSS aplikasi tidak dimuat di host (dengan `cssCodeSplit: false`).
+    - `base: env.VITE_DOMAIN_URL` (lewat `loadEnv`) dan `server.origin`.
+2. **`src/ShareApp.tsx`**: ambil dari boilerplate. Isinya theme (`theme-config.scss`), `loadBootstrapHelper()`, `<StyleProvider layer>`, `<App />`, dan `<ConfirmAuthExpired />`. `ShareApp` lama yang mengimpor `bootstrap-icons` dan memanggil `console.clear()` diganti.
+3. **`main.tsx`, `App.tsx`, `manageAuth.helper.ts`**: merge dari boilerplate (`App isDevelopment`, route login hanya saat dev, `manageLoginPath` ke `/login` host di luar dev). Import router dari `react-router`.
+4. **Theme**: `theme-config.scss` mengisi `$theme-main-wrapper: '<service>'` lewat `@use './base/variable' with (...)` sebelum `@use './theme'`. Style project lama yang dulu ada di blok `.<service> { ... }` dipindah ke `custom/` (sudah dibungkus `gx.theme-wrapper`). Atribut lama `data-bs-theme-<service>` dan selector `:root[data-bs-theme-<service>='dark']` diganti aturan dark mode di `docs/theme-bootstrap6.md` 2.3.
+5. **Env**: `VITE_ROUTE_APP=/<service>` dan `VITE_DOMAIN_URL` tetap seperti project lama.
+6. **Uji dengan host**: build remote, jalankan `vite preview`, lalu muat dari host yang sudah di-upgrade (atau host lokal minimal dengan konfigurasi dari README). Cek: halaman tampil di `/<service>/*`, tidak ada error React #525 / _Invalid hook call_ (React ganda), CSS remote dimuat dari domain remote, menu dan dialog bekerja, dark mode.
+
 ## 5. Verifikasi dan Catat
 
 1. `npx tsc -p tsconfig.app.json --noEmit`, `npm run build`, `npm run check:standard` (GX17 dan GX18 harus 0), lint file yang diubah tidak bertambah masalah.
 2. `npm ls react react-dom`: hanya satu versi.
-3. Perbarui **Versi boilerplate** di `docs/specs/000-project/bootstrap.md` (`git rev-parse --short boilerplate/master`) dan catat stack baru di `docs/specs/000-project/architecture.md` jika ada.
+3. Perbarui **Versi boilerplate** di `docs/specs/000-project/bootstrap.md` (`git rev-parse --short boilerplate/<branch>`) dan catat stack baru di `docs/specs/000-project/architecture.md` jika ada.
 4. Jangan commit/merge kecuali diminta. Laporkan ke user: tahap yang selesai, temuan yang dikecualikan (lewat `docs/standard-exceptions.md`), dan halaman yang belum dicek visual.

@@ -76,7 +76,11 @@ Di `theme.scss`, Bootstrap dikonfigurasi lewat `@use 'bootstrap/scss/bootstrap' 
 -   Mode diatur lewat atribut `data-bs-theme="light|dark"` di `<html>`. Semua token GX berpindah otomatis lewat `light-dark()`.
 -   Nilai dark ditulis sebagai pasangan `(light, dark)` di `$gx-palette` / `$gx-tokens` (`base/_variable.scss`).
 -   `_dark-mode.scss` hanya untuk override yang bukan warna token (filter, border tambahan, logo).
--   Varian standalone (`master`): `$theme-main-wrapper: null`, style dirender di root. Varian `mfe` mengisi wrapper (`.customer`) agar style tidak bocor ke host.
+-   Varian standalone (`master`): `$theme-main-wrapper: null`, style dirender di root. Varian `mfe` mengisi wrapper (`'customer'`, sama dengan `VITE_STYLE_THEME_MODE`) di `theme-config.scss` agar style GX dan `custom/` tidak bocor ke host. Class itu dipasang di `<html>` oleh `helper/base/actionSettingLayout.helper.ts`. CSS Bootstrap sendiri tidak dibungkus.
+-   Wrapper dan `data-bs-theme` ada di elemen yang **sama** (`<html class="customer" data-bs-theme="dark">`), jadi aturan dark mode tidak boleh ditulis sebagai turunan wrapper (`.customer [data-bs-theme='dark'] .x` tidak pernah cocok). Aturannya:
+    -   Override dark di `base/` ditulis di `base/_dark-mode.scss`, di bawah `#{$theme-dark-selector}`. File ini dimuat di luar wrapper (`theme.scss`); selector-nya `[data-bs-theme='dark']` atau `.customer[data-bs-theme='dark']` jika wrapper diisi.
+    -   Mixin di `custom/` dibungkus `gx.theme-wrapper`; aturan dark di dalamnya memakai `@include gx.dark-mode { ... }` (`base/_variable.scss`).
+    -   Jangan menulis `[data-bs-theme='dark'] .x` langsung di file `base/` atau `custom/`.
 -   Tanpa atribut `data-bs-theme`, Bootstrap 6 mengikuti setelan OS (`color-scheme: light dark`). GX memaksa terang (`:root:not([data-bs-theme])` di `_dark-mode.scss`, sengaja di luar layer karena aturan Bootstrap-nya juga di luar layer), jadi halaman login tetap terang seperti dulu.
 -   Logo sidebar: `.logo-container.logo-light-mode` / `.logo-dark-mode`.
 -   Atribut lama `data-bs-theme-<service>` tidak dipakai lagi. `VITE_STYLE_THEME_MODE` tetap dipakai sebagai namespace localStorage dan prefix antd.
@@ -187,16 +191,16 @@ Dimuat di `plugin/_vendor.plugin.scss` dalam `@layer components`:
 | react-nestable            | `react-nestable/dist/styles/index`                                                     |
 | vanillajs-datepicker      | `vanillajs-datepicker/css/datepicker` (sampai tahap Datepicker)                        |
 
-Library baru yang membawa CSS ditambahkan ke daftar ini, lalu dicatat di tabel. Override GX untuk library (warna, dark mode, markup Bootstrap 5 yang dirender library) ditulis di `base/_vendor.scss`:
+Library baru yang membawa CSS ditambahkan ke daftar ini, lalu dicatat di tabel. Override GX untuk library (warna, markup Bootstrap 5 yang dirender library) ditulis di `base/_vendor.scss`, override dark mode-nya di `base/_dark-mode.scss` (lihat 2.3):
 
-| Library                   | Override                                                                                                      |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| react-bootstrap-typeahead | Menu `.rbt-menu.dropdown-menu` (di `_partial.scss`), header/divider, tombol hapus, loader `spinner-border-sm` |
-| antd TreeSelect           | Dropdown, selector, dark mode. Variabel CSS antd di `custom/_tree-select.custom.scss`                         |
-| react-phone-input-2       | Input dan daftar negara                                                                                       |
-| flatpickr                 | `flatpickr-wrapper`, garis waktu, dark mode kalender                                                          |
-| quill                     | Ikon toolbar, picker, tooltip di dark mode (bingkai editor di `custom/_app.custom.scss`)                      |
-| react-select              | Tidak di SCSS: prop `styles` di `SelectOption.tsx`                                                            |
+| Library                   | Override                                                                                                       |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| react-bootstrap-typeahead | Menu `.rbt-menu.dropdown-menu` (di `_partial.scss`), header/divider, tombol hapus, loader `spinner-border-sm`  |
+| antd TreeSelect           | Dropdown, selector (dark mode di `_dark-mode.scss`). Variabel CSS antd di `custom/_tree-select.custom.scss`    |
+| react-phone-input-2       | Input dan daftar negara                                                                                        |
+| flatpickr                 | `flatpickr-wrapper`, garis waktu (dark mode kalender di `_dark-mode.scss`)                                     |
+| quill                     | Ikon toolbar, picker, tooltip di dark mode (di `_dark-mode.scss`; bingkai editor di `custom/_app.custom.scss`) |
+| react-select              | Tidak di SCSS: prop `styles` di `SelectOption.tsx`                                                             |
 
 Contoh semua library ini ada di theme preview (`/example/theme-preview`, kartu "Library pihak ketiga"), kecuali typeahead yang butuh API (contohnya pencarian di navbar).
 
