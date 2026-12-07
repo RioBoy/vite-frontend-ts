@@ -11,14 +11,17 @@ const UITitle: FC<ModalUITitleProps> = ({ title = '', titleSecond = '' }) => (
 
 const DEFAULT_WIDTH = 650
 
-// Lebar kosong ('') kembali ke default. Tanpa ini `--dialog-width` kosong dan
-// dialog memakai lebar bawaan Bootstrap (500px).
+// Lebar kosong ('') kembali ke default, angka (juga string angka seperti '300')
+// diberi `px`. Tanpa ini `--dialog-width` tidak sah dan dialog memakai lebar
+// bawaan Bootstrap (500px).
 const _widthDialog = (width: string | number) => {
     if (width === '' || width === null || width === undefined) {
         return `${DEFAULT_WIDTH}px`
     }
 
-    return typeof width === 'number' ? `${width}px` : width
+    return typeof width === 'number' || /^\d+$/.test(width)
+        ? `${width}px`
+        : width
 }
 
 // Bootstrap 6: <dialog class="dialog">. Dibuka/ditutup dengan actionModal(id).
