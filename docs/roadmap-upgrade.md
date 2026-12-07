@@ -86,7 +86,7 @@ Catatan hasil poin 5:
 -   React Compiler: 233 fungsi di 164 file dikompilasi, 0 dilewati (kegagalan `import()` dinamis hilang).
 -   Lint seluruh project: 307 (`no-explicit-any` 255, `exhaustive-deps` 46, `react-refresh` 6); tipe vanillajs dan `any` di komponen datepicker hilang.
 -   Uji browser (API di-mock): pilih/hapus tanggal, nilai `dd/mm/yyyy` sampai ke form, batas From–To, _Clear All_ di `/example/test` menyinkronkan input dan kalender, kalender di dalam dialog `ModalAdvanceFilter` (terpasang di dialog, di atas backdrop), terang dan gelap. Contoh baru di `/example/theme-preview` (Library pihak ketiga).
--   Temuan lama (bukan dari poin 5): input range di `ModalAdvanceFilter` terlalu sempit sehingga tanggal terpotong (`07/11/`); sama di `master` sebelum perubahan.
+-   Input range di `ModalAdvanceFilter` terpotong (`07/11/`, masalah lama, sudah ada di `master` sebelum poin 5), diperbaiki di `task/advance-filter-daterange`: `width=''` dari `AdvanceSearch` menimpa default 650px `ModalMiddle` sehingga dialog jatuh ke 500px (sekarang `''` kembali ke default), dan `.row` range memakai `gx-0` karena gutter Bootstrap 6 berupa `gap` sehingga `pe-0`/`ps-0` tidak merapatkan input dengan kotak _to_.
 
 Diputuskan tidak dikerjakan:
 

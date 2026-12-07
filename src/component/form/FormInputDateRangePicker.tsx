@@ -114,10 +114,10 @@ const FormInputDateRangePicker: FC<FormInputDateRangePickerProps> = (props) => {
             <div
                 id={idInput}
                 className={joinClassNameHelper(
-                    'input-daterange row align-items-center',
+                    'input-daterange row gx-0 align-items-center',
                     className,
                 )}>
-                <div className="col pe-0">
+                <div className="col">
                     <div className="wp-input-group-append">
                         {/* Tanpa `name`: Bootstrap mengganti input bernama dengan input hidden ISO */}
                         <input
@@ -154,11 +154,11 @@ const FormInputDateRangePicker: FC<FormInputDateRangePickerProps> = (props) => {
                     </div>
                 </div>
 
-                <div className="col-auto px-0">
+                <div className="col-auto">
                     <div className="input-group-addon">to</div>
                 </div>
 
-                <div className="col ps-0">
+                <div className="col">
                     <div className="wp-input-group-append">
                         <input
                             id={idInputEnd}
