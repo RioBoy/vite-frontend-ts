@@ -16,7 +16,7 @@ const dataConfig = {
 }
 
 const ModalConfirmLogout: FC<ModalConfirmLogoutProps> = ({
-    configHandle = { ...dataConfig },
+    configHandle = dataConfig,
 }) => {
     const navigate = useNavigate()
 

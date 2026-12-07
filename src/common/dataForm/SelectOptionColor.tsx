@@ -48,7 +48,7 @@ const SelectOptionColor: FC<SelectOptionColorProps> = (props) => {
         formatGroupOptionColor(__list as ColorGroupMappingResponse[])
 
     const {
-        id = 'select-color' + uniqueId,
+        id = '',
         className = '',
         label = 'Color',
         nameOfChange = '',

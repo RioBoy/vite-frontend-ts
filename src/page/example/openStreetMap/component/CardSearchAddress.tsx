@@ -14,6 +14,14 @@ import {
     OpenStreetMapSearchType,
 } from '../type/exampleOpenStreetMap.type'
 
+const _searchPlaces = async (
+    query: string,
+): Promise<NominatimPlaceResponse[]> => {
+    const res = await searchPlaceOSM(query)
+
+    return res.data || []
+}
+
 const CardSearchAddress: FC<CardSearchAddressProps> = ({
     className = '',
     actions,
@@ -33,16 +41,14 @@ const CardSearchAddress: FC<CardSearchAddressProps> = ({
         setIsLoading(true)
 
         try {
-            const res = await searchPlaceOSM(formRequest.query.trim())
-
-            setResults(res.data || [])
+            setResults(await _searchPlaces(formRequest.query.trim()))
         } catch (error) {
             console.error('Search place failed:', error)
             setResults([])
-        } finally {
-            setIsLoading(false)
-            setIsSearched(true)
         }
+
+        setIsLoading(false)
+        setIsSearched(true)
     }
 
     const _handleSelect = (place: NominatimPlaceResponse) => {

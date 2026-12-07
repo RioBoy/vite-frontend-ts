@@ -35,9 +35,7 @@ const ButtonWithActionCopyLogic: FC<ButtonWithActionCopyLogicProps> = ({
 
     customButtonChildren,
 
-    configHandle = {
-        ...dataConfig,
-    },
+    configHandle = dataConfig,
 }) => {
     const [isLoading, setIsLoading] = useState<boolean>(false)
 

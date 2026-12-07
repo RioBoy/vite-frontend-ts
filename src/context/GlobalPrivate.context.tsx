@@ -86,6 +86,9 @@ export const WrapGlobalPrivateContext: React.FC<GlobalPrivateCtxProps> = ({
         }
     }
 
+    const _handleToggleDarkMode = (passIsDarkMode: boolean) =>
+        setIsDarkModeGlobal(passIsDarkMode)
+
     // Config for reload cross tab
     const _handleStorageChange = (event) => {
         if (event.key === LS_MODE_THEME) {
@@ -157,9 +160,6 @@ export const WrapGlobalPrivateContext: React.FC<GlobalPrivateCtxProps> = ({
             window.removeEventListener('storage', _handleStorageChange)
         }
     }, [])
-
-    const _handleToggleDarkMode = (passIsDarkMode: boolean) =>
-        setIsDarkModeGlobal(passIsDarkMode)
 
     useLayoutEffect(() => {
         settingBodyLayout()

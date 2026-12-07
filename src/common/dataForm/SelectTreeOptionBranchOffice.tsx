@@ -25,7 +25,7 @@ const SelectTreeOptionBranchOffice: FC<SelectTreeOptionBranchOfficeProps> = (
     }
 
     const {
-        id = 'select-tree-branch-office' + uniqueId,
+        id = '',
         name = '',
         className = '',
         label = '',

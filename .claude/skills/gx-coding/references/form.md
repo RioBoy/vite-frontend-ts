@@ -164,7 +164,7 @@ const SelectOption<Nama>: FC<SelectOption<Nama>Props> = (props) => {
     }
 
     const {
-        id = 'select-<nama-kebab>' + uniqueId,
+        id = '',
         className = '',
         label = '',
         nameOfChange = '',
@@ -249,7 +249,7 @@ Aturan:
 
 -   Nama file dan komponen `SelectOption<Nama>`, satu komponen per sumber data. Tipe props `SelectOption<Nama>Props` dan tipe opsi `Selected<Nama>` di `common/dataForm/type/dataForm.type.ts`.
 -   Data diambil dari store dengan `isFormatList: false`, lalu dipetakan ke `{ value, label }` di `_configList()`. Pemetaan ada di komponen, bukan di config store.
--   ID dan name: default `id = 'select-<nama-kebab>' + uniqueId` di destructuring, lalu `myId = id || 'select-option-<nama-kebab>-' + (props.name || '') + uniqueId` sebagai cadangan (`props.name || ''` supaya id tidak berisi teks `undefined` jika `name` tidak diisi) jika pemanggil mengoper `id` kosong (`''`). `<SelectOption>` menerima `id={myId}` dan `name={props.name || ''}`. `name` tidak di-destructure; selalu baca lewat `props.name` (variabel `name` tanpa destructuring akan terbaca sebagai global `window.name`). Teks `<nama-kebab>` harus sesuai nama komponen, jangan sisa salinan komponen lain.
+-   ID dan name: default `id = ''` di destructuring, lalu `myId = id || 'select-option-<nama-kebab>-' + (props.name || '') + uniqueId` (`props.name || ''` supaya id tidak berisi teks `undefined` jika `name` tidak diisi). Jangan menggabungkan `uniqueId` di nilai default destructuring; React Compiler melewati komponen seperti itu. `<SelectOption>` menerima `id={myId}` dan `name={props.name || ''}`. `name` tidak di-destructure; selalu baca lewat `props.name` (variabel `name` tanpa destructuring akan terbaca sebagai global `window.name`). Teks `<nama-kebab>` harus sesuai nama komponen, jangan sisa salinan komponen lain.
 -   `placeholder` default diisi teks yang bermakna (mis. `'Select <Nama>'`, atau `'All <Nama>'` untuk filter).
 -   Nilai yang dikirim: single → `value` atau `''` saat dikosongkan; multi → array `value` (`[]` saat dikosongkan). `isMulti` wajib diteruskan ke `<SelectOption>`.
 -   Urutan tulis nilai: `isUseHook` dan form context tidak kosong → `ctx.__actions[nameOfChange]` (jika diisi) atau `ctx.__handleChange`; selain itu → `actions.onChange(name, value, data)`.

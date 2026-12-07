@@ -65,9 +65,7 @@ const OffCanvasWithActionFormCRUDLogic: FC<
             toggleModal: () => {},
             other: {},
         },
-        configHandle = {
-            ...dataConfig,
-        },
+        configHandle = dataConfig,
     } = props
 
     const [isLoading, setIsLoading] = useState<boolean>(false)

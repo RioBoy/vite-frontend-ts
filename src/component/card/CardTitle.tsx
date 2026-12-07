@@ -10,7 +10,7 @@ const defaultConfig: ConfigCardTitle = {
 const CardTitle: FC<CardTitleProps> = ({
     title = '',
     className = '',
-    config = { ...defaultConfig },
+    config = defaultConfig,
 }) => (
     <div
         className={joinClassNameHelper('fw-500 text-neutral-100', className, {

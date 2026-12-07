@@ -39,7 +39,7 @@ Urutan kerja yang disepakati (2026-12-07). Satu poin satu branch `task/<scope>`,
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
 | 1   | Uji browser React 19 sisa: typeahead (`AsyncTypeahead` lewat `SearchEmployee` dengan API di-mock, `Typeahead` sync), Leaflet (`/example/open-street-map`, `/example/coverage-area-osm`), Google Maps + `SearchPlaces`, `CustomLineChart` / `CustomPieChart` / `CustomVerticalBarChart` | Selesai  |
 | 2   | **ESLint 10** (flat config `eslint.config.js`) + `typescript-eslint` 8 + `eslint-plugin-react-hooks` 7, ganti `.eslintrc.cjs`. Baseline lint seluruh project tidak boleh bertambah                                                                                                     | Selesai  |
-| 3   | **React Compiler**: `babel-plugin-react-compiler` + `@rolldown/plugin-babel` (peer opsional `@vitejs/plugin-react` 6). Setelah poin 2 supaya pelanggaran _Rules of React_ terlihat lebih dulu                                                                                          | -        |
+| 3   | **React Compiler**: `babel-plugin-react-compiler` + `@rolldown/plugin-babel` (peer opsional `@vitejs/plugin-react` 6). Setelah poin 2 supaya pelanggaran _Rules of React_ terlihat lebih dulu                                                                                          | Selesai  |
 | 4   | **antd 6**: `SelectTreeOption` (`popupClassName`, `showSearch`), CSS variable `_tree-select.custom.scss`, hapus `@ant-design/v5-patch-for-react-19` dari `main.tsx` (dan `ShareApp.tsx` di `mfe`)                                                                                      | -        |
 | 5   | **Datepicker**: `flatpickr` / `vanillajs-datepicker` → `vanilla-calendar-pro`. Props `FormInputDatePicker`, `FormInputDateRangePicker`, `FormInputTimePicker` tetap                                                                                                                    | -        |
 | 6   | **TypeScript 7**: menunggu `typescript-eslint` mendukung TS ≥ 7 (8.74 baru `< 6.1`)                                                                                                                                                                                                    | Tertahan |
@@ -54,6 +54,17 @@ Catatan hasil poin 2:
 -   Lint seluruh project: aturan lama tetap 318 (`no-explicit-any` 263, `exhaustive-deps` 49, `react-refresh` 6). Ditambah 44 temuan aturan React Compiler dari `react-hooks` 7: `set-state-in-effect` 30, `refs` 6, `static-components` 4, `purity` 3, `immutability` 1. Temuan ini dikerjakan di poin 3, karena butuh uji perilaku di browser dan menyangkut hook inti (`useDataList`, `useDataDetail`) serta `Main.menu.tsx` (komponen menu didefinisikan di dalam komponen).
 -   Aturan baru non-compiler sudah diperbaiki: `no-useless-assignment` (3) dan `@typescript-eslint/no-unused-expressions` (28; opsi `allowShortCircuit` + `allowTernary`, sisanya `cond ? fn() : null` diubah jadi `if`).
 -   Lint seluruh project ±6 detik (sebelumnya memakai `parserOptions.project`, padahal tidak ada aturan bertipe).
+
+Catatan hasil poin 3:
+
+-   Jalur Babel (`babel-plugin-react-compiler` 1.0 + `@rolldown/plugin-babel` + `reactCompilerPreset()`). Jalur Rust (`react({ compiler: true })` dengan `oxc-transform-react`) masih eksperimental.
+-   230 fungsi (komponen/hook) di 161 file dikompilasi. Tiga fungsi masih dilewati: `FormInputDatePicker` dan `FormInputDateRangePicker` (`import()` dinamis), diganti di poin 5.
+-   Sebelum perbaikan 36 fungsi dilewati. Penyebabnya: default props yang tidak didukung (`{ ...obj }`, `'x' + uniqueId`, JSX, arrow yang mengembalikan objek), `found++` di callback (`Search*`, `Pagination`), `try/finally`, ref dibaca saat render (`Avatar`), fungsi dipakai sebelum dideklarasikan (`GlobalPrivate.context`). Aturan penulisannya dicatat di `gx-coding` → `coding-standard.md`.
+-   `Main.menu.tsx`: `LinkMenu`, `LinkSubMenu`, `LinkMenuDropdown`, `MenuSection` dipindah ke level modul. State `pathNow` dihapus; grup terbuka dan link aktif dibaca dari `useLocation()`. Cara menulis item menu di `MainMenu` tidak berubah.
+-   `react-hooks/set-state-in-effect` dimatikan (keputusan 2026-12-07): hook data project fetch saat mount dan input menyalin props ke state lewat `useEffect`. Aturan ini tidak menghalangi compiler.
+-   Lint seluruh project: 317 (`no-explicit-any` 263, `exhaustive-deps` 48, `react-refresh` 6).
+-   Build ±2,6 detik → ±4,9 detik.
+-   Uji browser (API di-mock) dibandingkan dengan `master` sebelum compiler: menu sidebar, Accordion, Avatar fallback, tabel, Pagination, Nestable, hasil sama.
 
 Diputuskan tidak dikerjakan:
 
