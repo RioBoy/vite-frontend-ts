@@ -23,10 +23,10 @@ Checklist ini untuk varian **standalone** (`master`): aplikasi berjalan di root 
 
 Ganti `customer` **hanya** di lokasi berikut. Nama service dipakai sebagai namespace tema dan localStorage (`ls_<service>_*`).
 
-| #   | File                                                          | Yang diganti                                                        |
-| --- | ------------------------------------------------------------- | ------------------------------------------------------------------- |
-| 1   | `.env`, `.env.development`, `.env.staging`, `.env.production` | `VITE_STYLE_THEME_MODE=<service>` (`VITE_ROUTE_APP` tetap kosong)   |
-| 2   | `src/asset/theme/custom/_tree-select.custom.scss`             | `.<service>-antd.ant-tree-select-css-var` (aturan terang dan gelap) |
+| #   | File                                                          | Yang diganti                                                      |
+| --- | ------------------------------------------------------------- | ----------------------------------------------------------------- |
+| 1   | `.env`, `.env.development`, `.env.staging`, `.env.production` | `VITE_STYLE_THEME_MODE=<service>` (`VITE_ROUTE_APP` tetap kosong) |
+| 2   | `src/asset/theme/custom/_tree-select.custom.scss`             | `.<service>-antd` (aturan terang dan gelap)                       |
 
 Varian standalone tidak memakai wrapper tema (`$theme-main-wrapper` tetap `null`), jadi `theme-config.scss` tidak diubah.
 
