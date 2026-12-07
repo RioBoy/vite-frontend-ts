@@ -1,6 +1,6 @@
 import { useLayoutEffect } from 'react'
 import ReactDOM from 'react-dom/client'
-import { createBrowserRouter } from 'react-router'
+import { createBrowserRouter, Navigate } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { StyleProvider } from '@ant-design/cssinjs'
 // antd v5 di React 19 (render popup/notification). Hapus setelah naik ke antd 6.
@@ -8,12 +8,17 @@ import '@ant-design/v5-patch-for-react-19'
 import '@/asset/theme/theme-config.scss'
 import loadBootstrapHelper from '@/helper/base/loadBootstrap.helper'
 import App from '@/App'
+import Page404Layout from '@/component/layout/Page404.layout'
 import ConfirmAuthExpired from '@/common/misc/ConfirmAuthExpired'
 import { basenameRoute } from '@/config/base/objectPath.config'
+import dashboardPath from '@/path/dashboard.path'
 
-// Standalone: seluruh URL ditangani App (route privat, login, redirect `/`, 404).
+// Dev lokal varian mfe: aplikasi berjalan sendiri di `/<service>/*` dengan
+// halaman login. Di dalam host, entry-nya `ShareApp.tsx` (tanpa file ini).
 const dataRoutes = createBrowserRouter([
-    { path: basenameRoute + '/*', element: <App /> },
+    { path: basenameRoute + '/*', element: <App isDevelopment /> },
+    { path: '/', element: <Navigate to={dashboardPath.main} replace /> },
+    { path: '*', element: <Page404Layout /> },
 ])
 
 const RenderApp = () => {

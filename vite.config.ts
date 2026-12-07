@@ -1,5 +1,6 @@
 import { fileURLToPath, URL } from 'node:url'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
+import { federation } from '@module-federation/vite'
 import react from '@vitejs/plugin-react'
 
 const hash: number = Math.floor(Math.random() * 90000) + 10000
@@ -8,10 +9,40 @@ const port: number = 7000
 const _resolvePath = (relativePath: string): string =>
     fileURLToPath(new URL(relativePath, import.meta.url))
 
-export default defineConfig(() => {
+// Varian mfe: aplikasi di-expose lewat Module Federation dan dimuat base app
+// GX ONE (host). Nama federation = nama package (`gxone-fe-<service>`).
+const federationName: string = 'gxone-fe-customer'
+
+export default defineConfig(({ mode }) => {
+    const env = loadEnv(mode, process.cwd())
+
     return {
-        base: '/',
-        plugins: [react()],
+        // URL publik remote: chunk dan aset dimuat dari domain remote, bukan host.
+        base: env.VITE_DOMAIN_URL || '/',
+        plugins: [
+            react(),
+            federation({
+                name: federationName,
+                filename: 'remoteEntry.js',
+                exposes: {
+                    './App': './src/ShareApp.tsx',
+                },
+                // Satu instance di halaman (host + semua remote). `bootstrap`
+                // ikut dibagi supaya data API (`data-bs-toggle`) tidak terpasang
+                // dua kali.
+                shared: {
+                    react: { singleton: true },
+                    'react-dom': { singleton: true },
+                    'react-router': { singleton: true },
+                    zustand: { singleton: true },
+                    bootstrap: { singleton: true },
+                },
+                // CSS aplikasi (satu file, cssCodeSplit: false) ikut dimuat saat host
+                // memuat `./App`; tanpa ini host tidak mendapat style remote.
+                bundleAllCSS: true,
+                dts: false,
+            }),
+        ],
         resolve: {
             alias: {
                 '~bootstrap': _resolvePath('./node_modules/bootstrap'),
@@ -52,6 +83,8 @@ export default defineConfig(() => {
             },
         },
         server: {
+            // Dibutuhkan host saat memuat remote dari dev server
+            origin: `http://localhost:${port}`,
             strictPort: true,
             port,
             hmr: {

@@ -1,4 +1,4 @@
-import { lazy } from 'react'
+import { FC, lazy } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 import Page404Layout from '@/component/layout/Page404.layout'
 import SuspenseLayout from '@/component/layout/Suspense.layout'
@@ -9,6 +9,7 @@ import examplePath from '@/path/example.path'
 
 // Routes
 import AuthRoute from '@/route/Auth.route'
+import { AppProps } from '@/type/app.type'
 
 // Pages
 const DashboardPage = lazy(() => import('@/page/dashboard/Dashboard.page'))
@@ -32,7 +33,7 @@ const ExampleThemePreviewPage = lazy(
     () => import('@/page/example/themePreview/ExampleThemePreview.page'),
 )
 
-const App = () => {
+const App: FC<AppProps> = ({ isDevelopment = false }) => {
     return (
         <>
             <Routes>
@@ -143,7 +144,7 @@ const App = () => {
                 </Route>
 
                 {/*Public Page's*/}
-                {AuthRoute()}
+                {isDevelopment ? AuthRoute() : null}
 
                 <Route path="/*" element={<Page404Layout />} />
             </Routes>

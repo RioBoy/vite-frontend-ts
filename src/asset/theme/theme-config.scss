@@ -4,9 +4,15 @@
 // 1. theme            Bootstrap 6 + gx-core-theme sementara (base/, config.support)
 // 2. vendor.plugin    CSS library pihak ketiga, di layer `components`
 // 3. app.custom       style khusus aplikasi, di layer `custom`
-// Konfigurasi tema (atribut dark mode, wrapper) ada di base/_variable.scss.
+// Konfigurasi tema (atribut dark mode, wrapper) ada di base/_variable.scss;
+// wrapper varian mfe diisi di bawah.
 // =============================================================================
 
+// Varian mfe: style GX dan custom/ dibungkus class service di <html>
+// (= VITE_STYLE_THEME_MODE) agar tidak bocor ke host. Harus sebelum `theme`.
+@use './base/variable' with (
+    $theme-main-wrapper: 'customer'
+);
 @use './theme';
 @use './plugin/vendor.plugin';
 @use './custom/app.custom';
