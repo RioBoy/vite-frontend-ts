@@ -1,13 +1,15 @@
 {
-  "compilerOptions": {
-//    "composite": true,
-//    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
-    "skipLibCheck": true,
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    "allowSyntheticDefaultImports": true,
-//    "strict": true,
-//    "noEmit": true
-  },
-  "include": ["vite.config.ts"]
+    "compilerOptions": {
+        //    "composite": true,
+        //    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+        "skipLibCheck": true,
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "allowSyntheticDefaultImports": true,
+        //    "strict": true,
+        // Tanpa ini `tsc -b` (npm run build) menulis vite.config.js, yang dibaca Vite
+        // lebih dulu daripada vite.config.ts sehingga dev/build memakai config lama.
+        "noEmit": true
+    },
+    "include": ["vite.config.ts"]
 }
