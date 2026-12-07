@@ -31,7 +31,8 @@ File bersama (`component/`, `common/`, `helper/`, `hook/`, `config/`, `root/`, `
     - Alias `@` lewat `fileURLToPath(new URL('./src', import.meta.url))`.
     - Opsi yang bukan opsi Vite (`force`, `build.assets`, `css.preprocessorOptions.scss.api`) dihapus.
     - `resolve.dedupe: ['react', 'react-dom']` (lihat langkah 2).
-3. `npm install`, lalu `npm run build`.
+3. `tsconfig.node.json`: aktifkan `"noEmit": true`, lalu hapus `vite.config.js` sisa build. Tanpa itu `tsc -b` menulis `vite.config.js`, yang dibaca Vite lebih dulu daripada `vite.config.ts`, sehingga `npm run dev` memakai config versi build terakhir.
+4. `npm install`, lalu `npm run build`.
 
 ## 2. React 19
 
