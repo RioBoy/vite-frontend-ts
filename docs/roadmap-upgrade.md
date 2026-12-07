@@ -41,7 +41,7 @@ Urutan kerja yang disepakati (2026-12-07). Satu poin satu branch `task/<scope>`,
 | 2   | **ESLint 10** (flat config `eslint.config.js`) + `typescript-eslint` 8 + `eslint-plugin-react-hooks` 7, ganti `.eslintrc.cjs`. Baseline lint seluruh project tidak boleh bertambah                                                                                                     | Selesai  |
 | 3   | **React Compiler**: `babel-plugin-react-compiler` + `@rolldown/plugin-babel` (peer opsional `@vitejs/plugin-react` 6). Setelah poin 2 supaya pelanggaran _Rules of React_ terlihat lebih dulu                                                                                          | Selesai  |
 | 4   | **antd 6**: `SelectTreeOption` (`popupClassName`, `showSearch`), CSS variable `_tree-select.custom.scss`, hapus `@ant-design/v5-patch-for-react-19` dari `main.tsx` (dan `ShareApp.tsx` di `mfe`)                                                                                      | Selesai  |
-| 5   | **Datepicker**: `flatpickr` / `vanillajs-datepicker` → `vanilla-calendar-pro`. Props `FormInputDatePicker`, `FormInputDateRangePicker`, `FormInputTimePicker` tetap                                                                                                                    | -        |
+| 5   | **Datepicker**: `vanillajs-datepicker` → Bootstrap 6 Datepicker (`vanilla-calendar-pro`) lewat `useDatePickerHook`. Date range = dua kalender terhubung. `FormInputTimePicker` tetap `flatpickr` (keputusan 2026-12-07). Props tetap                                                   | Selesai  |
 | 6   | **TypeScript 7**: menunggu `typescript-eslint` mendukung TS ≥ 7 (8.74 baru `< 6.1`)                                                                                                                                                                                                    | Tertahan |
 
 Catatan hasil uji poin 1:
@@ -58,7 +58,7 @@ Catatan hasil poin 2:
 Catatan hasil poin 3:
 
 -   Jalur Babel (`babel-plugin-react-compiler` 1.0 + `@rolldown/plugin-babel` + `reactCompilerPreset()`). Jalur Rust (`react({ compiler: true })` dengan `oxc-transform-react`) masih eksperimental.
--   230 fungsi (komponen/hook) di 161 file dikompilasi. Tiga fungsi masih dilewati: `FormInputDatePicker` dan `FormInputDateRangePicker` (`import()` dinamis), diganti di poin 5.
+-   230 fungsi (komponen/hook) di 161 file dikompilasi. Tiga fungsi masih dilewati: `FormInputDatePicker` dan `FormInputDateRangePicker` (`import()` dinamis), diganti di poin 5 (lihat catatan poin 5).
 -   Sebelum perbaikan 36 fungsi dilewati. Penyebabnya: default props yang tidak didukung (`{ ...obj }`, `'x' + uniqueId`, JSX, arrow yang mengembalikan objek), `found++` di callback (`Search*`, `Pagination`), `try/finally`, ref dibaca saat render (`Avatar`), fungsi dipakai sebelum dideklarasikan (`GlobalPrivate.context`). Aturan penulisannya dicatat di `gx-coding` → `coding-standard.md`.
 -   `Main.menu.tsx`: `LinkMenu`, `LinkSubMenu`, `LinkMenuDropdown`, `MenuSection` dipindah ke level modul. State `pathNow` dihapus; grup terbuka dan link aktif dibaca dari `useLocation()`. Cara menulis item menu di `MainMenu` tidak berubah.
 -   `react-hooks/set-state-in-effect` dimatikan (keputusan 2026-12-07): hook data project fetch saat mount dan input menyalin props ke state lewat `useEffect`. Aturan ini tidak menghalangi compiler.
@@ -74,6 +74,19 @@ Catatan hasil poin 4:
 -   Theme: selector `.ant-select-selector` → `.ant-select` (antd 6 tidak punya elemen selector), placeholder `.ant-select-placeholder`, wadah tag `.ant-select-content`.
 -   Hover node TreeSelect sekarang lewat class. Override variabel `--ant-tree-select-node-hover-*` sejak v5 tidak pernah berlaku (deklarasi token antd di luar layer); di mode gelap teks node yang di-hover dulu hitam di atas latar gelap.
 -   Uji browser dibandingkan dengan v5 (`master` sebelum upgrade): tinggi, border, radius, warna kotak, popup, dan teks node sama di terang dan gelap; cari, centang, dan hapus tag sama.
+
+Catatan hasil poin 5:
+
+-   `vanillajs-datepicker` dihapus. Kalender memakai `Datepicker` dari `bootstrap` (dimuat lewat `loadBootstrapHelper`), dibungkus `hook/base/useDatePicker.hook.ts` (2 `useEffect`, callback lewat `useEffectEvent`). Konversi format lama (`dd/mm/yyyy`) ↔ ISO di `helper/datePicker.helper.ts`.
+-   Nilai form tetap teks sesuai `format`. Input kalender tanpa atribut `name`: Bootstrap mengganti input bernama dengan input hidden ISO.
+-   Date range: dua kalender terhubung (min To = From, max From = To). Nilai dibaca dari `value[startName]` / `value[endName]`.
+-   `config` bertipe `DatePickerConfig` (`minDate`, `maxDate`, `datesDisabled`, `daysOfWeekDisabled`, `defaultViewDate`, `weekStart`, `vcpOptions`); kalender dibuat ulang saat nilainya berubah (`isApplyNewConfig`).
+-   `isResetValue` hanya mendengar `hidden.bs.dialog` dari `<dialog>` terdekat (dulu semua modal di halaman).
+-   Theme: CSS kalender ikut Bootstrap; warna GX lewat token `--datepicker-*` di `custom/_datepicker-dev.custom.scss`. Popup dipasang di `<body>` atau `<dialog>` terdekat; di `mfe` tetap kena wrapper karena class service ada di `<html>`.
+-   React Compiler: 233 fungsi di 164 file dikompilasi, 0 dilewati (kegagalan `import()` dinamis hilang).
+-   Lint seluruh project: 307 (`no-explicit-any` 255, `exhaustive-deps` 46, `react-refresh` 6); tipe vanillajs dan `any` di komponen datepicker hilang.
+-   Uji browser (API di-mock): pilih/hapus tanggal, nilai `dd/mm/yyyy` sampai ke form, batas From–To, _Clear All_ di `/example/test` menyinkronkan input dan kalender, kalender di dalam dialog `ModalAdvanceFilter` (terpasang di dialog, di atas backdrop), terang dan gelap. Contoh baru di `/example/theme-preview` (Library pihak ketiga).
+-   Temuan lama (bukan dari poin 5): input range di `ModalAdvanceFilter` terlalu sempit sehingga tanggal terpotong (`07/11/`); sama di `master` sebelum perubahan.
 
 Diputuskan tidak dikerjakan:
 

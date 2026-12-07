@@ -1,4 +1,4 @@
-# Migrasi Stack: React 19, React Router 7, Vite 8, Bootstrap 6, ESLint 10, React Compiler, antd 6
+# Migrasi Stack: React 19, React Router 7, Vite 8, Bootstrap 6, ESLint 10, React Compiler, antd 6, Datepicker
 
 Panduan untuk project turunan yang masih memakai stack lama boilerplate (`arbimauday/boilerplate-vite-ts`): React 18, `react-router-dom` 6, Vite 5, Bootstrap 5 + paket `gx-core-theme`. Boilerplate baru (`vite-frontend-ts`) sudah melewati semua langkah ini; urutan di sini sama dengan urutan pengerjaannya (`docs/roadmap-upgrade.md` di boilerplate).
 
@@ -11,7 +11,7 @@ Dijalankan dari langkah 2 `SKILL.md` jika `package.json` project masih berisi `r
 -   Working tree bersih, branch kerja sendiri: `git switch -c task/upgrade-stack`.
 -   **Sinkron kategori A dulu** (langkah 4 `SKILL.md`) supaya `check-standard.mjs` sudah berisi GX17 dan GX18, serta `docs/theme-bootstrap6.md` sudah ada. Keduanya dipakai sebagai daftar kerja.
 -   Catat baseline: `npx tsc -p tsconfig.app.json --noEmit`, `npm run build`, `npm run check:standard -- --json > /tmp/baseline.json` (jumlah error per aturan).
--   Commit setiap tahap terpisah (mis. `chore(build): vite 8`, `feat: react 19`, `feat(route): react-router 7`, `feat(theme): bootstrap 6`, `chore(lint): eslint 10`, `feat: react compiler`, `feat: antd 6`), supaya mudah dibatalkan per tahap.
+-   Commit setiap tahap terpisah (mis. `chore(build): vite 8`, `feat: react 19`, `feat(route): react-router 7`, `feat(theme): bootstrap 6`, `chore(lint): eslint 10`, `feat: react compiler`, `feat: antd 6`, `feat(form): bootstrap datepicker`), supaya mudah dibatalkan per tahap.
 
 Acuan file boilerplate dibaca dengan `git show boilerplate/<branch>:<path>` (`<branch>` = `master` atau `mfe`, langkah 1 `SKILL.md`). Daftar file bersama yang berubah sejak boilerplate lama:
 
@@ -132,7 +132,22 @@ Acuan: branch `mfe` boilerplate dan `README.md` root bagian _Module Federation (
 5. **Env**: `VITE_ROUTE_APP=/<service>` dan `VITE_DOMAIN_URL` tetap seperti project lama.
 6. **Uji dengan host**: build remote, jalankan `vite preview`, lalu muat dari host yang sudah di-upgrade (atau host lokal minimal dengan konfigurasi dari README). Cek: halaman tampil di `/<service>/*`, tidak ada error React #525 / _Invalid hook call_ (React ganda), CSS remote dimuat dari domain remote, menu dan dialog bekerja, dark mode.
 
-## 8. Verifikasi dan Catat
+## 8. Datepicker (Bootstrap 6)
+
+Setelah langkah 4 (Bootstrap 6) dan 6 (React Compiler). `vanillajs-datepicker` diganti Bootstrap 6 Datepicker (`vanilla-calendar-pro`); `FormInputTimePicker` tetap `flatpickr`.
+
+1. Ambil dari boilerplate: `helper/datePicker.helper.ts`, `type/datePicker.type.ts`, `hook/base/useDatePicker.hook.ts`, tipe `UseDatePickerHook` di `hook/type/hook.type.ts`, `component/form/FormInputDatePicker.tsx`, `component/form/FormInputDateRangePicker.tsx`, dan `component/form/type/componentForm.type.ts` (bagian Form Input Date). Hapus `component/form/type/vanillajsDatepicker.type.ts`.
+2. Theme: ambil `custom/_datepicker-dev.custom.scss`, hapus `meta.load-css('vanillajs-datepicker/css/datepicker')` di `plugin/_vendor.plugin.scss`.
+3. `npm uninstall vanillajs-datepicker`.
+4. Pemanggil tidak perlu diubah: nilai tetap teks sesuai `format` (default `dd/mm/yyyy`), props sama. Yang berubah:
+    - `config` memakai `DatePickerConfig`: `minDate`, `maxDate`, `datesDisabled`, `daysOfWeekDisabled`, `defaultViewDate`, `weekStart`, plus `vcpOptions` (opsi `vanilla-calendar-pro`). Opsi vanillajs lain (`autohide`, `todayBtn`, `language`, ...) tidak berlaku; cari dengan `grep -rn "config={" src | grep -i date`.
+    - `FormInputDateRangePicker` berupa dua kalender terhubung: To tidak bisa sebelum From, From tidak bisa setelah To. Nilai dibaca dari `value[startName]` / `value[endName]` (dulu selalu `fromDate` / `toDate`).
+    - `actions.onChange(name, value, event)`: `event` sekarang `Event` dari Bootstrap (`change.bs.datepicker`), bisa kosong saat tombol hapus.
+    - Kode yang membaca `input[name=...]` milik datepicker: input kalender tidak lagi punya `name` (Bootstrap mengganti input bernama dengan input hidden ISO).
+    - Gaya lama `.datepicker-dropdown`, `.datepicker-cell` di theme project dipindah ke token `--datepicker-*` pada `[data-vc='calendar']`.
+5. Uji: pilih dan hapus tanggal, nilai masuk ke form, reset form dari luar (mis. _Clear All_ `AdvanceSearch`), batas From–To, kalender di dalam modal, terang dan gelap.
+
+## 9. Verifikasi dan Catat
 
 1. `npx tsc -p tsconfig.app.json --noEmit`, `npm run build`, `npm run check:standard` (GX17 dan GX18 harus 0), lint file yang diubah tidak bertambah masalah.
 2. `npm ls react react-dom`: hanya satu versi.

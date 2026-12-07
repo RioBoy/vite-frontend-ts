@@ -30,11 +30,18 @@ export interface TreeOptionThemePreviewType extends OptionThemePreviewType {
     subs: { id: string; name: string }[]
 }
 
+export interface DateRangeThemePreviewType {
+    fromDate: string
+    toDate: string
+}
+
 export interface VendorFormThemePreviewType {
     single: OptionThemePreviewType | null
     multi: OptionThemePreviewType[]
     tree: string[]
     phone: string
+    date: string
+    dateRange: DateRangeThemePreviewType
     time: string
     editor: string
 }
