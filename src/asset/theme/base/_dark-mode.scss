@@ -6,6 +6,11 @@
 // di `$gx-palette` / `$gx-tokens`). File ini hanya untuk override elemen yang
 // bukan sekadar warna token.
 // Aktifkan dengan <html data-bs-theme="dark">.
+//
+// Dimuat di luar wrapper tema (theme.scss): wrapper dan atribut dark ada di
+// <html> yang sama, jadi selector-nya `$theme-dark-selector`
+// (`.customer[data-bs-theme='dark']` di varian mfe), bukan turunan wrapper.
+// Override dark mode dari file base lain juga dikumpulkan di sini.
 // =============================================================================
 
 @use 'variable' as *;
@@ -19,7 +24,7 @@
 }
 
 @layer custom {
-    [#{$theme-attribute-name}='dark'] {
+    #{$theme-dark-selector} {
         .wp-bottom-footer {
             border-top: 1px solid var(--gx-base-border-mood-theme);
             box-shadow: 0 -4px 5px 0 rgb(8 8 8 / 30%);
@@ -32,6 +37,107 @@
 
         .dark-mode-logo {
             display: block !important;
+        }
+
+        // navbar (base/_navbar.scss)
+        .navbar-main {
+            border-bottom: 1px solid var(--gx-base-border-mood-theme);
+        }
+
+        // sidebar (base/_sidebar.scss)
+        .page-sidebar .logo-container {
+            &.logo-light-mode {
+                display: none;
+            }
+
+            &.logo-dark-mode {
+                display: flex;
+            }
+        }
+
+        // antd TreeSelect (base/_vendor.scss)
+        .ant-select-selector {
+            color: var(--gx-neutral-200);
+            background-color: var(--gx-white-mood-theme);
+
+            .ant-select-selection-placeholder {
+                color: var(--gx-neutral-400);
+            }
+
+            .ant-select-selection-item {
+                background-color: var(--gx-base-border-mood-theme);
+            }
+
+            .anticon-close {
+                color: var(--gx-neutral-200);
+            }
+        }
+
+        // flatpickr (base/_vendor.scss)
+        .flatpickr-calendar {
+            background-color: var(--gx-white-mood-theme);
+            box-shadow: 0 0 0 1px var(--gx-base-border-mood-theme);
+
+            &.arrowTop::after {
+                border-bottom-color: var(--gx-white-mood-theme);
+            }
+
+            &.arrowBottom::after {
+                border-top-color: var(--gx-white-mood-theme);
+            }
+
+            .flatpickr-time input,
+            .flatpickr-time .flatpickr-time-separator,
+            .flatpickr-time .flatpickr-am-pm {
+                color: var(--gx-neutral-100);
+            }
+
+            .flatpickr-time input:hover,
+            .flatpickr-time input:focus,
+            .flatpickr-time .flatpickr-am-pm:hover,
+            .flatpickr-time .flatpickr-am-pm:focus {
+                background-color: var(--gx-base-border-mood-theme);
+            }
+
+            .numInputWrapper span.arrowUp::after {
+                border-bottom-color: var(--gx-neutral-300);
+            }
+
+            .numInputWrapper span.arrowDown::after {
+                border-top-color: var(--gx-neutral-300);
+            }
+        }
+
+        // quill (base/_vendor.scss)
+        .ql-snow {
+            .ql-stroke {
+                stroke: var(--gx-neutral-200);
+            }
+
+            .ql-fill {
+                fill: var(--gx-neutral-200);
+            }
+
+            .ql-picker {
+                color: var(--gx-neutral-200);
+            }
+
+            .ql-picker-options {
+                background-color: var(--gx-white-mood-theme);
+            }
+
+            .ql-tooltip {
+                color: var(--gx-neutral-200);
+                background-color: var(--gx-white-mood-theme);
+                border-color: var(--gx-base-border-mood-theme);
+                box-shadow: none;
+
+                input[type='text'] {
+                    color: var(--gx-neutral-200);
+                    background-color: var(--gx-white-mood-theme);
+                    border-color: var(--gx-input-border-color);
+                }
+            }
         }
     }
 }

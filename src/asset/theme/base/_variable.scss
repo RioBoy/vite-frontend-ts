@@ -1,7 +1,7 @@
 // =============================================================================
 // GX Core Theme (Bootstrap 6) - Token & Konfigurasi
 // -----------------------------------------------------------------------------
-// File ini hanya berisi variabel dan map Sass (tidak menghasilkan CSS).
+// File ini hanya berisi variabel, map, dan mixin Sass (tidak menghasilkan CSS).
 // Sumber nilai: gx-core-theme v1.2.7 `base/_variable.scss` dan `base/_dark-mode.scss`.
 // Dokumentasi: docs/theme-bootstrap6.md
 // =============================================================================
@@ -11,10 +11,37 @@
 // Atribut tema. Bootstrap 6 memakai `data-bs-theme` + CSS `color-scheme`.
 $theme-attribute-name: 'data-bs-theme' !default;
 
-// Wrapper tema (gx-core-theme lama: `$theme-main-wrapper`). Aplikasi standalone
-// memakai `null` sehingga style dirender di root. Isi nama class bila suatu saat
-// style perlu dibungkus (mis. micro-frontend).
+// Wrapper tema (gx-core-theme lama: `$theme-main-wrapper`). Standalone memakai
+// `null` sehingga style dirender di root. Varian mfe mengisinya dengan nama
+// service (= VITE_STYLE_THEME_MODE) di theme-config.scss; class itu dipasang di
+// <html> oleh helper/base/actionSettingLayout.helper.ts.
 $theme-main-wrapper: null !default;
+
+// Selector dark mode. Wrapper dan atribut tema sama-sama ada di <html>, jadi
+// keduanya digabung (`.customer[data-bs-theme='dark']`), bukan selector turunan.
+// Dipakai di _dark-mode.scss (dimuat di luar wrapper) dan lewat mixin dark-mode.
+$theme-dark-selector: "[#{$theme-attribute-name}='dark']";
+@if $theme-main-wrapper {
+    $theme-dark-selector: '.#{$theme-main-wrapper}#{$theme-dark-selector}';
+}
+
+// Bungkus style dengan wrapper tema (untuk mixin di custom/).
+@mixin theme-wrapper {
+    @if $theme-main-wrapper {
+        .#{$theme-main-wrapper} {
+            @content;
+        }
+    } @else {
+        @content;
+    }
+}
+
+// Aturan dark mode dari dalam mixin yang sudah dibungkus wrapper.
+@mixin dark-mode {
+    @at-root #{$theme-dark-selector} {
+        @content;
+    }
+}
 
 // Layout
 $sidebar-width: 240px;
