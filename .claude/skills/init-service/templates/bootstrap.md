@@ -23,26 +23,27 @@ Checklist ini untuk varian **standalone** (`master`): aplikasi berjalan di root 
 
 Ganti `customer` **hanya** di lokasi berikut. Nama service dipakai sebagai namespace tema dan localStorage (`ls_<service>_*`).
 
-| #   | File                                                          | Yang diganti                                                                                               |
-| --- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| 1   | `.env`, `.env.development`, `.env.staging`, `.env.production` | `VITE_STYLE_THEME_MODE=<service>` (`VITE_ROUTE_APP` tetap kosong)                                          |
-| 2   | `src/asset/theme/theme-config.scss`                           | `$theme-attribute-name: 'data-bs-theme-<service>'`, `$theme-main-wrapper: '<service>'`, class `.<service>` |
-| 3   | `src/asset/theme/custom/_tree-select.custom.scss`             | `.<service>-antd...`, `:root[data-bs-theme-<service>='dark']`                                              |
+| #   | File                                                          | Yang diganti                                                        |
+| --- | ------------------------------------------------------------- | ------------------------------------------------------------------- |
+| 1   | `.env`, `.env.development`, `.env.staging`, `.env.production` | `VITE_STYLE_THEME_MODE=<service>` (`VITE_ROUTE_APP` tetap kosong)   |
+| 2   | `src/asset/theme/custom/_tree-select.custom.scss`             | `.<service>-antd.ant-tree-select-css-var` (aturan terang dan gelap) |
 
--   [ ] Lokasi 1–3 selesai
+Varian standalone tidak memakai wrapper tema (`$theme-main-wrapper` tetap `null`), jadi `theme-config.scss` tidak diubah.
+
+-   [ ] Lokasi 1–2 selesai
 
 ## 2. Lokasi Tambahan
 
 | #   | File                                          | Yang diganti                                                                                                                                             |
 | --- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 4   | `.env.development`, `.env.staging`            | `DOMAIN=https://<service>...` (bagian subdomain)                                                                                                         |
-| 5   | `package.json`                                | `"name": "gxone-fe-<service>"`; `"version": "0.0.0"` (project baru mulai dari nol, bukan versi boilerplate); port di script `dev` (`vite --port <port>`) |
-| 6   | `index.html`                                  | `<title>GX ONE - <Nama Tampilan></title>`                                                                                                                |
-| 7   | `README.md` root                              | Judul `# BOILERPLATE VITE + TYPESCRIPT` → `# GX ONE - <NAMA TAMPILAN>`; port di bagian _Domain + Path URL_; isi lain tetap                               |
-| 8   | `CLAUDE.md`                                   | Kalimat pembuka → aplikasi **GX ONE - <Nama Tampilan>** (`gxone-fe-<service>`), varian standalone; port di blok Commands                                 |
-| 9   | `docs/general-specs/customer-general-spec.md` | Rename file (`git mv`) → `<service>-general-spec.md`; judul `<Nama Tampilan>` diisi nama tampilan                                                        |
+| 3   | `.env.development`, `.env.staging`            | `DOMAIN=https://<service>...` (bagian subdomain)                                                                                                         |
+| 4   | `package.json`                                | `"name": "gxone-fe-<service>"`; `"version": "0.0.0"` (project baru mulai dari nol, bukan versi boilerplate); port di script `dev` (`vite --port <port>`) |
+| 5   | `index.html`                                  | `<title>GX ONE - <Nama Tampilan></title>`                                                                                                                |
+| 6   | `README.md` root                              | Judul `# BOILERPLATE VITE + TYPESCRIPT` → `# GX ONE - <NAMA TAMPILAN>`; port di bagian _Domain + Path URL_; isi lain tetap                               |
+| 7   | `CLAUDE.md`                                   | Kalimat pembuka → aplikasi **GX ONE - <Nama Tampilan>** (`gxone-fe-<service>`), varian standalone; port di blok Commands                                 |
+| 8   | `docs/general-specs/customer-general-spec.md` | Rename file (`git mv`) → `<service>-general-spec.md`; judul `<Nama Tampilan>` diisi nama tampilan                                                        |
 
--   [ ] Lokasi 4–9 selesai
+-   [ ] Lokasi 3–8 selesai
 
 ## 3. Folder Contoh
 
