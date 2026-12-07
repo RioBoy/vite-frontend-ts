@@ -27,7 +27,7 @@ Ganti `customer` **hanya** di lokasi berikut. Nama service dipakai sebagai names
 | --- | ------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | 1   | `.env`, `.env.development`, `.env.staging`, `.env.production` | `VITE_STYLE_THEME_MODE=<service>`, `VITE_ROUTE_APP=/<service>`           |
 | 2   | `src/asset/theme/theme-config.scss`                           | `$theme-main-wrapper: '<service>'` (sama dengan `VITE_STYLE_THEME_MODE`) |
-| 3   | `src/asset/theme/custom/_tree-select.custom.scss`             | `.<service>-antd.ant-tree-select-css-var` (aturan terang dan gelap)      |
+| 3   | `src/asset/theme/custom/_tree-select.custom.scss`             | `.<service>-antd` (aturan terang dan gelap)                              |
 | 4   | `vite.config.ts`                                              | `federationName = 'gxone-fe-<service>'` (nama remote yang dirujuk host)  |
 
 -   [ ] Lokasi 1–4 selesai

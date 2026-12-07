@@ -18,11 +18,10 @@
         "preview": "vite preview"
     },
     "dependencies": {
-        "@ant-design/cssinjs": "^1.24.0",
-        "@ant-design/v5-patch-for-react-19": "^1.0.3",
+        "@ant-design/cssinjs": "~2.1.2",
         "@floating-ui/dom": "^1.8.0",
         "@react-google-maps/api": "^2.20.8",
-        "antd": "^5.29.3",
+        "antd": "^6.7.2",
         "async": "^3.2.5",
         "axios": "^1.7.7",
         "bootstrap": "6.0.0-alpha.2",
@@ -81,6 +80,7 @@
         "vite": "^8.4.1"
     },
     "overrides": {
+        "@ant-design/cssinjs": "$@ant-design/cssinjs",
         "react-nestable": {
             "react": "$react",
             "react-dom": "$react-dom"

@@ -56,8 +56,11 @@
     }
 
     // -------------------------------------------------------------------------
-    // antd TreeSelect (SelectTreeOption). Variabel CSS antd ada di
+    // antd 6 TreeSelect (SelectTreeOption). Kotak input = elemen `.ant-select`
+    // itu sendiri (antd 6 tidak punya `.ant-select-selector`). Hover node di
     // custom/_tree-select.custom.scss, ukuran di config.support.scss.
+    // Override lewat class, bukan variabel `--ant-*`: deklarasi token antd
+    // selalu di luar layer sehingga tidak bisa ditimpa dari layer `custom`.
     // -------------------------------------------------------------------------
     .ant-select-dropdown,
     .ant-tree-select-dropdown {
@@ -71,14 +74,14 @@
         }
     }
 
-    .ant-select-selector {
+    .ant-select {
         width: 100%;
         height: calc(1.5em + 0.75rem + 2px);
         border: 1px solid var(--gx-input-border-color) !important;
         border-radius: 0.5rem !important;
     }
 
-    .ant-select-selection-overflow {
+    .ant-select-content {
         flex-wrap: unset !important;
         overflow: hidden !important;
     }

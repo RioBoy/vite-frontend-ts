@@ -60,7 +60,7 @@ Boilerplate untuk membuat aplikasi baru di platform GX ONE. Branch ini (`mfe`) a
 -   React Router v7 (paket `react-router`; `RouterProvider` dari `react-router/dom`). Jangan impor dari `react-router-dom`
 -   Zustand 5 (store data referensi)
 -   Bootstrap 6 (`6.0.0-alpha.2`; dialog, drawer, menu, tooltip lewat JS Bootstrap), theme GX sementara di `src/asset/theme/` (lihat [theme-bootstrap6.md](theme-bootstrap6.md)), SCSS
--   Ant Design 5 + `@ant-design/v5-patch-for-react-19` (diimpor di `main.tsx`; terbatas, mis. `SelectTreeOption`), `rc-image` (preview gambar), `react-select`
+-   Ant Design 6 (terbatas, mis. `SelectTreeOption`; style di `@layer antd` lewat `StyleProvider layer`, `@ant-design/cssinjs` dipaksa satu versi lewat `overrides`), `rc-image` (preview gambar), `react-select`
 -   Axios, lodash, moment
 -   Icon: `iconsax-react` (utama, lewat `IconBase`), `react-feather`, `bootstrap-icons`
 -   Lainnya: Quill (`TextEditor`), `react-phone-input-2`, Chart.js, Google Maps (`@react-google-maps/api`), Swiper

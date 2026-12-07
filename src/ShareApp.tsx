@@ -1,6 +1,4 @@
 import { StyleProvider } from '@ant-design/cssinjs'
-// antd v5 di React 19 (render popup/notification). Hapus setelah naik ke antd 6.
-import '@ant-design/v5-patch-for-react-19'
 import '@/asset/theme/theme-config.scss'
 import loadBootstrapHelper from '@/helper/base/loadBootstrap.helper'
 import App from '@/App'

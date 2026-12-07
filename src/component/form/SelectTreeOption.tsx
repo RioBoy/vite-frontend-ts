@@ -1,4 +1,4 @@
-import { FC, useEffect, useState, useId } from 'react'
+import { FC, ReactNode, useEffect, useState, useId } from 'react'
 import { isEmpty } from 'lodash'
 import { ConfigProvider, TreeSelect } from 'antd'
 import { CSS_VAR_KEY } from '@/config/treeSelect.config'
@@ -7,6 +7,9 @@ import { objectTreeStatus } from '@/config/objectData.config'
 import joinClassNameHelper from '@/helper/base/joinClassName.helper'
 
 const { SHOW_ALL } = TreeSelect
+
+const _handleFilterTreeNode = (search: string, item: { title?: ReactNode }) =>
+    String(item.title).toLowerCase().indexOf(search.toLowerCase()) >= 0
 
 const SelectTreeOption: FC<SelectTreeOptionProps> = (props) => {
     const uniqueId = useId()
@@ -40,9 +43,6 @@ const SelectTreeOption: FC<SelectTreeOptionProps> = (props) => {
         onChange,
         showCheckedStrategy: SHOW_ALL,
         placeholder,
-        style: {
-            width: '100%',
-        },
     }
 
     const _configList = (list: any[] = []) => {
@@ -101,7 +101,7 @@ const SelectTreeOption: FC<SelectTreeOptionProps> = (props) => {
                 <TreeSelect
                     {...tProps}
                     id={myId}
-                    className="custom-tree-select"
+                    className="custom-tree-select w-100"
                     treeData={options?.map((status) => {
                         const dataParents: any[] = []
 
@@ -122,20 +122,11 @@ const SelectTreeOption: FC<SelectTreeOptionProps> = (props) => {
 
                         return data
                     })}
-                    popupClassName="z-index-9999"
+                    classNames={{ popup: { root: 'z-index-9999' } }}
                     treeCheckable={treeCheckable}
-                    filterTreeNode={(search, item) => {
-                        const convertToString = String(item.title)
-
-                        return (
-                            convertToString
-                                .toLowerCase()
-                                .indexOf(search.toLowerCase()) >= 0
-                        )
-                    }}
-                    suffixIcon={null}
+                    showSearch={{ filterTreeNode: _handleFilterTreeNode }}
+                    suffix={null}
                     allowClear
-                    showSearch
                     disabled={disabled}
                 />
             </ConfigProvider>

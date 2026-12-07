@@ -59,8 +59,7 @@
     }
 
     .custom-tree-select {
-        height: 100%;
-        .ant-select-selector {
+        &.ant-select {
             min-height: 36px;
             height: auto;
         }
@@ -71,9 +70,7 @@
         }
 
         &.ant-select-focused {
-            .ant-select-selector {
-                box-shadow: 0 0 0 2px rgba(249, 201, 0, 0.4) !important;
-            }
+            box-shadow: 0 0 0 2px rgba(249, 201, 0, 0.4) !important;
         }
     }
 
