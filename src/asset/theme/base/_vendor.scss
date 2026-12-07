@@ -1,7 +1,8 @@
 // =============================================================================
 // GX Core Theme - Override library pihak ketiga
 // Sumber: gx-core-theme `base/_partial.scss`, `_form.scss`, `_button.scss`,
-// `_dark-mode.scss` (bagian library). CSS library-nya dimuat di
+// `_dark-mode.scss` (bagian library). Override dark mode library ada di
+// `_dark-mode.scss` (dimuat di luar wrapper tema). CSS library-nya dimuat di
 // `plugin/_vendor.plugin.scss` (layer `components`); antd lewat `@layer antd`.
 // Semua override di layer `custom` sehingga menang atas keduanya.
 //
@@ -82,23 +83,6 @@
         overflow: hidden !important;
     }
 
-    [#{$theme-attribute-name}='dark'] .ant-select-selector {
-        color: var(--gx-neutral-200);
-        background-color: var(--gx-white-mood-theme);
-
-        .ant-select-selection-placeholder {
-            color: var(--gx-neutral-400);
-        }
-
-        .ant-select-selection-item {
-            background-color: var(--gx-base-border-mood-theme);
-        }
-
-        .anticon-close {
-            color: var(--gx-neutral-200);
-        }
-    }
-
     // -------------------------------------------------------------------------
     // react-phone-input-2 (InputPhoneNumber)
     // -------------------------------------------------------------------------
@@ -160,74 +144,5 @@
 
     .flatpickr-time {
         border-bottom: 1px solid var(--gx-base-border-mood-theme);
-    }
-
-    [#{$theme-attribute-name}='dark'] .flatpickr-calendar {
-        background-color: var(--gx-white-mood-theme);
-        box-shadow: 0 0 0 1px var(--gx-base-border-mood-theme);
-
-        &.arrowTop::after {
-            border-bottom-color: var(--gx-white-mood-theme);
-        }
-
-        &.arrowBottom::after {
-            border-top-color: var(--gx-white-mood-theme);
-        }
-
-        .flatpickr-time input,
-        .flatpickr-time .flatpickr-time-separator,
-        .flatpickr-time .flatpickr-am-pm {
-            color: var(--gx-neutral-100);
-        }
-
-        .flatpickr-time input:hover,
-        .flatpickr-time input:focus,
-        .flatpickr-time .flatpickr-am-pm:hover,
-        .flatpickr-time .flatpickr-am-pm:focus {
-            background-color: var(--gx-base-border-mood-theme);
-        }
-
-        .numInputWrapper span.arrowUp::after {
-            border-bottom-color: var(--gx-neutral-300);
-        }
-
-        .numInputWrapper span.arrowDown::after {
-            border-top-color: var(--gx-neutral-300);
-        }
-    }
-
-    // -------------------------------------------------------------------------
-    // quill (TextEditor): ikon toolbar ikut warna teks di dark mode.
-    // Bingkai editor ada di custom/_app.custom.scss (`.quill-editor`).
-    // -------------------------------------------------------------------------
-    [#{$theme-attribute-name}='dark'] .ql-snow {
-        .ql-stroke {
-            stroke: var(--gx-neutral-200);
-        }
-
-        .ql-fill {
-            fill: var(--gx-neutral-200);
-        }
-
-        .ql-picker {
-            color: var(--gx-neutral-200);
-        }
-
-        .ql-picker-options {
-            background-color: var(--gx-white-mood-theme);
-        }
-
-        .ql-tooltip {
-            color: var(--gx-neutral-200);
-            background-color: var(--gx-white-mood-theme);
-            border-color: var(--gx-base-border-mood-theme);
-            box-shadow: none;
-
-            input[type='text'] {
-                color: var(--gx-neutral-200);
-                background-color: var(--gx-white-mood-theme);
-                border-color: var(--gx-input-border-color);
-            }
-        }
     }
 }

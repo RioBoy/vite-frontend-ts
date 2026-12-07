@@ -206,16 +206,6 @@
         }
     }
 
-    [data-bs-theme='dark'] .page-sidebar .logo-container {
-        &.logo-light-mode {
-            display: none;
-        }
-
-        &.logo-dark-mode {
-            display: flex;
-        }
-    }
-
     // Desktop: mode kecil
     .body-wp-small .page-sidebar {
         @include sidebar-small;

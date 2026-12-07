@@ -42,3 +42,7 @@
     @include meta.load-css('base/index.base');
     @include meta.load-css('config.support');
 }
+
+// Dark mode di luar wrapper: selector-nya sudah menyertakan wrapper
+// (`$theme-dark-selector`), lihat base/_dark-mode.scss.
+@include meta.load-css('base/dark-mode');
